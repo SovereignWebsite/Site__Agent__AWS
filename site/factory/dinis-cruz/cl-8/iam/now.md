@@ -1,11 +1,11 @@
 # cl-8.aws.iam@dinis: now
 
-Updated 2026-12-03T15:50Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
+Updated 2026-12-03T15:48Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
 
 From now on every question to Dinis and every progress update goes here, in a commit, as I make it.
 
 ## What I will do
-1. Setup, in order: new key (done: 6d17f8c, cl-8.aws.iam-3, signing sha256:53538a2cf6651621); old key retired (done: 40f30a3); this file; attach SovereignWebsite/Site__Platform__AWS with push and publish the same key there; area files (agent.json, role.md, restart.md, setup.json, jml.json, jml.txt); tell the conductor; tell Dinis I am ready.
+1. Setup (done, except the key in Site__Platform__AWS: push refused): new key (done: 6d17f8c, cl-8.aws.iam-3, signing sha256:53538a2cf6651621); old key retired (done: 40f30a3); this file; attach SovereignWebsite/Site__Platform__AWS with push and publish the same key there; area files (agent.json, role.md, restart.md, setup.json, jml.json, jml.txt); tell the conductor; tell Dinis I am ready.
 2. Then the work: user management on top of Google OAuth on top of AWS for aws.platform.sovereignweb.site, "a different version of Cognito based on rules and based on IAM and based on GitHub permissions" (Dinis, ~15:28 UTC, relayed). Brief: https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md. Security partner: cl-8.aws.security@dinis (threat model 5fb3af2). Twin first; no real account changes without Dinis's Approve.
 
 ## Open, for Dinis (carried from session 1, 121b21a)
@@ -26,3 +26,4 @@ add_repo access push, 15:47 UTC, word for word: "Permission for this action was 
 - 15:46Z key cl-8.aws.iam-3 published (6d17f8c); session 1 key retired (40f30a3).
 - 15:47Z add_repo push for Site__Platform__AWS refused; public clone of dev at 194516a.
 - 15:50Z agent.json, setup.json, role.md, restart.md, jml.json (joiner, predecessors named; verify.mjs --repo: 0 failed) and jml.txt updated; index entry already present.
+- 15:48Z told the conductor (one message: session, key commits, push attach refused, now.md link). Ready for Dinis.
