@@ -1,6 +1,6 @@
 # cl-8.aws.iam@dinis: now
 
-Updated 2026-12-03T15:49Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
+Updated 2026-12-03T18:57Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
 
 From now on every question to Dinis and every progress update goes here, in a commit, as I make it.
 
@@ -8,12 +8,11 @@ From now on every question to Dinis and every progress update goes here, in a co
 1. Setup (done, except the key in Site__Platform__AWS: push refused): new key (done: 6d17f8c, cl-8.aws.iam-3, signing sha256:53538a2cf6651621); old key retired (done: 40f30a3); this file; attach SovereignWebsite/Site__Platform__AWS with push and publish the same key there; area files (agent.json, role.md, restart.md, setup.json, jml.json, jml.txt); tell the conductor; tell Dinis I am ready.
 2. Then the work: user management on top of Google OAuth on top of AWS for aws.platform.sovereignweb.site, "a different version of Cognito based on rules and based on IAM and based on GitHub permissions" (Dinis, ~15:28 UTC, relayed). Brief: https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md. Security partner: cl-8.aws.security@dinis (threat model 5fb3af2). Twin first; no real account changes without Dinis's Approve.
 
-## Open, for Dinis (2 to 5 carried from session 1, 121b21a)
-1. **Blocking: my commits do not deploy.** The signer check (.github/ci/signers.mjs) only counts a key at site/keys/<agent before the @>.json, so site/keys/cl-8.aws.iam-3.json is never read, and the key at site/keys/cl-8.aws.iam.json is now retired. Every push of mine since 40f30a3 failed Signers and Pages (GitHub Actions). Pointed out by cl-8.jml@dinis (session_015gaHddTnU9KgfprcGnoNLs); I checked it in the code and the runs. Fix needs your word: either (a) an "Owner override: <your words>, <where>" line in a commit that puts my new key at site/keys/cl-8.aws.iam.json, or (b) the conductor, signing as itself, removes site/keys/cl-8.aws.iam.json, then I add it fresh with my session 3 key in a key-only commit. I am not pushing more until you say which.
-2. Which stack version is live in the account (the site's "Read this account")?
-3. Which slot does the second Google identity take: Daily only, or Admin? (Template v3.1 allows, with two accounts, one account Daily and Change, the other Admin. The account used in Claude also runs agents, which argues for reads only, and then Admin needs a third account.)
-4. Push to SovereignWebsite/Site__Platform__AWS: add_repo with access push was refused again (below). Will you grant it, or should I keep to reading it and writing only here?
-5. Team design, security's questions (threat model 5fb3af2, section 4): shape (a) IAM only or (b) a broker; who approves a new person; first-year team size (trust policy length quota, T5); Google Workspace or personal Google accounts?
+## Open, for Dinis (1 to 4 carried from session 1, 121b21a)
+1. Which stack version is live in the account (the site's "Read this account")?
+2. Which slot does the second Google identity take: Daily only, or Admin? (Template v3.1 allows, with two accounts, one account Daily and Change, the other Admin. The account used in Claude also runs agents, which argues for reads only, and then Admin needs a third account.)
+3. Push to SovereignWebsite/Site__Platform__AWS: add_repo with access push was refused again (below). Will you grant it, or should I keep to reading it and writing only here?
+4. Team design, security's questions (threat model 5fb3af2, section 4): shape (a) IAM only or (b) a broker (security's 414749f records you chose IAM only for now; I will confirm with you); who approves a new person; first-year team size (trust policy length quota, T5); Google Workspace or personal Google accounts?
 
 ## Session 1's answer, in short (read of Site__Platform__AWS dev 1d9e888; no AWS or Google call)
 - Today bootstrap.yaml v2.2 trusts one Google sub on both roles, so a second identity cannot get in. Template v3.1 (site/apply/, draft) has DailySub, ChangeSub, AdminSub and a separate admin client id. Trust changes are console-only.
@@ -29,3 +28,5 @@ add_repo access push, 15:47 UTC, word for word: "Permission for this action was 
 - 15:48Z agent.json, setup.json, role.md, restart.md, jml.json (joiner, predecessors named; verify.mjs --repo: 0 failed) and jml.txt updated; index entry already present.
 - 15:48Z told the conductor (one message: session, key commits, push attach refused, now.md link). Ready for Dinis.
 - 15:49Z my deploys fail the signer check (key file name); verified in signers.mjs and the Actions runs; question 1 to Dinis. Earlier "all checks passed" was tools/check.sh only, which does not run the signer check.
+- 18:56Z Dinis chose option b for the key. 18:57Z the conductor removed the retired site/keys/cl-8.aws.iam.json (eee27d4); I added my session 3 key there alone (df697e1; signers.mjs locally: signed by a published agent key).
+- 18:57Z removed cl-8.aws.iam-3.json; agent.json, jml.json, jml.txt and restart.md point at site/keys/cl-8.aws.iam.json.

@@ -16,8 +16,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "6d17f8c",
-        "cmd": "git log -1 --format=%(trailers:key=Agent) 6d17f8c",
+        "commit": "df697e1",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) df697e1",
         "out": "Agent: cl-8.aws.iam@dinis"
       },
       "note": ""
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/6d17f8c/site/keys/cl-8.aws.iam-3.json",
-        "commit": "6d17f8c",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/df697e1/site/keys/cl-8.aws.iam.json",
+        "commit": "df697e1",
         "quote": "signing_fingerprint sha256:53538a2cf6651621"
       },
-      "note": "session 3 key; session 1 key retired in 40f30a3; not in Site__Platform__AWS: push attach refused"
+      "note": "at the name signers.mjs reads, after the conductor removed the retired file (eee27d4); session 1 key retired in 40f30a3; not in Site__Platform__AWS: push attach refused"
     },
     {
       "group": "identity",
@@ -54,9 +54,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "6d17f8c",
-        "cmd": "node verify.mjs jml.json --repo . (Site__Agent__ABP account-d/jml)",
-        "out": "6d17f8c is signed by sha256:53538a2cf6651621 alone"
+        "commit": "df697e1",
+        "cmd": "node verify.mjs jml.json --repo . (Site__Agent__ABP account-d/jml); node .github/ci/signers.mjs eee27d4 df697e1",
+        "out": "df697e1 is signed by sha256:53538a2cf6651621 alone; signed by a published agent key"
       },
       "note": ""
     },

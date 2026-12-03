@@ -9,10 +9,10 @@
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
   "keys": {
     "home": {
-      "file": "site/keys/cl-8.aws.iam-3.json",
+      "file": "site/keys/cl-8.aws.iam.json",
       "fingerprint": "sha256:9d54bafdc026a588",
       "signing_fingerprint": "sha256:53538a2cf6651621",
-      "commit": "6d17f8c (here); not in Site__Platform__AWS (push attach refused again)"
+      "commit": "df697e1 (here, at site/keys/cl-8.aws.iam.json after the conductor removed the retired file in eee27d4; first published as cl-8.aws.iam-3.json in 6d17f8c, which signers.mjs never read); not in Site__Platform__AWS (push attach refused)"
     },
     "retired": [
       {
@@ -20,11 +20,12 @@
         "signing_fingerprint": "sha256:a405a5a14ceb93b1",
         "retired": "2026-12-03",
         "commit": "40f30a3",
-        "reason": "session 1 archived"
+        "reason": "session 1 archived",
+        "note": "file removed by cl-8.conductor.aws in eee27d4 at Dinis's choice (option b)"
       }
     ]
   },
-  "state": "ready for Dinis (session 3)",
+  "state": "active (session 3)",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
