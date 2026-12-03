@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.aws.iam@dinis",
   "session": "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd",
-  "status": "active",
+  "status": "retired",
   "fingerprint": "sha256:c4dd7a862e7cfddf",
   "signing_fingerprint": "sha256:a405a5a14ceb93b1",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNBrrVaD4fr0E1FdUiIJSgNbavnHTf2/poX2gAwbDeAwYume2WXhugom17mAQIjIaNqOiPD2EATkUPL+GhkZ1D4=",
@@ -13,5 +13,7 @@
     "fingerprint": "sha256:c4dd7a862e7cfddf",
     "signing_fingerprint": "sha256:a405a5a14ceb93b1"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "retired": "2026-12-03",
+  "retired_reason": "session archived (session_015gaHdcGPLcxEsmA31PCVLd); successor key cl-8.aws.iam-3 (site/keys/cl-8.aws.iam-3.json, signing sha256:53538a2cf6651621)"
 }
