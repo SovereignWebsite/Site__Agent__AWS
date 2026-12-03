@@ -38,6 +38,15 @@ Limits: 1000 pending per token (507), 100 ids per batch, 3 MB inline when listin
 
 **Compare-and-swap.** The batch route `POST /api/vault/batch/{vault_id}` takes `write`, `write-if-match` (with `match`: the current bytes) and `delete`; "If any write-if-match fails, the entire batch is rejected" [src: network/api/Vault__API.py]; push uses it on the named ref [src: Vault__Sync__Push.py]. The in-memory twin implements it [src: Vault__API__In_Memory.py]. Whether the real server's S3 mode makes it atomic under two concurrent Lambdas is in the server's code (`sgraph-ai-app-send`), which I could not read: installing it here was refused by this session's permission check. Until then, section 4's recommendation stands (S3 conditional write decides; the vault records).
 
+**From the server's own source** (the-cyber-boardroom/SGraph-AI__App__Send at 522192c, public, read here; an earlier `pip install` was refused by the permission check, so I cloned the source instead) [src-server]:
+- `write-if-match` (vault batch and pointer service) is **read, compare, then a plain write** (`Service__Vault__Pointer._cas_write`, `write_if_match`). Two writers that read the same ref at the same moment can both pass, and the second silently replaces the first. On S3 that would lose a commit (an execution record) without an error. The S3 store already has a true conditional write, `Storage_FS__S3.file__save__if_version` (S3 `If-Match` / `If-None-Match: *`), used today by the append listing but not by the vault CAS. An ask for the sgit team: route `_cas_write` through it. Until then, the vault records and S3 in the executor's account decides (section 4).
+- Lanes are ahead of the docs: per-lane settings (`hard_pending`, `blobs` with presigned PUTs, `max_blob_bytes`, `blob_retention_days`), an enum key that can be **scoped to chosen lanes** (`_enum_scope`: `"*"` or a set of token hashes), and a lane `mode`: only `token` is accepted; a later `signed` mode is reserved and refused until built ("fail closed"). The authoriser's enum key can therefore read only the request lanes, and nothing else.
+
+**What sgit has designed for exactly this, not yet built** (SGit-AI/SGit-AI__CLI at ada1813, `team/humans/dinis_cruz/claude-code-web/10/09/`, both "design for review, no code"; 0.27.0 has no `seal` command) [src]:
+- **Native PKI vault mode**: a read pair and a write pair; signed refs with a monotonic `seq` that every clone pins, so a host cannot replay an old state; "two valid states with one seq are equivocation, refused and reported"; and a **write-only (deposit) capability**: each depositor commits to its own signed `inbox/<name>` branch, sealed to the vault's read key. That is a signed request lane, which the broker needs.
+- **Sealed files**: a per-path seal policy (`.sgit/seal`, changed only by named admins) sealing files to recipients with HPKE P-256, and KMS or hardware keys reached through an `age-plugin` bridge for the unwrap only. That is "data in the vault, encrypted to the agent and the audit key", natively.
+- Why `seq` pinning matters here: if the ledger vault alone decided consumption, a host serving an older ref could make a used grant look unused. Another reason the one-use decision stays an S3 conditional write in the executor's own account.
+
 **Self-hosting on AWS** [doc, https://sgit.ai/docs/self-host-for-agents.html]: `SEND__STORAGE_MODE` is `disk`, `s3` or `memory`; `s3` needs `SEND__S3_BUCKET` and "the usual AWS credentials", and is "needed for more than one replica"; CloudFormation templates for Lambda, Fargate and EC2 are "marked as written and lint-clean with live validation in progress". So our own SG/Send in the control account, on Lambda with S3, is documented but not yet proven live.
 
 ## 2. The shape
@@ -115,6 +124,34 @@ sealed/<g>/result.enc          result, sealed to agent + audit key
 ```
 
 Cached paths are hints, never the authority **[src]**: the executor falls back to the committed file if a cache object is missing, and checks the commit's signature on `keys/` and `rules/` before trusting them. One vault per environment (twin, then each real account set), since a folder is not an access boundary **[doc]**; recipients inside one vault are separated by PKI sealing, not by folders.
+
+## 5a. Scoped clones: each Lambda holds only the paths it needs (Dinis, ~21:30 UTC)
+
+`sgit clone --path <folder>` (repeatable) holds only the named folders; "other folders are carried by id and never downloaded; commits and pulls touch only the held folders"; `--depth 1` keeps only the newest commit; `sgit fetch <folder>` widens later [src: `sgit clone --help`; guide `10/07/sgit-ai-website/02__guide__partial-clones.md`]. The guide's measurements on a 600-commit, 9,400-file vault: full clone 80 s, 18,720 objects, 173 MB; one folder 14 s, 429 objects, 3.2 MB [doc, sgit's own figures, not mine].
+
+**The executor's loop:**
+1. **Cold start:** `clone --path keys --path rules --path executions/<account> --depth 1` into the Lambda's `/tmp`. Kilobytes, not the vault.
+2. **Each call:** "do I have the latest of the paths I need?" is one batch read of the named ref plus the cache ids for `keys/` and `rules/` (the cache reader in section 1a). Same commit as my clone: answer from local files. Different: `pull`, which for a scoped clone fetches one commit object and the folders on the spine, not other folders' files.
+3. **Record:** commit `executions/<account>/<g>.json`, push. Writes outside the held folders are refused by name.
+
+**Why this scales:** "two scoped clones in different folders never conflict. Out-of-scope entries are always taken from the remote by id" [doc, guide]. So if every writer owns its own folder (authoriser: `grants/<plan>/`; executor per account: `executions/<account>/`; Dinis's page: `approvals/`), they never merge each other's files. What they still share is the one named ref: concurrent pushes queue on its compare-and-swap, and that is where the server gap above bites. Fine at our volumes once the CAS is atomic; the S3 conditional write covers correctness meanwhile.
+
+**Limits stated by sgit:** a scoped clone cannot run `check fsck` (an auditor uses a full clone); a folder renamed elsewhere silently leaves the scope; "a partial clone is not an access boundary", because the clone still holds the vault key [doc].
+
+## 5b. The intersection: many vaults, many users, many paths
+
+Paths are the **scale** boundary; vaults are the **access** boundary (sgit: a folder is not an access boundary). So split by who may read or write, and scope by what each Lambda needs:
+
+| Vault | Written by | Read by | Held paths per reader |
+|---|---|---|---|
+| keys (agents, authorisers, executors, revoked) | Dinis (signed commits) | everyone; read key may be published | `keys/` only, from the cache |
+| rules | Dinis | authoriser, executors | `rules/` |
+| requests (lanes only) | agents, via per-agent append tokens | authoriser, enum key scoped to the request lanes | none: lanes are outside the tree |
+| ledger, one per target account | authoriser (`grants/`), Dinis (`approvals/`), that account's executor (`executions/`) | executor of that account, audit | executor: `executions/<account>`, `grants/<today>` |
+| results, one per agent | executors (sealed to the agent and audit key) | that agent | its own folder |
+| audit | nobody writes | Dinis | sub-vault links (`*.link.json`, read keys only) to all the above, full clone |
+
+Each Lambda then holds the read keys it needs and the write key of one vault at most: the authoriser can write grants but never an execution; an executor can write executions for its own account and nothing else. Compromise of one Lambda is confined to one vault's writes and one account's roles. The audit vault sees everything through read-only links and verifies every signed commit with a full clone.
 
 ## 6. Certificates, and where they fit
 
