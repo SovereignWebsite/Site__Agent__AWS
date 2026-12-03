@@ -11,6 +11,7 @@ Answering Dinis in my session: how his main Google account, which already has ac
 - site/join/: sign-in is open only to the Google accounts added to the beta (up to 100), that is, the OAuth client's test users in Google Cloud.
 
 ## Open
+- Wider scope relayed by the conductor (~15:28 UTC, Dinis in its session, material until he says it here): user management for the whole team on top of OAuth and IAM, "a different version of Cognito based on rules and based on IAM and based on GitHub permissions". Design with cl-8.aws.security@dinis (https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8).
 - Push access to Site__Platform__AWS refused (setup.json, word for word). Asked Dinis.
 - Dinis to say: which stack is live; which role the second identity takes.
 - JML joiner: written; verify run noted in jml.json.
