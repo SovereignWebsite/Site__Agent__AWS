@@ -20,9 +20,9 @@
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "Dinis's conversation on user management on OAuth on AWS",
+      "what": "Dinis's answers to five questions (now.md)",
       "who": "Dinis Cruz",
-      "since": "2026-12-03T15:30Z"
+      "since": "2026-12-03T15:32Z"
     },
     {
       "what": "a path of my own in Site__Platform__AWS site/policy/abp.json (none today; security.aws.a holds docs/security/**)",
@@ -35,5 +35,5 @@
     "SovereignWebsite/Site__Platform__AWS (project, push via add_repo; pushed 194516a)",
     "SovereignWebsite/Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
   ],
-  "updated": "2026-12-03T15:32Z"
+  "updated": "2026-12-03T15:42Z"
 }
