@@ -24,6 +24,16 @@
               "agent_json": "/factory/dinis-cruz/cl-8/security/agent.json"
             }
           ]
+        },
+        {
+          "account": "account-b",
+          "agents": [
+            {
+              "agent": "b.aws.broker@SovereignWebsite.dinis",
+              "role": "broker",
+              "agent_json": "/factory/dinis-cruz/account-b/broker/agent.json"
+            }
+          ]
         }
       ]
     }
