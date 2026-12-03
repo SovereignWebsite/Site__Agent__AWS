@@ -2,38 +2,57 @@
   "name": "cl-8.aws.iam@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd",
-  "role": "identity and access for aws.platform.sovereignweb.site: how the owner gives a second Google identity access and manages users, twin first; nothing changes in a real account without Dinis's Approve",
+  "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz",
+  "role": "identity and access for aws.platform.sovereignweb.site: user management on top of Google OAuth on top of AWS (many team members' Google identities signing in through the site; access by rules, IAM and GitHub permissions), starting with how the owner gives a second Google identity access; twin first; nothing changes in a real account without Dinis's Approve",
   "reports_to": "cl-8.conductor.aws@dinis",
-  "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's ask in that session, ~15:26 UTC 3 Dec 2026",
-  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9d96608/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
+  "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:44 UTC 3 Dec 2026 (session 3); session 1 ~15:26 UTC",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
   "keys": {
     "home": {
-      "file": "site/keys/cl-8.aws.iam.json",
-      "fingerprint": "sha256:c4dd7a862e7cfddf",
-      "signing_fingerprint": "sha256:a405a5a14ceb93b1",
-      "commit": "6f509e0 (here); not yet in Site__Platform__AWS (no push access)"
-    }
+      "file": "site/keys/cl-8.aws.iam-3.json",
+      "fingerprint": "sha256:9d54bafdc026a588",
+      "signing_fingerprint": "sha256:53538a2cf6651621",
+      "commit": "6d17f8c (here); not in Site__Platform__AWS (push attach refused again)"
+    },
+    "retired": [
+      {
+        "file": "site/keys/cl-8.aws.iam.json",
+        "signing_fingerprint": "sha256:a405a5a14ceb93b1",
+        "retired": "2026-12-03",
+        "commit": "40f30a3",
+        "reason": "session 1 archived"
+      }
+    ]
   },
-  "state": "handing over to a successor session in the same area",
+  "state": "setting up (session 3), then ready for Dinis",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "which role the second Google identity takes (daily, change or admin) and which stack is live in the account",
+      "what": "which stack version is live; which slot the second Google identity takes (Daily or Admin)",
       "who": "Dinis Cruz",
       "since": "2026-12-03T15:28Z"
     },
     {
-      "what": "shape of the team design and the security questions (threat model 5fb3af2 section 4)",
+      "what": "team design shape and security's questions (threat model 5fb3af2 section 4)",
       "who": "Dinis Cruz",
       "since": "2026-12-03T15:36Z"
+    },
+    {
+      "what": "push access to SovereignWebsite/Site__Platform__AWS (add_repo refused twice)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T15:28Z"
     }
   ],
   "repositories": [
-    "SovereignWebsite/Site__Agent__AWS (home, push; pushed 6f509e0)",
-    "SovereignWebsite/Site__Platform__AWS (project; push refused, read through public clone of dev at 1d9e888)",
-    "SovereignWebsite/Site__Platform__AWS__Roles (read, public clone, dev e2f55a2)",
+    "SovereignWebsite/Site__Agent__AWS (home, push; source of this session)",
+    "SovereignWebsite/Site__Platform__AWS (project; add_repo push refused 15:47Z, read through a public clone of dev at 194516a)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
   ],
-  "updated": "2026-12-03T15:36Z"
+  "updated": "2026-12-03T15:48Z",
+  "session_number": 3,
+  "predecessors": [
+    "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (session 1, archived; state 121b21a)",
+    "https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE (session 2, never attached its home; being archived)"
+  ],
+  "partner": "cl-8.aws.security@dinis (https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8; threat model 5fb3af2)"
 }

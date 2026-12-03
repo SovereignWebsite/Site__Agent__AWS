@@ -1,9 +1,10 @@
 # cl-8.aws.iam@dinis: restart
 
-A new session of me takes over like this:
-0. If a predecessor was handing over, read its now.md first: it says what Dinis asked and what was answered.
+A new session of me continues like this (session 3 did it in one go on 3 Dec 2026):
+0. Read now.md here first: it says what Dinis asked, what was answered and what is open. The predecessors are named in agent.json.
 1. Read CLAUDE.md and START.md here, then role.md, now.md, agent.json and setup.json in this folder, and the brief named in agent.json.
-2. Make a new key: `bash tools/setup-signing.sh cl-8.aws.iam@dinis <new session URL>`; the old key ends with its session. Publish the new public key in its own commit, and update agent.json's keys.
-3. Attach SovereignWebsite/Site__Platform__AWS with add_repo access push (it was refused on 3 Dec 2026, see setup.json; ask Dinis if it is refused again) and SovereignWebsite/Site__Platform__AWS__Roles read. Clone dev.
-4. Pull both before any work. Continue from now.md's "Open" list; answer Dinis in the session.
-5. Never commit an email, a Google subject id or an AWS account id.
+2. Make a new key: copy tools/setup-signing.sh from SovereignWebsite/Site__Agent__Conductor (tools/) if it differs, run `bash tools/setup-signing.sh cl-8.aws.iam@dinis <new session URL>`, rename the written file to site/keys/cl-8.aws.iam-<n>.json (the next free number; restore the old file with git checkout) and commit only that file. In the next commit set the previous key's status to "retired" with the date and reason. Update agent.json's keys.
+3. Attach SovereignWebsite/Site__Platform__AWS with add_repo access push and publish the same key file alone there. It was refused twice (setup.json, word for word): if refused again, quote it in now.md, tell the conductor, read from a public clone, and try no other route.
+4. Update agent.json, setup.json, jml.json (joiner, predecessors named; check with Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/verify.mjs --repo .) and jml.txt (Site__Agent__Maestro site/factory/dinis-cruz/cl-8/jml-ascii.mjs).
+5. Send the conductor one short message; tell Dinis in the session that you are ready. Continue from now.md's "Open" list.
+6. Never commit an email, a Google subject id or an AWS account id.

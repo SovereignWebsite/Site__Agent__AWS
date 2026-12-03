@@ -5,19 +5,14 @@
       "repo": "SovereignWebsite/Site__Agent__AWS",
       "access": "push",
       "area": "site/factory/dinis-cruz/cl-8/iam/",
-      "how": "attached at creation"
+      "how": "source of session 3 at creation"
     },
     "needs": [
       {
         "repo": "SovereignWebsite/Site__Platform__AWS",
         "access": "push",
         "branch": "dev",
-        "how": "add_repo access push, 3 Dec 2026 15:28 UTC: refused, word for word: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\" Read through a public clone instead."
-      },
-      {
-        "repo": "SovereignWebsite/Site__Platform__AWS__Roles",
-        "access": "read",
-        "how": "add_repo read: public, served by the git proxy; cloned dev"
+        "how": "add_repo access push refused twice. Session 1, 3 Dec 2026 15:28 UTC, and session 3, 15:47 UTC, word for word: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\" Read through a public clone of dev (194516a); my key is not published there."
       }
     ],
     "cell": {
@@ -26,6 +21,7 @@
     }
   },
   "connectors": "none used",
-  "secrets": "signing key only: ~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sg-send/keys/ (mode 600, this container only)",
-  "updated": "2026-12-03T15:28Z"
+  "secrets": "signing key only: ~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sg-send/keys/ (mode 600, this container only; made by tools/setup-signing.sh, copied unchanged from Site__Agent__Conductor)",
+  "updated": "2026-12-03T15:48Z",
+  "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz"
 }

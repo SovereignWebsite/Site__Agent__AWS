@@ -4,8 +4,8 @@
   "agent": "cl-8.aws.iam@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd",
-  "at": "2026-12-03T15:50Z",
+  "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz",
+  "at": "2026-12-03T15:49Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "",
   "checks": [
@@ -16,8 +16,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "6f509e0",
-        "cmd": "git log -1 --format=%(trailers:key=Agent) 6f509e0",
+        "commit": "6d17f8c",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) 6d17f8c",
         "out": "Agent: cl-8.aws.iam@dinis"
       },
       "note": ""
@@ -30,7 +30,7 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/iam/agent.json",
-        "quote": "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd"
+        "quote": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz"
       },
       "note": ""
     },
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/6f509e0/site/keys/cl-8.aws.iam.json",
-        "commit": "6f509e0",
-        "quote": "signing_fingerprint sha256:a405a5a14ceb93b1"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/6d17f8c/site/keys/cl-8.aws.iam-3.json",
+        "commit": "6d17f8c",
+        "quote": "signing_fingerprint sha256:53538a2cf6651621"
       },
-      "note": "not in Site__Platform__AWS: push refused"
+      "note": "session 3 key; session 1 key retired in 40f30a3; not in Site__Platform__AWS: push attach refused"
     },
     {
       "group": "identity",
@@ -54,9 +54,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "6f509e0",
+        "commit": "6d17f8c",
         "cmd": "node verify.mjs jml.json --repo . (Site__Agent__ABP account-d/jml)",
-        "out": "6f509e0 is signed by sha256:a405a5a14ceb93b1 alone"
+        "out": "6d17f8c is signed by sha256:53538a2cf6651621 alone"
       },
       "note": ""
     },
@@ -91,10 +91,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9d96608/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
         "quote": "how can I, from that account, configure access to the account that I have here, which I log in, right? So it's a different OAuth account. So I need to start managing users."
       },
-      "note": "a relay: Dinis's words in cl-8.conductor.aws's session, quoted in its brief"
+      "note": "a relay: Dinis's words in cl-8.conductor.aws's session, quoted in its brief; session 3 started at his word ~15:44 UTC: \"start again. Let's do another IAM repo and figure out if you can do it from one go.\""
     },
     {
       "group": "mandate",
@@ -133,7 +133,7 @@
             "sha256": "be5242f7739ff2bc"
           },
           {
-            "repo": "SovereignWebsite/Site__Platform__AWS",
+            "repo": "SovereignWebsite/Site__Platform__AWS@194516a",
             "path": "site/policy/abp.json",
             "sha256": "53038a370c0280ef"
           }
@@ -148,8 +148,9 @@
       "status": "partial",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/site/policy/abp.json",
-        "quote": "no role for cl-8.aws.iam; iam.aws.c and iam.aws.a are named"
+        "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/194516a/site/policy/abp.json",
+        "cmd": "grep -c cl-8.aws.iam site/policy/abp.json (both repositories)",
+        "out": "0 and 0"
       },
       "note": "none: unidentified in both policies; I write only my own area here"
     },
@@ -167,7 +168,7 @@
             "sha256": "bb169c03023c4645"
           },
           {
-            "repo": "SovereignWebsite/Site__Platform__AWS",
+            "repo": "SovereignWebsite/Site__Platform__AWS@194516a",
             "path": "CLAUDE.md",
             "sha256": "d3b055dcb4aa6902"
           }
@@ -194,10 +195,10 @@
       "status": "partial",
       "proof": "public",
       "evidence": {
-        "commit": "6f509e0",
-        "quote": "Site__Agent__AWS: push (attached at creation, pushed 6f509e0). Site__Platform__AWS: add_repo access push refused: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\" Read via public clone. Site__Platform__AWS__Roles: read (public)."
+        "commit": "6d17f8c",
+        "quote": "Site__Agent__AWS: push (source of session 3, pushed 6d17f8c). Site__Platform__AWS: add_repo access push refused 15:47 UTC: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\" Read via public clone of dev at 194516a."
       },
-      "note": "push to Site__Platform__AWS refused; asked Dinis"
+      "note": "push to Site__Platform__AWS refused twice; question in now.md for Dinis"
     },
     {
       "group": "access",
@@ -259,5 +260,9 @@
       },
       "note": "under Never in my brief"
     }
+  ],
+  "predecessors": [
+    "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
+    "cl-8.aws.iam@dinis session 2, https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE (never attached its home; being archived)"
   ]
 }
