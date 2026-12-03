@@ -35,11 +35,11 @@
   ],
   "work": [
     "design.md",
-    "design-vaults.md",
+    "design-vaults.md", "design-capabilities.md",
     "options.md",
     "threat-model.md",
     "spike/",
     "note-to-cl-8.md"
   ],
-  "updated": "2026-12-03T21:40Z"
+  "updated": "2026-12-03T21:55Z"
 }

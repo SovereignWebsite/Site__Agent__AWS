@@ -1,6 +1,12 @@
 # b.aws.broker@SovereignWebsite.dinis: now
 
-Updated 2026-12-03T21:40Z (date -u). Session https://claude.ai/code/session_01Kw9UwE9DPZLAqc638HGA5u.
+Updated 2026-12-03T21:55Z (date -u). Session https://claude.ai/code/session_01Kw9UwE9DPZLAqc638HGA5u.
+
+## Dinis: questions, draft 3 (capabilities; asked 3 Dec ~21:55 UTC)
+1. **Mode A through Cognito** (PKI custom sign-in), **mode B IAM-only**: agree, or Cognito for both? ([design-capabilities.md](design-capabilities.md) section 3)
+2. **Fargate per plan** as the engine, Lambda only for single calls; Firecracker later or a spike now? (section 4)
+3. **First capability:** `cap-deploy-sgsend` as in section 1, roles with cl-8.aws.iam?
+4. **After a failed step in mode B:** always a new plan, or pre-approved "on failure" branches?
 
 ## Dinis: questions, draft 2 (broker on vaults; asked 3 Dec ~21:15 UTC)
 1. **Separate accounts now or later?** A control account for the authoriser and ledger vault, an executor in each target account ([design-vaults.md](design-vaults.md) section 2).
@@ -25,6 +31,7 @@ Design map and spike done, first draft:
 - [spike/](spike/): one grant issued, an ordinary boto3 `create_bucket` through the broker, the same grant refused the second time (and by a second instance), nine refusals, a tamper-evident trail. moto only; 6 tests pass.
 
 ## Progress log
+- 21:45Z Dinis: laser-sharp roles per kind of execution, created once; two modes (act as a role; a signed sequence in exact order); Cognito users per capability; a PKI key for everything; Fargate or Firecracker over Lambda. 21:55Z design-capabilities.md (draft 3); AWS facts being checked against AWS's pages, marked [to confirm] until then.
 - 21:05Z Dinis: build it on vaults (append lanes, cache, S3, PKI), two Lambdas, one that authorises and never sees the contents, one that executes, maybe in separate accounts; read sgit.ai and pki.sgit.ai.
 - 21:06Z to 21:15Z read sgit.ai, pki.sgit.ai, Site__Platform__AWS docs/vaults, the sgit-ai 0.27.0 source; tried an offline local vault (signed commits verify, cache, pki encrypt); wrote design-vaults.md (draft 2).
 - 21:20Z Dinis: also check append lanes and the cache. Read sgit.ai/api/append-lanes.html, vault-messaging, self-host, deploy, and the cache and batch source; added section 1a. pip install of sgraph-ai-app-send refused by the permission check (in Refusals).
