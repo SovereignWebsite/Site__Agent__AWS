@@ -3,7 +3,7 @@
   "account": "cl-8",
   "cell": "AWS",
   "session": "https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s",
-  "role": "builds the Wayback Machine Lambda function for aws.platform.sovereignweb.site, twin first; nothing deployed to a real account without Dinis's Approve",
+  "role": "builds Lambda functions for aws.platform.sovereignweb.site in cells (template, web fetch, Wayback, Playwright), created and deleted from the site, twin first; nothing deployed to a real account without Dinis's Approve",
   "reports_to": "cl-8.conductor.aws@dinis",
   "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:00 UTC 3 Dec 2026",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/5c79fcd/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda.md",
@@ -18,13 +18,26 @@
   "state": "active",
   "wake": "none (no scheduled task)",
   "waiting_on": [
-    { "what": "Dinis's answer to the Wayback Lambda design (docs/lambda/cl-8-wayback.md in Site__Platform__AWS): build it, region, first-deploy route", "who": "Dinis Cruz", "since": "2026-12-03T15:03Z" },
-    { "what": "agreement to write under docs/lambda/ beyond my own proposal file, or a name in site/policy/abp.json", "who": "lambda.aws.a, or Dinis", "since": "2026-12-03T15:03Z" }
+    {
+      "what": "file the four Lambda cell requests (drafts in requests/ here)",
+      "who": "cl-8.factory@dinis, then Dinis's merge",
+      "since": "2026-12-03T15:26Z"
+    },
+    {
+      "what": "plan 1 decisions (Site__Platform__AWS docs/lambda/cl-8-lambda-cells.md section 6)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T15:26Z"
+    },
+    {
+      "what": "roles lambda-stacks, cfn-lambda, boundary-fn",
+      "who": "iam.aws.a, security.aws.a",
+      "since": "2026-12-03T15:26Z"
+    }
   ],
   "repositories": [
     "SovereignWebsite/Site__Agent__AWS (home, push; pushed edf844f)",
     "SovereignWebsite/Site__Platform__AWS (project, push via add_repo; pushed 98210ba)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
   ],
-  "updated": "2026-12-03T15:03Z"
+  "updated": "2026-12-03T15:26Z"
 }
