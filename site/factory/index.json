@@ -17,6 +17,11 @@
               "agent": "cl-8.aws.iam@dinis",
               "role": "iam",
               "agent_json": "/factory/dinis-cruz/cl-8/iam/agent.json"
+            },
+            {
+              "agent": "cl-8.aws.security@dinis",
+              "role": "security",
+              "agent_json": "/factory/dinis-cruz/cl-8/security/agent.json"
             }
           ]
         }

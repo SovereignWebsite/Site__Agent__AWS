@@ -1,0 +1,14 @@
+{
+  "agent": "cl-8.aws.security@dinis",
+  "repositories": {
+    "agent": { "repo": "SovereignWebsite/Site__Agent__AWS", "access": "push", "area": "site/factory/dinis-cruz/cl-8/security/", "how": "attached at creation" },
+    "needs": [
+      { "repo": "SovereignWebsite/Site__Platform__AWS", "access": "push", "branch": "dev", "how": "add_repo access push, 3 Dec 2026 ~15:28 UTC: added; cloned dev; pushed 194516a" },
+      { "repo": "SovereignWebsite/Site__Platform__AWS__Roles", "access": "read", "how": "add_repo: public, read served by the git proxy; cloned" }
+    ],
+    "cell": { "repo": "SovereignWebsite/AgileCell__Platform__AWS", "status": "not created yet" }
+  },
+  "connectors": "none used",
+  "secrets": "signing key only: ~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sg-send/keys/ (mode 600, this container only)",
+  "updated": "2026-12-03T15:30Z"
+}

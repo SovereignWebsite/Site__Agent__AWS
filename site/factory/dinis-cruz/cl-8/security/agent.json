@@ -1,0 +1,31 @@
+{
+  "name": "cl-8.aws.security@dinis",
+  "account": "cl-8",
+  "cell": "AWS",
+  "session": "https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8",
+  "role": "security for aws.platform.sovereignweb.site, starting with the threat model for user management on Google OAuth on AWS (many team members signing in through the site with STS AssumeRoleWithWebIdentity, access decided by rules, IAM and GitHub permissions); nothing changed in a real account without Dinis's Approve",
+  "reports_to": "cl-8.conductor.aws@dinis",
+  "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:28 UTC 3 Dec 2026",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/d330662/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security.md",
+  "partner": "cl-8.aws.iam@dinis (https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd)",
+  "keys": {
+    "home": {
+      "file": "site/keys/cl-8.aws.security.json",
+      "fingerprint": "sha256:94ce3cdc05e44ba0",
+      "signing_fingerprint": "sha256:af89656f7688f4b1",
+      "commit": "625e7f7 (here); 194516a (Site__Platform__AWS)"
+    }
+  },
+  "state": "active",
+  "wake": "none (no scheduled task)",
+  "waiting_on": [
+    { "what": "Dinis's conversation on user management on OAuth on AWS", "who": "Dinis Cruz", "since": "2026-12-03T15:30Z" },
+    { "what": "a path of my own in Site__Platform__AWS site/policy/abp.json (none today; security.aws.a holds docs/security/**)", "who": "Dinis Cruz", "since": "2026-12-03T15:30Z" }
+  ],
+  "repositories": [
+    "SovereignWebsite/Site__Agent__AWS (home, push; pushed 625e7f7)",
+    "SovereignWebsite/Site__Platform__AWS (project, push via add_repo; pushed 194516a)",
+    "SovereignWebsite/Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
+  ],
+  "updated": "2026-12-03T15:30Z"
+}

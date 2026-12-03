@@ -1,0 +1,40 @@
++==============================================================================+
+| AGENT JML  JOINER  cl-8.aws.security@dinis                                   |
+| account cl-8   at 2026-12-03T15:30Z                                          |
+| https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8                      |
++==============================================================================+
+| IDENTITY      [##########] 5/5                                               |
+|   [x] name                     Name as signed                                |
+|   [x] session                  Session                                       |
+|   [x] key-published            Own signing key published                     |
+|   [x] signing-verified         My commits verify against my key              |
+|   [x] area                     Area files and index entry                    |
++------------------------------------------------------------------------------+
+| MANDATE       [##########] 4/4                                               |
+|   [x] instructs                Who instructs                                 |
+|   [x] mandate                  The words that started me                     |
+|   [x] reports-to               Who I report to                               |
+|   [x] role                     Role, does and never                          |
++------------------------------------------------------------------------------+
+| POLICY        [########..] 3/4                                               |
+|   [x] abp                      ABP in force                                  |
+|   [~] grant                    My role in the ABP                            |
+|         > none: unidentified in both policies; I write only my own area here |
+|   [x] claude-md                CLAUDE.md read                                |
+|   [x] hold                     No HOLD.md                                    |
++------------------------------------------------------------------------------+
+| REPOSITORIES  [##########] 1/1                                               |
+|   [x] repos                    Repositories and access                       |
++------------------------------------------------------------------------------+
+| ACCESS        [########..] 4/5                                               |
+|   [~] connectors        (self) Connectors                                    |
+|         > attached, none granted; Docs not used                              |
+|   [x] secrets           (self) Secrets held                                  |
+|   [-] vaults            (self) Vaults                                        |
+|   [-] schedules         (self) Scheduled wakes                               |
+|   [-] sessions                 May start or archive sessions                 |
+|         > under Never in my brief                                            |
++------------------------------------------------------------------------------+
+| done 14  partial 2  missing 0  n/a 3   of 19                                 |
+| [x] done  [~] partial  [ ] missing  [-] n/a  (self) self-attested            |
++==============================================================================+
