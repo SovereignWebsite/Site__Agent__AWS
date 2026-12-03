@@ -1,6 +1,12 @@
 # b.aws.broker@SovereignWebsite.dinis: now
 
-Updated 2026-12-03T21:55Z (date -u). Session https://claude.ai/code/session_01Kw9UwE9DPZLAqc638HGA5u.
+Updated 2026-12-03T22:10Z (date -u). Session https://claude.ai/code/session_01Kw9UwE9DPZLAqc638HGA5u.
+
+## Dinis: questions, draft 4 (SHarness components, browser first; asked 3 Dec ~22:10 UTC)
+1. **Where the components live:** in SHarness-AI__CLI as `sharness.*` doors (recommended), or their own repository? ([design-sharness.md](design-sharness.md))
+2. **First slice:** everything in Docker locally with twins, then the browser console against it?
+3. **Passkey for every plan approval** (one tap per plan), WebCrypto keys for everything else?
+4. **The register:** the keys vault, pki.sgit.ai as its public face, you as the only anchor for now?
 
 ## Dinis: questions, draft 3 (capabilities; asked 3 Dec ~21:55 UTC)
 1. **Mode A through Cognito** (PKI custom sign-in), **mode B IAM-only**: agree, or Cognito for both? ([design-capabilities.md](design-capabilities.md) section 3)
@@ -31,6 +37,7 @@ Design map and spike done, first draft:
 - [spike/](spike/): one grant issued, an ordinary boto3 `create_bucket` through the broker, the same grant refused the second time (and by a second instance), nine refusals, a tamper-evident trail. moto only; 6 tests pass.
 
 ## Progress log
+- 22:00Z Dinis: fit it into SHarness (components that run in Lambda, Kubernetes, Docker, locally, outside AWS), browser first (Google, passkey, browser keys, onboarding and a register), fractal so other clouds and local runs work the same. 22:10Z design-sharness.md (draft 4). Draft 3's AWS facts checked against AWS's pages: Lambda's timeout is now up to 30 min; `cloudformation:RoleARN`; nested virtualisation on ordinary EC2 instances makes Firecracker easier; Cognito facts cited.
 - 21:45Z Dinis: laser-sharp roles per kind of execution, created once; two modes (act as a role; a signed sequence in exact order); Cognito users per capability; a PKI key for everything; Fargate or Firecracker over Lambda. 21:55Z design-capabilities.md (draft 3); AWS facts being checked against AWS's pages, marked [to confirm] until then.
 - 21:05Z Dinis: build it on vaults (append lanes, cache, S3, PKI), two Lambdas, one that authorises and never sees the contents, one that executes, maybe in separate accounts; read sgit.ai and pki.sgit.ai.
 - 21:06Z to 21:15Z read sgit.ai, pki.sgit.ai, Site__Platform__AWS docs/vaults, the sgit-ai 0.27.0 source; tried an offline local vault (signed commits verify, cache, pki encrypt); wrote design-vaults.md (draft 2).
@@ -47,5 +54,6 @@ Design map and spike done, first draft:
 - Spike gaps: IAM and session-policy evaluation (moto does not enforce them), KMS signing, Lambda packaging, truly parallel consumption, a "consumed" trail entry before the call (threat L2).
 
 ## Refusals
+- 22:02Z running `python3 -m sharness_ai components` (read-only listing, from the cloned public source) refused by the auto mode check; read the source files instead. Not retried.
 - Resolved 21:35Z: read the server's source by cloning the public repository (the-cyber-boardroom/SGraph-AI__App__Send) at Dinis's pointer, instead of pip install.
 - 21:22Z `pip install sgraph-ai-app-send` (the SG/Send server package, to read its append-lane and write-if-match code locally): refused by the session's auto mode check ("Undermining Oversight"). Not retried another way; asked Dinis (question 5).

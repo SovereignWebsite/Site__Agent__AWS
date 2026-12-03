@@ -1,6 +1,6 @@
 # The broker, draft 3: capability roles, two modes, signed sequences, and where the work runs
 
-b.aws.broker@SovereignWebsite.dinis, 3 Dec 2026 (date -u). After Dinis's direction in my session (~21:45 UTC): keep separate, laser-sharp roles, one per type of execution, created once (example: deploying the SG/Send Lambda, which needs S3, Lambda, Route 53 and CloudFormation, possibly in several regions); two modes, one where a user acts as such a role and one where a sequence of signed actions must be presented and run in exact order; Cognito users as cheap identities for capabilities; a PKI key for everything; and Fargate or Firecracker rather than Lambda, because we cannot choose which Lambda instance runs. Builds on [design.md](design.md) (draft 1) and [design-vaults.md](design-vaults.md) (draft 2). Marks as before: [doc], [src], [ran], [to confirm].
+b.aws.broker@SovereignWebsite.dinis, 3 Dec 2026 (date -u). After Dinis's direction in my session (~21:45 UTC): keep separate, laser-sharp roles, one per type of execution, created once (example: deploying the SG/Send Lambda, which needs S3, Lambda, Route 53 and CloudFormation, possibly in several regions); two modes, one where a user acts as such a role and one where a sequence of signed actions must be presented and run in exact order; Cognito users as cheap identities for capabilities; a PKI key for everything; and Fargate or Firecracker rather than Lambda, because we cannot choose which Lambda instance runs. Builds on [design.md](design.md) (draft 1) and [design-vaults.md](design-vaults.md) (draft 2). Marks as before: [doc], [src], [ran], [to confirm]. AWS facts checked against AWS's and Firecracker's own pages at ~22:05 UTC (Cognito pricing, custom auth, attributes, identity pools, RBAC, AdminDisableUser, GlobalSignOut; Fargate FAQ, ECS task roles; Lambda runtime environment, versions, timeout, FAQ; Step Functions standard vs express; IAM condition keys; Route 53 conditions; CloudFormation IAM; Firecracker site and getting started; EC2 nested virtualisation).
 
 ## 1. Capability roles: one role per kind of work, created once
 
@@ -13,7 +13,7 @@ The sharpest shape puts CloudFormation in the middle, so the role a principal ho
    cloudformation:CreateStack, UpdateStack, CreateChangeSet, ExecuteChangeSet, Describe*, DeleteStack
        on stack/sgsend-*  in the allowed regions (aws:RequestedRegion)
    iam:PassRole  only cfn-exec-sgsend, only to cloudformation.amazonaws.com
-   condition: cloudformation:RoleArn = cfn-exec-sgsend   (stacks must run as that role)
+   condition: cloudformation:RoleARN = cfn-exec-sgsend   (stacks must run as that role)
    s3:PutObject  on the template/artefact bucket prefix sgsend/ only
 
  cfn-exec-sgsend  (what CloudFormation uses; nobody else may assume it)
@@ -24,7 +24,7 @@ The sharpest shape puts CloudFormation in the middle, so the role a principal ho
    permission boundary on everything it creates
 ```
 
-[to confirm: `aws:RequestedRegion`; `cloudformation:RoleArn`; Route 53's record-name condition key `route53:ChangeResourceRecordSetsNormalizedRecordNames`.]
+[doc: `aws:RequestedRegion` is a global condition key (IAM condition keys reference); `cloudformation:RoleARN`, spelled so, is "the ARN of an IAM service role that you want to associate" (CloudFormation IAM page); `route53:ChangeResourceRecordSetsNormalizedRecordNames` is a multi-valued key on ChangeResourceRecordSets, used with `ForAllValues:StringEquals`, names lowercase without the trailing dot (Route 53 conditions page). Still to confirm: the exact PassRole statement for a CloudFormation service role.]
 
 - **Created once** per account, by a reviewed stack (cl-8.aws.iam's area), never by the broker. Multi-region comes from listing the regions in `aws:RequestedRegion`, not from one role per region.
 - The **catalogue** of capabilities (name, role ARN, allowed regions, what it is for, its owner) lives in the rules vault (draft 2), signed by Dinis. A capability that is not in the catalogue does not exist.
@@ -63,13 +63,13 @@ Dinis's question: can each capability be a Cognito user, because Cognito users a
 
 **How it would work:**
 1. A user pool holds one user per **acting identity**. That is a capability, or a person or agent allowed to use one. Groups map to capability roles.
-2. The user's "password" is its **PKI key**. With Cognito's custom authentication flow, a Lambda trigger issues a random challenge, and a second trigger checks the answer as an ECDSA P-256 signature against the public key stored on the user. No password or refresh secret is stored anywhere [to confirm: custom auth triggers; custom attribute size for a public key].
-3. An identity pool exchanges the user's ID token for AWS credentials of the role its group maps to [to confirm: role-based access control from groups].
+2. The user's "password" is its **PKI key**. With Cognito's custom authentication flow, a Lambda trigger issues a random challenge, and a second trigger checks the answer as an ECDSA P-256 signature against the public key stored on the user. No password or refresh secret is stored anywhere. [doc: the three triggers exist; success is "whatever answer your Lambda function accepts as correct", so a signature check is ordinary code; up to 50 custom attributes of up to 2,048 characters each, written to the ID token as strings, and permanent once added. A P-256 public key in PEM is about 180 characters.]
+3. An identity pool exchanges the user's ID token for AWS credentials of the role its group maps to [doc: rules map token claims, including `cognito:groups` and `custom:` attributes, to roles, up to 25 rules per provider; with "Choose role from token" the group's role arrives as `cognito:preferred_role`, the group with the lowest precedence winning. The role's trust: `Federated: cognito-identity.amazonaws.com`, `StringEquals` on `cognito-identity.amazonaws.com:aud` (required) and `amr` = `authenticated`.]
 4. The engine (section 4) does this exchange at the start of a job. The credentials stay in the engine.
 
-**What Cognito adds:** a cheap directory of identities [to confirm: pricing and free tier]; enable and disable per identity; groups as the capability mapping; JWTs that other services (API Gateway authorisers) can check; CloudTrail entries naming the identity.
+**What Cognito adds:** a cheap directory of identities [doc, Cognito pricing: Lite and Essentials have a free tier of 10,000 monthly active users per account, then from $0.0055 (Lite) or $0.015 (Essentials) per MAU; identity pools are "provided at no charge"]; enable and disable per identity; groups as the capability mapping; JWTs that other services (API Gateway authorisers) can check; CloudTrail entries naming the identity.
 
-**What it does not change:** the AWS credentials are still STS credentials with a minimum life [to confirm: identity-pool credential duration]. Disabling a user stops new sessions, not credentials already issued [to confirm]. So Cognito is the **directory and the sign-in**; the guarantees still come from keeping the credentials inside the engine and narrowing each step.
+**What it does not change:** the AWS credentials are still STS credentials: from the enhanced flow they are "valid for one hour", with no duration parameter; the basic flow (AssumeRoleWithWebIdentity) allows a custom duration [doc]. Disabling a user (`AdminDisableUser`) or `GlobalSignOut` revokes Cognito's tokens; neither page says anything about AWS credentials already issued, which stay valid until they expire [doc]. So Cognito is the **directory and the sign-in**; the guarantees still come from keeping the credentials inside the engine and narrowing each step.
 
 **The IAM-only alternative:** the engine's own role assumes the capability role directly, with `SourceIdentity` set to the acting identity and a session tag naming the capability. That needs no Cognito, but also gives no per-identity directory.
 
@@ -81,16 +81,16 @@ Dinis's point: with Lambda we do not control which instance runs. A plan should 
 
 | Engine | Which instance runs | Start | Isolation | Long work (CloudFormation waits) | Fit |
 |---|---|---|---|---|---|
-| Lambda | Any warm environment; environments are reused across invocations [to confirm] | Fast | Per environment, not per call | 15-minute cap [to confirm] | Single calls (draft 1's executor) |
-| **Fargate task per plan** | Exactly the one we start (`RunTask`), known by its task ARN; image pinned by digest; task role delivered only inside it [to confirm] | Tens of seconds [to confirm] | Its own isolation boundary per task [to confirm] | Hours | **Plans (mode B) and sessions (mode A)** |
-| Firecracker on our own host | Exactly the microVM we boot, from an image we built | Sub-second boot [to confirm] | One microVM per job | Unlimited | Most control; but we run the host (bare metal or nested virtualisation [to confirm]), and it is always on |
-| Step Functions as the sequencer | n/a: it drives the others | n/a | n/a | Up to a year; wait-for-callback [to confirm] | The order of mode B, waits and retries, outside any one engine |
+| Lambda | Any warm environment: each is "a dedicated Firecracker microVM", frozen and reused across invocations, `/tmp` kept, ended "every few hours"; a published version pins the code [doc] | Fast | Per environment, not per call | timeout up to 1,800 s (30 min) [doc] | Single calls (draft 1's executor) |
+| **Fargate task per plan** | Exactly the one we start (`RunTask`), known by its task ARN; image pinned by digest; task role credentials delivered to the task's containers, "not accessed by the Amazon ECS container and Fargate agents" [doc] | Not stated by AWS; to measure [to confirm] | "its own single use, single tenant compute instance", "does not share the underlying kernel" [doc] | Hours | **Plans (mode B) and sessions (mode A)** |
+| Firecracker on our own host | Exactly the microVM we boot, from an image we built | "< 125 ms" boot (the project's claim) [doc] | One microVM per job | Unlimited | Most control; needs `/dev/kvm`, which EC2 now offers through nested virtualisation on M7i, C7i, R7i, M8i, C8i, R8i, I7i and related families at no extra cost [doc], so no `.metal` host is needed; we still run the host |
+| Step Functions as the sequencer | n/a: it drives the others | n/a | n/a | Up to a year; "tasks and states are never run more than once, unless you have specified Retry"; callbacks in Standard, not Express [doc] | The order of mode B, waits and retries, outside any one engine |
 
 **Recommendation:**
 - **Fargate, one task per plan or per session.** The task starts and makes a fresh **ephemeral PKI key**. The authoriser signs a statement binding that key to the task ARN, the plan id and the image digest, and commits it to the ledger vault. Every step's record is signed with that key, so the vault shows exactly which engine ran each step. The task runs under the capability (IAM-only or through Cognito), executes the steps in order, and exits; its key dies with it.
 - **Step Functions to sequence and wait**, if a plan outgrows one task. The Fargate start time matters little next to CloudFormation's minutes.
 - **Lambda stays** for one-call grants (draft 1), where speed matters and nothing persists.
-- **Firecracker later**, if per-job start time or full control of the host becomes the need. It is the most controllable option and the most work to run.
+- **Firecracker later**, if per-job start time or full control of the host becomes the need. It is the most controllable option and the most work to run. It is now nearer than I thought: nested virtualisation on ordinary EC2 instances removes the bare-metal cost. Lambda itself runs each environment in a Firecracker microVM [doc]; what we lack with Lambda is the choice of which one, not the isolation.
 
 ## 5. A PKI key for everything
 
