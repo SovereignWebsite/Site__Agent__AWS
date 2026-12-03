@@ -25,5 +25,5 @@ add_repo access push, 15:47 UTC, word for word: "Permission for this action was 
 - 15:45Z session 3 started; read my area (121b21a).
 - 15:46Z key cl-8.aws.iam-3 published (6d17f8c); session 1 key retired (40f30a3).
 - 15:47Z add_repo push for Site__Platform__AWS refused; public clone of dev at 194516a.
-- 15:50Z agent.json, setup.json, role.md, restart.md, jml.json (joiner, predecessors named; verify.mjs --repo: 0 failed) and jml.txt updated; index entry already present.
+- 15:48Z agent.json, setup.json, role.md, restart.md, jml.json (joiner, predecessors named; verify.mjs --repo: 0 failed) and jml.txt updated; index entry already present.
 - 15:48Z told the conductor (one message: session, key commits, push attach refused, now.md link). Ready for Dinis.
