@@ -18,13 +18,28 @@
   "state": "active",
   "wake": "none (no scheduled task); works when Dinis or b.maestro messages",
   "waiting_on": [
-    {"what": "answers to the questions at the top of now.md", "who": "Dinis Cruz", "since": "2026-12-03T20:40Z"},
-    {"what": "review of threat-model.md", "who": "cl-8.aws.security@dinis (asked in note-to-cl-8.md; account B cannot message cl-8 directly)", "since": "2026-12-03T20:40Z"}
+    {
+      "what": "answers to the questions at the top of now.md (draft 2, then draft 1)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T21:15Z"
+    },
+    {
+      "what": "review of threat-model.md",
+      "who": "cl-8.aws.security@dinis (asked in note-to-cl-8.md; account B cannot message cl-8 directly)",
+      "since": "2026-12-03T20:40Z"
+    }
   ],
   "repositories": [
     "SovereignWebsite/Site__Agent__AWS (home, push)",
     "SovereignWebsite/Site__Agent__Maestro, Site__Platform__AWS, Site__Platform__AWS__Roles, SHarness-AI/SHarness-AI__CLI (read, public clone)"
   ],
-  "work": ["design.md", "options.md", "threat-model.md", "spike/", "note-to-cl-8.md"],
-  "updated": "2026-12-03T20:40Z"
+  "work": [
+    "design.md",
+    "design-vaults.md",
+    "options.md",
+    "threat-model.md",
+    "spike/",
+    "note-to-cl-8.md"
+  ],
+  "updated": "2026-12-03T21:25Z"
 }

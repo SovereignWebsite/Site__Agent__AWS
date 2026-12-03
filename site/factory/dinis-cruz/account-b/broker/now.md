@@ -1,8 +1,16 @@
 # b.aws.broker@SovereignWebsite.dinis: now
 
-Updated 2026-12-03T20:40Z (date -u). Session https://claude.ai/code/session_01Kw9UwE9DPZLAqc638HGA5u.
+Updated 2026-12-03T21:15Z (date -u). Session https://claude.ai/code/session_01Kw9UwE9DPZLAqc638HGA5u.
 
-## Dinis: questions (asked in my session, 3 Dec ~20:40 UTC)
+## Dinis: questions, draft 2 (broker on vaults; asked 3 Dec ~21:15 UTC)
+1. **Separate accounts now or later?** A control account for the authoriser and ledger vault, an executor in each target account ([design-vaults.md](design-vaults.md) section 2).
+2. **Where the ledger vault lives.** SG/Send hosted (lanes run on dev.send.sgraph.ai today) for the twin, then our own SG/Send on Lambda with S3 storage?
+3. **Asks to the sgit team?** Signed, key-addressed lane writes; PKI revocation and expiry; a statement that vault compare-and-swap is atomic on the S3 back end.
+4. **The audit key.** Yours alone, or a separate audit identity you hold?
+5. **Reading the SG/Send server's code.** Installing `sgraph-ai-app-send` here (to read its append and write-if-match code, and to run it in memory mode for spike v2) was refused by this session's permission check. Will you allow it, or should I read it another way?
+6. **Spike v2?** Authoriser and executor as two handlers, a real offline sgit vault as the ledger, the body sealed with sgit PKI, S3 conditional consumption in moto (section 9).
+
+## Dinis: questions, draft 1 (still open; 2 is now the core of draft 2)
 1. **Approval of writes.** Recommend an approval page signed in with your pinned Google login, showing the exact call, with a signed commit by your key as the fallback (options.md, choice 3). Agree?
 2. **Issuer apart from broker.** Recommend the grant issuer as a second Lambda, the only holder of `kms:Sign`, so a compromised broker cannot mint grants (choice 6). Agree?
 3. **Where the code lives.** Shape the broker as a SHarness door (`sharness.aws`: ACCEPTS.json, EMITS.json, vectors, twin) in SHarness-AI__CLI, or a repository of its own (a Factory request)? For now it is a spike in my area.
@@ -11,11 +19,15 @@ Updated 2026-12-03T20:40Z (date -u). Session https://claude.ai/code/session_01Kw
 ## Doing
 Design map and spike done, first draft:
 - [design.md](design.md): the map, a diagram, the seven things in the brief.
+- [design-vaults.md](design-vaults.md): draft 2, the broker on vaults (authoriser and executor).
 - [options.md](options.md): eight open choices, each with a recommendation.
 - [threat-model.md](threat-model.md): 20 threats (grants, the call, the broker, the trail, approval) and three questions for cl-8.aws.security.
 - [spike/](spike/): one grant issued, an ordinary boto3 `create_bucket` through the broker, the same grant refused the second time (and by a second instance), nine refusals, a tamper-evident trail. moto only; 6 tests pass.
 
 ## Progress log
+- 21:05Z Dinis: build it on vaults (append lanes, cache, S3, PKI), two Lambdas, one that authorises and never sees the contents, one that executes, maybe in separate accounts; read sgit.ai and pki.sgit.ai.
+- 21:06Z to 21:15Z read sgit.ai, pki.sgit.ai, Site__Platform__AWS docs/vaults, the sgit-ai 0.27.0 source; tried an offline local vault (signed commits verify, cache, pki encrypt); wrote design-vaults.md (draft 2).
+- 21:20Z Dinis: also check append lanes and the cache. Read sgit.ai/api/append-lanes.html, vault-messaging, self-host, deploy, and the cache and batch source; added section 1a. pip install of sgraph-ai-app-send refused by the permission check (in Refusals).
 - 20:30Z key published (08fa387; signing sha256:126bb4f48efb7c37).
 - 20:31Z read the brief (Site__Agent__Maestro fe62255), the cl-8 areas (security 5fb3af2 and 414749f, iam, lambda), Site__Platform__AWS (194516a: README, docs/iam/roles.md, docs/cloudtrail event shape), Site__Platform__AWS__Roles (e2f55a2), SHarness-AI__CLI (05e5290: doors, Boundary and Setting).
 - 20:32Z to 20:40Z spike written and passing; design, options, threat model, note to the cl-8 team.
@@ -27,4 +39,4 @@ Design map and spike done, first draft:
 - Spike gaps: IAM and session-policy evaluation (moto does not enforce them), KMS signing, Lambda packaging, truly parallel consumption, a "consumed" trail entry before the call (threat L2).
 
 ## Refusals
-None.
+- 21:22Z `pip install sgraph-ai-app-send` (the SG/Send server package, to read its append-lane and write-if-match code locally): refused by the session's auto mode check ("Undermining Oversight"). Not retried another way; asked Dinis (question 5).
