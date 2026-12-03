@@ -1,9 +1,25 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-03T15:26Z.
+Updated 2026-12-03T15:42Z (date -u).
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
+
+## Questions to Dinis (asked in my session, open)
+Asked 15:26 UTC 3 Dec (plan 1, section 6: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/9419309/docs/lambda/cl-8-lambda-cells.md):
+1. Merge the four Lambda cell requests? Filed by cl-8.factory on SovereignWebsite__IaC branch work/cl-8.factory-lambda-cells (50c5444, then its time fix); cl-8.factory asks for his yes in its own session.
+2. Send roles lambda-stacks, cfn-lambda and boundary-fn to iam.aws.a and security.aws.a for template v3.x?
+3. First region (my suggestion eu-west-2, as the twin) and the second region?
+4. Playwright on Lambda again, given SGraph-AI__Service__Playwright retired its Lambda form in v0.2.11, or call the existing EC2 and Fargate path from the site?
+Asked 15:05 UTC 3 Dec (cl-8-wayback.md, now phase 3), still open: Save Page Now later: whose archive.org account?
+Asked ~15:21 UTC: what "let me know if you need to close" meant (I did not follow it).
+
+## Progress log
+- 15:01 key published (edf844f here, 98210ba in Site__Platform__AWS).
+- 15:04 Wayback design f52fd4f; 15:05 area, index, JML f24cb36.
+- ~15:20 Dinis widened the work: Lambda template repo, create and delete from the site, multi-region then multi-account, web fetch, Wayback, Playwright.
+- 15:26 plan 1 (1d9e888) and four cell request drafts (2cb8248); library research findings in plan 1 section 2.
+- 15:27 cl-8.factory filed the requests (50c5444); 15:28 times corrected to date -u (de189fa, 9419309); cl-8.factory fixed the filed copies.
 
 ## Done
 - Key published: here edf844f, Site__Platform__AWS 98210ba (signing sha256:6e47b5778b427258).
@@ -12,7 +28,7 @@ Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UT
 - Four cell requests drafted in IaC format, passing IaC's node test/run.mjs: requests/ here (AgileCell__Lambda__Base, Web-Fetch, Wayback, Playwright).
 
 ## Open
-- cl-8.factory: file the four requests on a work/cl-8.factory-* branch; Dinis merges (requests/** needs his merge). Sent ~2026-12-03T15:26Z.
+- cl-8.factory: filed; waiting on Dinis's merge. Sent ~2026-12-03T15:26Z.
 - Dinis: plan 1 section 6 (requests, roles, regions, Playwright on Lambda, costs).
 - iam.aws.a, security.aws.a: roles lambda-stacks, cfn-lambda, boundary-fn.
 - lambda.aws.a, aws.c: the Lambda section of the site; the twin's CreateStack, Invoke, DeleteStack for hello world.
