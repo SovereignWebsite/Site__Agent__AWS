@@ -1,5 +1,21 @@
 {
   "about": "Each agent of this type and the path to its agent.json. Every agent adds its own entry when it starts.",
   "site": "aws.agents.sovereignweb.site",
-  "owners": []
+  "owners": [
+    {
+      "owner": "dinis-cruz",
+      "accounts": [
+        {
+          "account": "cl-8",
+          "agents": [
+            {
+              "agent": "cl-8.aws.lambda@dinis",
+              "role": "lambda",
+              "agent_json": "/factory/dinis-cruz/cl-8/lambda/agent.json"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

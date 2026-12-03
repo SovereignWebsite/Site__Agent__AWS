@@ -1,0 +1,264 @@
+{
+  "schema": "agent.jml/1",
+  "event": "joiner",
+  "agent": "cl-8.aws.lambda@dinis",
+  "account": "cl-8",
+  "cell": "AWS",
+  "session": "https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s",
+  "at": "2026-12-03T15:05Z",
+  "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
+  "change": "",
+  "checks": [
+    {
+      "group": "identity",
+      "id": "name",
+      "label": "Name as signed",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "edf844f",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) edf844f",
+        "out": "Agent: cl-8.aws.lambda@dinis"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "session",
+      "label": "Session",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/lambda/agent.json",
+        "quote": "https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "key-published",
+      "label": "Own signing key published",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/edf844f/site/keys/cl-8.aws.lambda.json",
+        "commit": "edf844f",
+        "quote": "signing_fingerprint sha256:6e47b5778b427258"
+      },
+      "note": "also Site__Platform__AWS 98210ba"
+    },
+    {
+      "group": "identity",
+      "id": "signing-verified",
+      "label": "My commits verify against my key",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "edf844f",
+        "cmd": "node verify.mjs jml.json --repo . (Site__Agent__ABP account-d/jml)",
+        "out": "edf844f is signed by sha256:6e47b5778b427258 alone"
+      },
+      "note": ""
+    },
+    {
+      "group": "identity",
+      "id": "area",
+      "label": "Area files and index entry",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/lambda/",
+        "path": "site/factory/dinis-cruz/cl-8/lambda"
+      },
+      "note": "listed in site/factory/index.json"
+    },
+    {
+      "group": "mandate",
+      "id": "instructs",
+      "label": "Who instructs",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/lambda/role.md",
+        "quote": "Only Dinis Cruz instructs, in my own session."
+      },
+      "note": ""
+    },
+    {
+      "group": "mandate",
+      "id": "mandate",
+      "label": "The words that started me",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/5c79fcd/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda.md",
+        "quote": "I want to work on the creation of a Lambda function that's going to help with making calls to the Wayback Machine."
+      },
+      "note": "a relay: Dinis's words in cl-8.conductor.aws's session, quoted in its brief"
+    },
+    {
+      "group": "mandate",
+      "id": "reports-to",
+      "label": "Who I report to",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/lambda/agent.json",
+        "quote": "reports_to: cl-8.conductor.aws@dinis"
+      },
+      "note": "cell AWS"
+    },
+    {
+      "group": "mandate",
+      "id": "role",
+      "label": "Role, does and never",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/lambda/role.md"
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "abp",
+      "label": "ABP in force",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__AWS",
+            "path": "site/policy/abp.json",
+            "sha256": "be5242f7739ff2bc"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Platform__AWS",
+            "path": "site/policy/abp.json",
+            "sha256": "53038a370c0280ef",
+            "commit": "f52fd4f"
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "grant",
+      "label": "My role in the ABP",
+      "status": "partial",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/f52fd4f/site/policy/abp.json",
+        "quote": "no role for cl-8.aws.lambda; lambda.aws.a and lambda.aws.c hold docs/lambda/**"
+      },
+      "note": "none: unidentified in both policies; I write only my own area here and docs/lambda/cl-8-wayback.md there, per my brief"
+    },
+    {
+      "group": "policy",
+      "id": "claude-md",
+      "label": "CLAUDE.md read",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "items": [
+          {
+            "repo": "SovereignWebsite/Site__Agent__AWS",
+            "path": "CLAUDE.md",
+            "sha256": "bb169c03023c4645"
+          },
+          {
+            "repo": "SovereignWebsite/Site__Platform__AWS",
+            "path": "CLAUDE.md",
+            "sha256": "d3b055dcb4aa6902"
+          }
+        ]
+      },
+      "note": ""
+    },
+    {
+      "group": "policy",
+      "id": "hold",
+      "label": "No HOLD.md",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "cmd": "test -e HOLD.md (both repositories)",
+        "out": "absent"
+      },
+      "note": ""
+    },
+    {
+      "group": "repositories",
+      "id": "repos",
+      "label": "Repositories and access",
+      "status": "done",
+      "proof": "public",
+      "evidence": {
+        "commit": "98210ba",
+        "quote": "Site__Agent__AWS: push (attached at creation, pushed edf844f). Site__Platform__AWS: push (add_repo access push, pushed 98210ba, f52fd4f). Read by public clone: Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro."
+      },
+      "note": "no refusals"
+    },
+    {
+      "group": "access",
+      "id": "connectors",
+      "label": "Connectors",
+      "status": "partial",
+      "proof": "session",
+      "evidence": {
+        "tool": "session tool list",
+        "result": "a Claude Docs MCP server and claude-code-remote attached"
+      },
+      "note": "attached, none granted; Docs not used"
+    },
+    {
+      "group": "access",
+      "id": "secrets",
+      "label": "Secrets held",
+      "status": "done",
+      "proof": "session",
+      "evidence": {
+        "tool": "tools/setup-signing.sh",
+        "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sg-send/keys/ (mode 600, this container only)"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "vaults",
+      "label": "Vaults",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "none",
+        "result": "no vault ids held"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "schedules",
+      "label": "Scheduled wakes",
+      "status": "n/a",
+      "proof": "session",
+      "evidence": {
+        "tool": "agent.json wake",
+        "result": "none"
+      },
+      "note": ""
+    },
+    {
+      "group": "access",
+      "id": "sessions",
+      "label": "May start or archive sessions",
+      "status": "n/a",
+      "proof": "public",
+      "evidence": {
+        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/5c79fcd/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda.md",
+        "quote": "Start, stop or change a session or scheduled task."
+      },
+      "note": "under Never in my brief"
+    }
+  ]
+}
