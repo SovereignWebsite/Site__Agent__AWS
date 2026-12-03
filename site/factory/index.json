@@ -12,6 +12,11 @@
               "agent": "cl-8.aws.lambda@dinis",
               "role": "lambda",
               "agent_json": "/factory/dinis-cruz/cl-8/lambda/agent.json"
+            },
+            {
+              "agent": "cl-8.aws.iam@dinis",
+              "role": "iam",
+              "agent_json": "/factory/dinis-cruz/cl-8/iam/agent.json"
             }
           ]
         }

@@ -1,0 +1,39 @@
+{
+  "name": "cl-8.aws.iam@dinis",
+  "account": "cl-8",
+  "cell": "AWS",
+  "session": "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd",
+  "role": "identity and access for aws.platform.sovereignweb.site: how the owner gives a second Google identity access and manages users, twin first; nothing changes in a real account without Dinis's Approve",
+  "reports_to": "cl-8.conductor.aws@dinis",
+  "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's ask in that session, ~15:26 UTC 3 Dec 2026",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/9d96608/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
+  "keys": {
+    "home": {
+      "file": "site/keys/cl-8.aws.iam.json",
+      "fingerprint": "sha256:c4dd7a862e7cfddf",
+      "signing_fingerprint": "sha256:a405a5a14ceb93b1",
+      "commit": "6f509e0 (here); not yet in Site__Platform__AWS (no push access)"
+    }
+  },
+  "state": "active",
+  "wake": "none (no scheduled task)",
+  "waiting_on": [
+    {
+      "what": "push access to SovereignWebsite/Site__Platform__AWS: add_repo access push was refused: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\"",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T15:28Z"
+    },
+    {
+      "what": "which role the second Google identity takes (daily, change or admin) and which stack is live in the account",
+      "who": "Dinis Cruz",
+      "since": "2026-12-03T15:28Z"
+    }
+  ],
+  "repositories": [
+    "SovereignWebsite/Site__Agent__AWS (home, push; pushed 6f509e0)",
+    "SovereignWebsite/Site__Platform__AWS (project; push refused, read through public clone of dev at 1d9e888)",
+    "SovereignWebsite/Site__Platform__AWS__Roles (read, public clone, dev e2f55a2)",
+    "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
+  ],
+  "updated": "2026-12-03T15:28Z"
+}
