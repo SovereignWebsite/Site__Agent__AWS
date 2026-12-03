@@ -6,11 +6,16 @@ Updated 2026-12-03T15:42Z (date -u).
 Ready for Dinis's conversation on user management on Google OAuth on AWS. First draft of the threat model: threat-model-oauth-users.md here (T1 to T23). AWS behaviours not yet quoted from AWS's pages are marked [to confirm].
 
 ## Questions to Dinis (asked in my session, 2026-12-03 ~15:32 UTC; no answer yet)
-1. Shape: (a) IAM only (people in trust policies, changed by reviewed stack updates), or (b) a broker in AWS (a function that verifies the Google token, reads the rules, and assumes a role for the person)?
+1. Shape: answered in part: IAM only for now, broker later. (a) IAM only (people in trust policies, changed by reviewed stack updates), or (b) a broker in AWS (a function that verifies the Google token, reads the rules, and assumes a role for the person)?
 2. Who may approve a new person, and may one approver ever be enough?
 3. GitHub permissions: shown only until R-030 is closed (GitHub cannot yet tell Dinis from an agent), or do you accept that risk knowingly?
 4. Team size in the first year (decides whether trust policies can hold everyone, T5)?
 5. Are the team's Google accounts Workspace accounts under one domain, or personal ones?
+
+## Dinis said (in my session, ~15:50 UTC 3 Dec)
+"can you create a set of infographics for me to understand this. Also, I like that broker concept, but it's okay. It's okay for now. This requires IAM permission that locks the OAuth ID. It's not a problem because we can do it programmatically, right? And so, can you show me who would do that? Who would do that sign-in service? And what's the other alternatives?"
+
+My answer: yes, IAM only first, people added programmatically by a stack change set; adding is admin, so propose and apply by two identities; trust size caps it at a few dozen per role [to confirm]. Broker later: built by cl-8.aws.lambda, IAM by cl-8.aws.iam, reviewed by me, site code landed by aws.a, Approve by Dinis. Alternatives: Cognito identity pools, IAM Identity Center with Google Workspace, IAM SAML with Workspace. Infographics: https://claude.ai/artifact/4m44RkoWZsiLZmDnvo5U7t (private to Dinis).
 
 ## Progress
 - 15:28 to 15:30 UTC: key published (625e7f7 here, 194516a in Site__Platform__AWS); area, index entry and JML joiner (6e7aa9f).
