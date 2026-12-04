@@ -13,6 +13,8 @@ From now on every question to Dinis and every progress update goes here, in a co
 2. Which slot does the second Google identity take: Daily only, or Admin? (Template v3.1 allows, with two accounts, one account Daily and Change, the other Admin. The account used in Claude also runs agents, which argues for reads only, and then Admin needs a third account.)
 3. Push to SovereignWebsite/Site__Platform__AWS: add_repo with access push was refused again (below). Will you grant it, or should I keep to reading it and writing only here?
 4. Team design, security's questions (threat model 5fb3af2, section 4): shape (a) IAM only or (b) a broker (security's 414749f records you chose IAM only for now; I will confirm with you); who approves a new person; first-year team size (trust policy length quota, T5); Google Workspace or personal Google accounts?
+5. Lambda roles (my review d06b5b0, point 2): may lambda-stacks and cfn-lambda be written exceptions to the catalogue's every_role denies (PassRole, CreateRole, service-role change sets)?
+6. Lambda roles (point 8): one shared boundary for every function, or a boundary per function when it needs more than its logs?
 
 ## Session 1's answer, in short (read of Site__Platform__AWS dev 1d9e888; no AWS or Google call)
 - Today bootstrap.yaml v2.2 trusts one Google sub on both roles, so a second identity cannot get in. Template v3.1 (site/apply/, draft) has DailySub, ChangeSub, AdminSub and a separate admin client id. Trust changes are console-only.
