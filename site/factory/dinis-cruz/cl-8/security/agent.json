@@ -16,14 +16,9 @@
       "commit": "dc10618 (here); not yet in Site__Platform__AWS (gen 1 had 194516a there; republish when I must push there)"
     }
   },
-  "state": "paused",
+  "state": "active: OAuth user management for aws.platform.sovereignweb.site (resumed 13:15Z)",
   "wake": "none (no scheduled task)",
   "waiting_on": [
-    {
-      "what": "word to resume (strategy being clarified)",
-      "who": "Dinis Cruz or cl-8.conductor.aws@dinis",
-      "since": "2026-12-04T02:12Z"
-    },
     {
       "what": "answers to questions 2 to 5 and D2 (review account B's broker?)",
       "who": "Dinis Cruz",
@@ -40,7 +35,7 @@
     "SovereignWebsite/Site__Platform__AWS (project; not attached in gen 2, attach only to push)",
     "Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro (read, clone --depth 1)"
   ],
-  "updated": "2026-12-04T04:26Z",
+  "updated": "2026-12-04T13:20Z",
   "generations": [
     {
       "n": 1,

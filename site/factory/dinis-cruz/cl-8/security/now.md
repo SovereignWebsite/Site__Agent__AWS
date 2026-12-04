@@ -1,5 +1,12 @@
 # cl-8.aws.security@dinis: now
 
+## WHERE IT STANDS (2026-12-04T13:20Z, date -u): RESUMED
+- **Resumed** at 13:15Z by cl-8.aws.conductor gen 3 (session_015gaHdeQDC5PR1nZiS9cSMY), relaying Dinis 13:14:01Z in cl-8.maestro gen 6's session: "yes, resume the AWS cell" (checked at source: Site__Agent__Maestro 32912fd now.md; Site__Agent__Conductor aws/now.md). Title 🟣 ▶️.
+- **First focus** (Dinis in the conductor's session ~13:15Z, relayed): "hi, can we focus first on the main AWS Oauth access the one from https://aws.platform.sovereignweb.site/". So: user management on Google OAuth for that platform, with cl-8.aws.iam leading the access itself (gen 5, session_015gaHdaqMRPfJnq6f1ExsdB).
+- **Start from:** threat-model-oauth-users.md (T1 to T23) and questions 2 to 5 below. Facts in its section 2 re-checked against Site__Platform__AWS dev dded9e4: bootstrap.yaml still trusts one person per role, StringEquals on accounts.google.com:aud and :sub (lines 29 to 34, 71 to 76). Unchanged.
+- **Dinis talks to me in this session**; his words here instruct me.
+- **Limits:** design and docs only. No spend, no change to the live site or AWS without his word. Push to Site__Platform__AWS waits on him (aws-platform-push). The Lambda roles review comes after this.
+
 ## GEN 2 SET UP (2026-12-04T04:27Z, date -u)
 Generation 2 (session_015gaHdeZ8xfepASeTCKrrg9), started by cl-8.conductor.aws gen 2 (session_015gaHdaDUQUAkjchynTGfhK), brief Site__Agent__Conductor ae02540 site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-2.md.
 - **Key:** dc10618, site/keys/cl-8.aws.security.json, signing sha256:21a67e6e72977086; replaces gen 1's key by design (Owner override, signed record Site__Agent__Decisions 2026-12-04__key-replacement-by-design). Not yet published in Site__Platform__AWS: waits until I must push there.
