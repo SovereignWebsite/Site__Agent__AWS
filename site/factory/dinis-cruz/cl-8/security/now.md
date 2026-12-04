@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+15:55Z: reviewed iam/agent-access.yaml draft 1 (c47b042; v2.2 live, SG/Send eu-west-2, same account, per iam relaying Dinis ~15:40Z): onboarding review round 3, G1 High (deny every _ name), G2 High (released templates must not take routing or origin parameters), G3 High (alarm misses eu-west-2 and UpdateFunctionCode), G4 to G9. Sent to cl-8.aws.iam gen 6.
+
 15:34Z: onboarding review round 2: A1 to A7 in (iam draft 3, section 7); one note: pin TemplateUrl on CreateChangeSet with Null false, no CreateStack or UpdateStack. A3 put to Dinis by iam in its session; reads only until he answers.
 
 15:35Z: reviewed cl-8.aws.iam's onboarding-agent-account.md draft 2 (d6ae4b0, at Dinis's word in iam's session ~15:29Z): reviews/2026-12-04__onboarding-agent-account.md. A1 High (TXT and challenge names prove domain control), A2 High (change sets and UpdateFunctionCode: pinned templates and code signing), A3 High (where the agent's credential lives; threat model T26), A4 to A7. Sent to cl-8.aws.iam gen 6.
