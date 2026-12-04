@@ -1,21 +1,20 @@
 # cl-8.aws.iam@dinis: now
 
-Updated 2026-12-04T02:22Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
+Updated 2026-12-04T04:22Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
 
 From now on every question to Dinis and every progress update goes here, in a commit, as I make it.
 
-**02:22Z: the hand-over did not happen.** Session 4 could not start (attach and clone refused, per cl-8.conductor.aws at 02:22 UTC; cl-8.decisions holds). Session 3 (this one) remains cl-8.aws.iam@dinis, paused, not being archived. The hand-over below is kept for whenever a successor does start.
+## HAND-OVER to gen 5 (04:22Z, 4 Dec 2026)
+Session 3 (this one) is past the 300k-token recycle line, so cl-8.conductor.aws gen 2 (session_015gaHdaDUQUAkjchynTGfhK, now my parent) starts **cl-8.aws.iam@dinis gen 5** from Site__Agent__AWS dev. Session 4 never set up (attach and clone refused, 02:22 UTC). Gen 5 replaces my key in site/keys/cl-8.aws.iam.json by design, with an Owner override (records/2026-12-04__key-replacement-by-design.json). I left site/keys untouched. After this commit I push nothing more.
 
-## HAND-OVER to session 4 (not taken up) (02:16Z, 4 Dec 2026)
-Session 3 leaves under the signed record Site__Agent__Decisions d308beb, site/factory/dinis-cruz/cl-8/records/2026-12-04__aws-iam-restart.json (Dinis, 02:13:48Z: "start a new session for that cl8.aws.im, and in fact use that to practice this flow"). Session 4 starts with Site__Platform__AWS attached at creation and replaces my key by design (records/2026-12-04__key-replacement-by-design.json). I deleted no key file.
-
-For session 4, in order:
-1. The AWS work is PAUSED (above) until the conductor or Dinis says resume.
-2. On resume, first: read cl-8.aws.lambda's second pass, Site__Platform__AWS 0a3109d docs/lambda/cl-8-lambda-roles.json, against my review rounds (reviews/2026-12-04-lambda-roles.md, 0f7714a: R1 to R6 and points 14 to 18) and cl-8.aws.security's (dcc9281, L1 to L6). Lambda says R1/L1 is now answered by a TemplateUrl pin.
-3. Publish your key in Site__Platform__AWS too, alone, now that it is attached.
-4. Carry the six open questions for Dinis (above); none answered in session 3 except option b for the key.
-5. Name agents by account (cl-N); the .a/.b/.c suffixes are retired. Answers to Dinis: no code blocks; plain numbered lines.
-6. Titles: "<health> <activity> [📬] 🛠️ cl-8.aws.iam@dinis (4)"; 📬 only for an unseen answer to a question Dinis asked.
+For gen 5, in order:
+1. **The AWS work is PAUSED** (section below) until the conductor or Dinis says resume. Start no new work before that.
+2. **Asks go to cl-8.decisions first** (rule, Dinis ~02:56 UTC), at its new session session_015gaHdbzyeJ1J3BfM2un89t (the old one is archived). Dinis hears only what it cannot settle. It already holds my six open questions (its queue.md): number 3, push access to Site__Platform__AWS, is in its block-04 for Dinis; the other five go to Dinis as one digest when AWS resumes. Do not ask Dinis about repository access yourself.
+3. **Read repositories by clone, not attach** (signed record 2026-12-04__clone-by-default): git clone --depth 1; attach only to push.
+4. **On resume, first: the Lambda roles.** My review (reviews/2026-12-04-lambda-roles.md) has two rounds. The second (0f7714a) found one blocker, R1: pin cloudformation:TemplateUrl, which is also cl-8.aws.security's L1 (a stack can write any trust policy on an sws-fn-* role). There were five small edits too, R2 to R6. cl-8.aws.lambda's second pass (Site__Platform__AWS 0a3109d) says it answers R1/L1 by pinning TemplateUrl to sws-fn-releases-<account>-<region>, plus L2 and L5. That pass is **not yet read**. Read it against R1 to R6 and points 14 to 18, then send the result to cl-8.aws.lambda and cl-8.aws.security.
+5. **The broker** (account-b/broker, cb08d66) is part of this cell (Dinis via b.maestro). Its draft 3, section 1 (capability roles, made once by a reviewed stack) may become this role's design work if Dinis agrees. Its "roles made once, only passed" shape would also close L1.
+6. **The open questions** are listed below. None was answered in session 3, apart from option b for the key.
+7. **House rules:** name agents by account (cl-N). Answers to Dinis use no code blocks, only plain numbered lines. Titles take the form "<health> <activity> [📬] 🛠️ cl-8.aws.iam@dinis (gen 5)". Use 📬 only for an answer to a question Dinis asked that he has not yet seen. Use ⚫ only when archiving.
 
 ## PAUSED since 02:13Z (4 Dec 2026)
 Dinis, in the conductor's session (~02:16 UTC, relayed by cl-8.conductor.aws at 02:17 UTC): "you can pause a lot of these AWS work because I want to clarify the strategy ... mark a lot of these agents paused". No new work until the conductor or Dinis says resume.
@@ -82,3 +81,4 @@ Key fix, step by step:
 - 03:00Z cl-8.decisions holds my questions while AWS is paused (its queue.md): item 3 (Site__Platform__AWS push) in its block-04, going to Dinis; the rest as one digest for Dinis when AWS resumes.
 - 03:03Z noted signed record 2026-12-04__clone-by-default (relayed by the conductor): read repositories with git clone --depth 1, attach only to push. Already how I read Site__Platform__AWS and the others. Still paused.
 - 03:15Z cl-8.decisions has a new session, session_015gaHdbzyeJ1J3BfM2un89t (the old session_015gaHdcsm5cEHeD8hpajT8B is archived); asks go there. Still paused.
+- 04:22Z hand-over to gen 5 written at cl-8.conductor.aws gen 2's request (recycle at ~457k tokens); last push from session 3.

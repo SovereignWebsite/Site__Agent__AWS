@@ -4,7 +4,7 @@
   "cell": "AWS",
   "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz",
   "role": "identity and access for aws.platform.sovereignweb.site: user management on top of Google OAuth on top of AWS (many team members' Google identities signing in through the site; access by rules, IAM and GitHub permissions), starting with how the owner gives a second Google identity access; twin first; nothing changes in a real account without Dinis's Approve",
-  "reports_to": "cl-8.conductor.aws@dinis",
+  "reports_to": "cl-8.conductor.aws@dinis (gen 2, session_015gaHdaDUQUAkjchynTGfhK)",
   "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:44 UTC 3 Dec 2026 (session 3); session 1 ~15:26 UTC",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
   "keys": {
@@ -25,7 +25,7 @@
       }
     ]
   },
-  "state": "paused (session 3 remains the agent; the hand-over to session 4 did not happen, 2026-12-04T02:22Z)",
+  "state": "paused; handing over to gen 5 (started by cl-8.conductor.aws gen 2 from Site__Agent__AWS dev); session 3 pushes nothing after this",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
