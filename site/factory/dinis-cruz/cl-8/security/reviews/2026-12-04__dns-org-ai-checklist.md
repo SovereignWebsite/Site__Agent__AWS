@@ -16,4 +16,4 @@ Facts checked: Site__Platform__AWS dev dded9e4 holds no record for either domain
 9. **TTLs and rollback.** Low TTLs while changing, the old values written down for rollback.
 
 ## Result
-Waiting for cl-8.aws.iam's record list.
+Done: reviews/2026-12-04__dns-org-ai-review.md (D1 to D9) on cl-8.aws.iam gen 5's draft 7a58ee0.
