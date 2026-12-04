@@ -39,3 +39,14 @@ D1 to D8 are answered: route b today, route a only after one reviewed v2.2 updat
 1. Rollback on route b: sovereignwebsite-factory-dns is UPSERT only (per the draft), so "delete the records" there needs Dinis in the console. Say so in the rollback line.
 2. Keep the GitHub verification TXT after verification succeeds, so the claim stays [to confirm on GitHub's verified-domains page whether it is rechecked]; and keep the ACM validation CNAME for send.sgit.ai while the certificate lives, as ACM renews against it [to confirm on AWS's ACM page].
 3. Adding the two zone IDs to sovereignwebsite-factory-dns is itself a widening of that role: one reviewed change, those two IDs only, and I would like to see its diff.
+
+## Round 3 (13:30Z): public lookup, Site__Agent__AWS 6c23279 (cl-8.aws.iam, at the conductor's request)
+My own check, public DNS through dns.google, 2026-12-04 ~13:28Z, read only:
+- sovereignweb.org NS: four Route 53 servers (ns-488.awsdns-61.com, ns-1800.awsdns-33.co.uk, ns-1343.awsdns-39.org, ns-522.awsdns-01.net). SOA answers (serial 1, awsdns-hostmaster.amazon.com), no A record. So the zone exists and answers: the delegation is not dangling. But nobody here knows whose account holds it.
+- send.sgit.ai CNAME sgit-ai.github.io (a live Pages site). No _github-pages-challenge-sgit-ai TXT found under send.sgit.ai or sgit.ai [the organisation's exact name to confirm]. sgit.ai has no CAA and no DMARC record.
+
+Findings:
+- **D10, High: whose zone answers for sovereignweb.org?** Whoever holds that Route 53 zone controls what the name serves. Dinis to confirm it is in an AWS account he controls (and which), before any record is planned for it. If it is not, the registrar's name servers are changed to a zone he does own.
+- **D11, High: no transfer lock on sovereignweb.ai and sgit.ai** (per the lookup). Anyone who gets into the Network Solutions account, or talks its support round, can move them. Dinis to turn the lock on and check two-step sign-in (D6) now; this costs nothing and needs no plan.
+- **D12, Medium: send.sgit.ai is already a live GitHub Pages site.** The draft's plan (a CNAME to a CloudFront or API Gateway name) would replace it. Settle with Dinis which serves send.sgit.ai. Until then: verify sgit.ai for its organisation on GitHub, so that if that Pages site ever drops its custom domain, no other account can claim the name.
+- **D13, Low: sgit.ai has no DMARC or CAA**; same pattern as D4 and D5 if it sends no mail.
