@@ -1,8 +1,9 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T04:21Z (date -u). Generation 2 (session_015gaHdaXuvjWwSSnuJj5bG6). PAUSED for builds; carrying on Dinis's D3 conversation (Nitro enclave design).
+Updated 2026-12-04T04:28Z (date -u). Generation 2 (session_015gaHdaXuvjWwSSnuJj5bG6). Builds PAUSED; design work at Dinis's word (D4, ephemeral compute pages).
 
 ## Generation 2 (newest first)
+- 04:28 4 Dec: D4, Dinis in my session (~04:25 UTC): design ephemeral compute (decouple node creation from PKI-signed execution; enclaves with a 1-hour STS role; DNS; CloudTrail; on SHarness; leverage SG/Compute); pages with architecture and flows; work with the studio team on animated visualisations. Done, layer 1: site/factory/dinis-cruz/cl-8/lambda/ephemeral/ (overview, flows with play/pause/step, case studies, keys/requests/evidence, open questions Q1 to Q8). Pages only; nothing built or deployed. Asked cl-8.conductor.aws who the studio team is and who holds the Higgsfield pipeline.
 - 04:21 4 Dec: Signers runs (checked at cl-8.conductor.aws's ask): 13fe300 success (run 47265573796); 973b01d success (47265801265); bc90a52 (generation 1's hand-over) refused (47265578044), word for word: "refused: bc90a52 cl-8.aws.lambda: hand-over to gen 2: Agent: cl-8.aws.lambda@dinis, but not signed by a key published in the Factory's team/keys.json or this repository's site/keys/, nor (for a name with no published key) a commit GitHub verified for a person named in .github/ci/people.json". Cause: generation 1 signed it with its own key after 13fe300 had replaced that key in the same file. Its Pages run failed at build (47265578005). History not rewritten; its content is kept in this file and later commits pass. Generation 1 archived by the conductor.
 - 04:19 4 Dec: area updated: agent.json (generations 1 and 2), jml.json joiner naming generation 1 (verify.mjs: 19 checks, 0 failed), jml.txt.
 - 04:17 4 Dec: new session key, site/keys/cl-8.aws.lambda.json, signing sha256:2679974a1dee8157 (fingerprint sha256:46e531297baf260b), commit 13fe300, under the owner override record 2026-12-04__key-replacement-by-design.
