@@ -138,11 +138,11 @@ Shape right; sections 3 and 6b right with these fixes. They override 6b and 6c w
 10. **G3b (round 4, cdf4bfa):** CloudTrail names Lambda calls with a version suffix (UpdateFunctionCode20150331v2, PublishVersion20150331 [to confirm]), so both rules match them by prefix. Check one mail per event in the twin or at the first deploy. With this, security holds agent-access.yaml and agent-alarm-eu-west-2.yaml ready for Dinis via cl-8.decisions; writes wait on A3.
 11. **G7, settled by cl-8.aws.lambda (ac418d8, 5b):** templates/ holds only the current and previous release, keys templates/sws-send-<stack>/<version>.yml, never overwritten; older ones move to archive/, outside the pin. And a deny on any TemplateUrl with a query string or fragment (a ?versionId= could reach an older version of the same key [to confirm]) or under archive/.
 
-## 9. First zone: factory.sovereignweb.site (Dinis, in this session, ~16:00 UTC)
+## 9. First zone: factory.sovereignweb.site (Dinis, in this session, ~22:29 UTC)
 
 His words: "yes zip for SG/Send is what we are using on the main one; but lets start with allowing my current account to set up this zone factory.sovereignweb.site". So send-packaging is zip (code signing applies, A2), and the first zone is factory.sovereignweb.site.
 
-Public lookup, dns.google, ~16:00 UTC: factory.sovereignweb.site does not exist (NXDOMAIN), answered by the sovereignweb.site zone (SOA ns-707.awsdns-24.net). Nothing to move or break.
+Public lookup, dns.google, ~22:29 UTC: factory.sovereignweb.site does not exist (NXDOMAIN), answered by the sovereignweb.site zone (SOA ns-707.awsdns-24.net). Nothing to move or break.
 
 A subdomain zone takes two things: the zone itself, and an NS record for factory.sovereignweb.site in the parent zone sovereignweb.site, pointing at the new zone's four name servers.
 
