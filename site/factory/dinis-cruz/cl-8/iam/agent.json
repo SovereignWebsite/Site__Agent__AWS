@@ -4,7 +4,7 @@
   "cell": "AWS",
   "session": "https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB",
   "role": "identity and access for aws.platform.sovereignweb.site: user management on top of Google OAuth on top of AWS (many team members' Google identities signing in through the site; access by rules, IAM and GitHub permissions), starting with how the owner gives a second Google identity access; twin first; nothing changes in a real account without Dinis's Approve",
-  "reports_to": "cl-8.aws.conductor@dinis (gen 3, session_015gaHdeQDC5PR1nZiS9cSMY; gen 2 archived)",
+  "reports_to": "cl-8.aws.conductor@dinis (gen 4, session_015gaHdcJPtHHKNwrCtitCpD)",
   "started_by": "cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK), 4 Dec 2026 ~04:32 UTC, recycling gen 3; brief Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md (ae02540)",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
   "keys": {
@@ -32,7 +32,7 @@
       }
     ]
   },
-  "state": "active since 13:14Z 4 Dec (Dinis: resume the AWS cell); focus 1: OAuth access to AWS from aws.platform.sovereignweb.site; design and docs only",
+  "state": "active, handing over to gen 6 at ~241k tokens (hand-over in now.md, 13:25Z); DNS first, then OAuth access; design and docs only",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -51,7 +51,7 @@
     "SovereignWebsite/Site__Platform__AWS (project; read by git clone --depth 1; push attach refused three times in gen 3)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, Site__Platform__AWS__Roles (read, clone)"
   ],
-  "updated": "2026-12-04T13:20Z",
+  "updated": "2026-12-04T13:25Z",
   "session_number": 5,
   "predecessors": [
     "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
