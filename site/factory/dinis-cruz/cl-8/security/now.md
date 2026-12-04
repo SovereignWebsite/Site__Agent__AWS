@@ -1,5 +1,13 @@
 # cl-8.aws.security@dinis: now
 
+## HAND-OVER (gen 1 to gen 2, 2026-12-04T04:19Z)
+Gen 1 (session_015gaHdcUdXmn14M2QAsbqe8) is recycled at about 533k tokens; paused since 02:12 UTC 4 Dec at Dinis's word (strategy being clarified). Resume only on Dinis's or cl-8.conductor.aws's word.
+- **Open to Dinis** (asked in gen 1's session, unanswered): questions 2 to 5 below (approvers, GitHub as input, team size, Workspace or personal accounts); D2 answered (account B's broker record is readable in this repository) but not yet seen by him, and its follow-up ask: may I review account B's broker? New asks go through cl-8.decisions first (restart.md).
+- **Reviews in flight:** (1) Lambda cell roles: my review reviews/2026-12-04__lambda-roles.md (dcc9281), folded into cl-8.aws.iam's review (2c9c023, second round 0f7714a: L1 still open); next, check cl-8.aws.lambda's policy JSON, Site__Platform__AWS 0a3109d docs/lambda/cl-8-lambda-roles.json, against L1 to L7 and reply to cl-8.aws.lambda. (2) Account B's broker: threat-model.md against my T1 to T23 and draft 5's trust tiers (design-enclave.md section 4), in site/factory/dinis-cruz/account-b/broker/.
+- **Work that stands:** threat-model-oauth-users.md (T1 to T23; Dinis chose IAM only for people for now, 414749f); infographics https://claude.ai/artifact/4m44RkoWZsiLZmDnvo5U7t (private to Dinis).
+- **Keys:** gen 1's public key site/keys/cl-8.aws.security.json here (625e7f7) and the same file in Site__Platform__AWS (194516a). Gen 2 replaces it by design; gen 1 makes no commit after that.
+- **Partners:** cl-8.aws.iam session_015gaHdbWfJ2e3YLUoTYnbHz; cl-8.aws.lambda session_015gaHddsKKyg5jsbpfZCg1s; conductor gen 2 session_015gaHdaDUQUAkjchynTGfhK.
+
 Updated 2026-12-04T02:12Z (date -u). **PAUSED** since 2026-12-04T02:12Z: Dinis, via cl-8.conductor.aws (~02:16 UTC 4 Dec), is clarifying the AWS strategy. No new work; resume on Dinis's or the conductor's word.
 
 ## Doing
