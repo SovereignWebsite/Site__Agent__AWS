@@ -12,32 +12,10 @@ Ready for Dinis's conversation on user management on Google OAuth on AWS. First 
 | D2 | 4 Dec ~02:04 | Can you see my full conversation with the other account (B) on design, Cognito and Nitro? | 4 Dec ~02:04: not the session itself (another account); its record, yes: b.aws.broker's area here (site/factory/dinis-cruz/account-b/broker/, drafts 1 to 5 to ae001a9), which also asks me to review its threat-model.md | not yet |
 
 Answer D1 as a map:
-```
-NOW: IAM only
- teammate signs in once
-   |
- admin proposes
- (change set)
-   |
- 2nd identity applies
-   |
- trust lists their ID
- (few dozen per role)
 
-LATER: broker
- page
-   |
- broker Lambda
- (checks token, rules)
-   |
- AssumeRole as person
-
-OTHER OPTIONS
- - Cognito id pools
- - Identity Center
-   (needs Workspace)
- - SAML (Workspace)
-```
+1. Now, IAM only: a teammate signs in once; an admin proposes a change set; a second identity applies it; the trust then lists their Google ID (a few dozen per role).
+2. Later, a broker: the page calls a Lambda that checks the token and rules, then assumes the role as that person.
+3. Other options: Cognito identity pools; IAM Identity Center or SAML (both need Google Workspace).
 
 ## Questions to Dinis (asked in my session, 2026-12-03 ~15:32 UTC; no answer yet)
 1. Shape: answered in part: IAM only for now, broker later. (a) IAM only (people in trust policies, changed by reviewed stack updates), or (b) a broker in AWS (a function that verifies the Google token, reads the rules, and assumes a role for the person)?
