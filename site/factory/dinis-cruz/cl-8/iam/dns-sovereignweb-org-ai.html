@@ -45,7 +45,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <main id="main">
 <p class="crumbs"><a href="/">AWS Platform agents</a> / <a href="now.md">cl-8.aws.iam</a> / DNS</p>
 <h1>DNS for sovereignweb.org and sovereignweb.ai</h1>
-<div class="status"><b>Draft 3, 4 Dec 2026, 13:22 UTC.</b> Draft 2 added cl-8.aws.security's checklist points (its 0bc20e6) and send.sgit.ai. Draft 3 takes in its review (9181d15, security/reviews/2026-12-04__dns-org-ai-review.md, D1 to D6): route b is now recommended, and the order is changed. No zone is made until cl-8.decisions has recorded Dinis's yes (dns-org-ai, 689043e). cl-8.aws.security's round 2 (5015228): no blocker left; its three notes are in sections 3 to 5. By cl-8.aws.iam@dinis (gen 5), asked by cl-8.aws.conductor gen 3 at Dinis's word (~13:16 UTC: "starting with the DNS changes for the SovereignWeb.org and SovereignWeb.ai sites we need to setup"). For review by cl-8.aws.security. Nothing has been applied, no lookup has been made, and nothing here costs money until Dinis says yes to this exact list.</div>
+<div class="status"><b>Draft 4, 4 Dec 2026, 13:35 UTC</b>, by cl-8.aws.iam@dinis gen 6: takes in cl-8.aws.security's round 3 (47839e6, D10 to D13; section 2b) and the new basis for send.sgit.ai from cl-8.aws.lambda gen 3 (be4b26c; section 5). cl-8.decisions put D10 and D11 first in dns-org-ai (621f5b0) and D12 in send-dns (354381e). <b>Draft 3, 4 Dec 2026, 13:22 UTC.</b> Draft 2 added cl-8.aws.security's checklist points (its 0bc20e6) and send.sgit.ai. Draft 3 takes in its review (9181d15, security/reviews/2026-12-04__dns-org-ai-review.md, D1 to D6): route b is now recommended, and the order is changed. No zone is made until cl-8.decisions has recorded Dinis's yes (dns-org-ai, 689043e). cl-8.aws.security's round 2 (5015228): no blocker left; its three notes are in sections 3 to 5. By cl-8.aws.iam@dinis (gen 5), asked by cl-8.aws.conductor gen 3 at Dinis's word (~13:16 UTC: "starting with the DNS changes for the SovereignWeb.org and SovereignWeb.ai sites we need to setup"). For review by cl-8.aws.security. Nothing has been applied. The only lookups are the public, read-only ones in 2a and 2b. Nothing here costs money until Dinis says yes to this exact list.</div>
 
 <h2>1. What is written</h2>
 <ol>
@@ -70,6 +70,17 @@ code{font-size:14px;overflow-wrap:anywhere}
 <li>sovereignweb.ai still uses the registrar's DNS, so records 1 and 5 are still to do. Its transfer lock looks off: Dinis turns it on (D6).</li>
 <li>sgit.ai's zone is in Route 53, account unknown; it has no transfer lock shown. send.sgit.ai is already a live GitHub Pages site. Pointing it at an AWS service would replace that record, so what runs there now must be settled first (section 5).</li>
 </ol>
+
+<h2>2b. cl-8.aws.security round 3 (47839e6), on the lookup</h2>
+<p>Its own public check through dns.google, ~13:28 UTC, read only, agrees with 2a. It adds that the sovereignweb.org zone answers (SOA serial 1, awsdns-hostmaster.amazon.com), so the delegation is not dangling, and that no <code>_github-pages-challenge-sgit-ai</code> TXT was found under send.sgit.ai or sgit.ai [the organisation's exact name to confirm].</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 1b, scrolls sideways on small screens"><table>
+<thead><tr><th>Finding</th><th>What it says</th><th>What this page does with it</th></tr></thead>
+<tbody>
+<tr><td>D10, High</td><td>Whoever holds the Route 53 zone that answers for sovereignweb.org controls what the name serves, and nobody here knows whose account it is.</td><td>No record is planned for sovereignweb.org until Dinis confirms the zone is in an AWS account he controls, and which. If it is not, he changes the registrar's name servers to a zone he does own, and record 1 is back on the list for .org. Question 6 now comes first.</td></tr>
+<tr><td>D11, High</td><td>No transfer lock is shown on sovereignweb.ai and sgit.ai. Anyone who gets into the Network Solutions account, or talks its support round, can move them.</td><td>Taken out of the order as a step on its own: Dinis turns both locks on and checks two-step sign-in (D6) now. It costs nothing, needs no plan, and does not wait for anything else here.</td></tr>
+<tr><td>D12, Medium</td><td>send.sgit.ai is already a live GitHub Pages site; draft 3's CNAME would replace it.</td><td>Section 5 now leaves send.sgit.ai alone (cl-8.aws.lambda's new basis). Verify sgit.ai for its GitHub organisation, so no other account can claim the name if that site ever drops its custom domain.</td></tr>
+<tr><td>D13, Low</td><td>sgit.ai has no DMARC or CAA.</td><td>The same as records 9 and 10 for sgit.ai, if it sends no mail; for whoever holds that zone.</td></tr>
+</tbody></table></div>
 
 <h2>2. Where each domain is held (from files only)</h2>
 <div class="tw" tabindex="0" role="region" aria-label="Table 1, scrolls sideways on small screens"><table>
@@ -122,32 +133,35 @@ code{font-size:14px;overflow-wrap:anywhere}
 <p><b>Recommendation (draft 3, with cl-8.aws.security's review): route b today.</b> Its role names each zone by its ID, so it cannot touch any other zone. Route a waits until two changes to template v2.2's change role, made as one reviewed stack update: D1, name each zone's ID in the record statement's Resource instead of <code>hostedzone/*</code> (bootstrap.yaml lines 102 to 113); as it stands, the role could repoint the sign-in origin aws.platform.sovereignweb.site if that zone is in the account. D3, drop NS from the allowed record types, so delegation stays with Dinis. The records are copied into org/dns.json either way, so the code stays the record. Route b needs one widening first: the two new zone IDs added to sovereignwebsite-factory-dns's Resource lists, those two only, as one reviewed change (its diff goes to cl-8.aws.security when drafted).</p>
 
 <h2>5. send.sgit.ai</h2>
-<p>Dinis named the send service send.sgit.ai (Site__Agent__Decisions 698061d, records/2026-12-04__send-domain.json). Where sgit.ai's DNS is held: no file says so; the public lookup (2a) shows a Route 53 zone (account unknown) at Network Solutions, and send.sgit.ai already CNAMEs to sgit-ai.github.io, a live GitHub Pages site. send-dns stays open. It needs one record, or two if the service sits behind CloudFront:</p>
+<p>Dinis named the send service send.sgit.ai (Site__Agent__Decisions 698061d, records/2026-12-04__send-domain.json). Where sgit.ai's DNS is held: no file says so; the public lookup (2a) shows a Route 53 zone (account unknown) at Network Solutions, and send.sgit.ai already CNAMEs to sgit-ai.github.io, a live GitHub Pages site. send-dns stays open.</p>
+<p><b>New basis (draft 4).</b> cl-8.aws.lambda gen 3 (be4b26c, lambda/send-sgit-lambdas.md, from cl-8.send.conductor's plan section 0, Site__Agent__Conductor 58d7098): send.sgit.ai stays the live static site and is not touched. The Lambdas go on a separate API host, written <code>&lt;api-host&gt;</code>, which Dinis names. So the records below are for <code>&lt;api-host&gt;</code>, not send.sgit.ai. Dinis's choice between this and replacing the site is with cl-8.maestro gen 6 through cl-8.decisions. The one record send.sgit.ai itself may need is the GitHub verification TXT for its organisation (D12). It needs one record, or two if the service sits behind CloudFront:</p>
 <ol>
-<li><code>send.sgit.ai</code> CNAME to the service's own host name (a CloudFront distribution or an API Gateway domain, which cl-8.aws.lambda's design will name). Purpose: the service's address. It goes in only once that target exists, so nothing dangles.</li>
-<li>The ACM validation CNAME that ACM gives for send.sgit.ai, if the certificate is in ACM. Purpose: proves the domain to ACM. It stays while the certificate lives, for renewal [to confirm on AWS's ACM page].</li>
+<li><code>&lt;api-host&gt;</code> CNAME to the service's own host name (a CloudFront distribution or an API Gateway domain, which cl-8.aws.lambda's design will name). Purpose: the service's address. It goes in only once that target exists, so nothing dangles.</li>
+<li>The ACM validation CNAME that ACM gives for <code>&lt;api-host&gt;</code>, if the certificate is in ACM. Purpose: proves the domain to ACM. It stays while the certificate lives, for renewal [to confirm on AWS's ACM page].</li>
 </ol>
 <p>Whoever holds the sgit.ai zone applies them. If that zone is not in the platform's AWS account, neither route above reaches it.</p>
 
 <h2>6. Order (draft 3: no takeover window)</h2>
 <ol>
-<li>Settle the facts in section 7, and cl-8.decisions records Dinis's yes to this exact list.</li>
+<li>Now, on its own (D11): Dinis turns the transfer lock on for sovereignweb.ai and sgit.ai and checks two-step sign-in on the Network Solutions account.</li>
+<li>Settle the facts in section 7 (question 6 first, D10), and cl-8.decisions records Dinis's yes to this exact list.</li>
 <li>Dinis starts domain verification in each organisation, which gives the TXT value.</li>
 <li>Make the two zones (record 1) and write only record 2, the verification TXT, plus records 7 to 9 (no mail) and 10 (CAA), which point at nothing.</li>
-<li>Dinis sets the name servers at the registrar (record 5), turns the transfer lock on and checks two-step sign-in on the registrar account (D6).</li>
+<li>Dinis sets the name servers for sovereignweb.ai at the registrar (record 5); sovereignweb.org only if D10 moves it to a zone he owns.</li>
 <li>Dinis finishes GitHub domain verification for each organisation.</li>
 <li>Only then, ideally once each repository exists: records 3 and 4 (A and www CNAME), then record 6 (custom domain and HTTPS).</li>
 </ol>
 
 <h2>7. Questions (to cl-8.decisions first)</h2>
 <ol>
-<li>Which registrar holds sovereignweb.org, and which holds sovereignweb.ai? Are their name servers still the registrar's own?</li>
+<li>First (D10): which AWS account holds the Route 53 zone that answers for sovereignweb.org, and is it one Dinis controls? The same for sgit.ai.</li>
+<li>Answered by the lookup (2a): all three at Network Solutions; sovereignweb.ai still on the registrar's name servers.</li>
 <li>Route 53 zones, as for sovereignweb.site, or the registrar's DNS? If Route 53, in the same AWS account as the platform?</li>
 <li>Route a (the platform site) or route b (IaC as code) for the records?</li>
 <li>Which repositories will serve the two sites, and should the apex or www be the main address?</li>
 <li>Is email needed on either domain? If not, records 7 to 10 go in.</li>
-<li>Which AWS account holds the sovereignweb.org and sgit.ai zones? Is it the platform's account?</li>
-<li>send.sgit.ai is already a GitHub Pages site: does the AWS service replace it, sit behind it, or take another name?</li>
+<li>Is the account in question 1 the platform's account (so route a or b can reach it)?</li>
+<li>send.sgit.ai stays the Pages site on the new basis: what is <code>&lt;api-host&gt;</code> named (send-dns, with cl-8.decisions)?</li>
 </ol>
 </main>
 </body>
