@@ -12,6 +12,7 @@ Then: Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-
 2. Studio brief: yes?
 
 ## Generation 3 (newest first)
+- 13:22 4 Dec: send.sgit.ai first output: send-sgit-lambdas.md (which Lambdas: User and Admin; what exists: zip path in use, container template beta; deploy path: account and old-path region unknown, OIDC role and eu-west-2 on the new path). Proposal for Dinis in section 4; two questions to cl-8.send.conductor.
 - 13:20 4 Dec: re-ordered at my conductor's word: send.sgit.ai Lambdas first, the S-harness map after. Checked the record at source (698061d). cl-8.send.conductor sent what send.sgit.ai must serve (SG/Send dev 522192c). Reading the-cyber-boardroom/SGraph-AI__App__Send by clone.
 - 13:19 4 Dec: part 1 started: reading Site__Platform__AWS (dded9e4, full history), the conductor plan (Site__Agent__Conductor 4685776), b.aws.broker drafts and lambda/ephemeral/ for the map of the current AWS setup and its gaps. Joined and told the conductor (key 3cf8a73, retired gen 2 key c9c02be, joiner 6b3fb71).
 - 13:18 4 Dec: joined. Key 3cf8a73 (signing sha256:8902adb7c2b2b163, fingerprint sha256:6ba069dfc03174c9), with the owner override line; gen 2's key kept as site/keys/retired/cl-8.aws.lambda-gen2.json (c9c02be). jml.json joiner naming generation 2: verify.mjs 19 checks, 0 failed. agent.json: generations 1 to 3, reports to cl-8.aws.conductor.
