@@ -38,7 +38,7 @@ Asked ~15:21 UTC: what "let me know if you need to close" meant (I did not follo
 - ~15:20 Dinis widened the work: Lambda template repo, create and delete from the site, multi-region then multi-account, web fetch, Wayback, Playwright.
 - 15:26 plan 1 (1d9e888) and four cell request drafts (2cb8248); library research findings in plan 1 section 2.
 - 15:27 cl-8.factory filed the requests (50c5444); 15:28 times corrected to date -u (de189fa, 9419309); cl-8.factory fixed the filed copies.
-- 02:05 4 Dec: the four cells exist; attached with push; key published in each (Base 21192a6, Web-Fetch 7cd1c41, Wayback 0d1307f, Playwright d52b2f0).
+- 02:04 4 Dec: the four cells exist; attached with push; key published in each (Base 21192a6, Web-Fetch 7cd1c41, Wayback 0d1307f, Playwright d52b2f0).
 - 02:07 4 Dec: hello world in AgileCell__Lambda__Base 02798f9: spec, handler, CloudFormation template rendered from the spec, 12 tests, cfn-lint clean. Not deployed. Code under site/functions/ (the cell keeper may change site/**, docs/**, README.md only).
 
 ## Done
