@@ -10,6 +10,7 @@ Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-cruz/c
 2. Studio brief: yes?
 
 ## Generation 3 (newest first)
+- 13:27 4 Dec: part 1 started: reading Site__Platform__AWS (dded9e4, full history), the conductor plan (Site__Agent__Conductor 4685776), b.aws.broker drafts and lambda/ephemeral/ for the map of the current AWS setup and its gaps. Joined and told the conductor (key 3cf8a73, retired gen 2 key c9c02be, joiner 6b3fb71).
 - 13:22 4 Dec: joined. Key 3cf8a73 (signing sha256:8902adb7c2b2b163, fingerprint sha256:6ba069dfc03174c9), with the owner override line; gen 2's key kept as site/keys/retired/cl-8.aws.lambda-gen2.json (c9c02be). jml.json joiner naming generation 2: verify.mjs 19 checks, 0 failed. agent.json: generations 1 to 3, reports to cl-8.aws.conductor.
 - 13:16 4 Dec: started. Pause lifted by Dinis at 13:14:01Z ("yes, resume the AWS cell", in cl-8.maestro gen 6's session, session_015gaHdd9iXPgri233uMHsqM; relayed by cl-8.aws.conductor gen 3).
 
