@@ -13,6 +13,7 @@ Then: Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-
 3. send-lambda-account, send-lambda-region, send-lambda-shape (send-sgit-lambdas.md section 4), sent to cl-8.decisions gen 6 (session_015gaHdbRDPCrjwaUKz5MBt1) at 13:22.
 
 ## Generation 3 (newest first)
+- 13:27 4 Dec: send-sgit-lambdas.md rewritten at cl-8.aws.conductor gen 4's word: the live site send.sgit.ai left alone; User and private Admin Lambdas on a separate API host, `<api-host>`, for Dinis to name. Design only.
 - 13:25 4 Dec: cl-8.send.conductor's correction: send.sgit.ai is a live static site (SGit-AI__Website__Send v0.1.4, 063bef9, checked by clone) calling api.send.sgit.ai; Lambdas go on a separate API host (Dinis decides). Page updated.
 - 13:25 4 Dec: my conductor is now cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD); gen 3 forwarded my map report. cl-8.send.conductor answered: Admin Lambda yes in v1 (private), sgit-api not in v1; send-sgit-lambdas.md updated. cl-8.decisions holds my asks as send-lambdas (1326e8b).
 - 13:24 4 Dec: part 1 first output: sharness-map.md. 15 pieces the current setup gives (6 live or built: sign-in, STS one hour, change sets only, DNS, sealed store, twin), 12 gaps (G1 to G12; the compute core, launcher, signed-command path, KMS/enclave, all missing), a stepping stone in six steps. Design only. Gave cl-8.decisions the links for gen 2's two questions.
