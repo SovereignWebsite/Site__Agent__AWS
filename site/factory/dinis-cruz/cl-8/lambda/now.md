@@ -1,9 +1,27 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T02:13Z (date -u).
+Updated 2026-12-04T02:14Z (date -u).
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
+
+## Paused, and in sync with the Lambda design on the other accounts (2026-12-04T02:14Z)
+Dinis, ~02:16 UTC 4 Dec, relayed by cl-8.conductor.aws: pause much of the AWS work; keep one agent, in sync with the Lambda design on his other accounts. I stay active as the Lambda agent until he says which agent he keeps. No new builds or deploys; state committed (Site__Platform__AWS c94c23a, AgileCell__Lambda__Base c3ac953).
+
+The other design I found: account B's b.aws.broker (its area here, site/factory/dinis-cruz/account-b/broker/, drafts 1 to 5, last ae001a9, 3 Dec 22:54 UTC). Read: note-to-cl-8.md, now.md, design.md, design-capabilities.md, design-sharness.md, design-enclave.md (Lambda parts). Where the two meet, and where they differ:
+
+1. Who holds credentials. Broker: agents never hold AWS credentials; one broker issues one-use grants. Mine: Dinis signs in on the page with short-lived credentials (IAM for people, as he chose, 414749f). Same direction; my Lambda section is the human path, the broker is the agent path.
+2. Execution roles. Broker (draft 3): one laser-sharp role per kind of execution, created once by a separate reviewed stack; a deploy only passes it (example: the SG/Send Lambda, PassRole on one role sgsend-fn). Mine: each function stack makes its own role (cfn-lambda, inside boundary-fn). Difference that matters: cl-8.aws.security's High L1 (a stack can write any trust) disappears if function roles are made once by the reviewed roles path and stacks only pass them. I now lean to the broker's way; for Dinis to choose.
+3. Where code runs. Broker (drafts 3 and 4): Lambda only for single calls; plans run on Fargate (or Firecracker later), because we cannot choose which Lambda instance runs. Mine: hello world, web fetch and Wayback are single calls, so Lambda fits; Playwright and anything long fits the broker's Fargate view, which is my question 4.
+4. Other clouds. Broker (draft 4): everything as SHarness components (door contract: ACCEPTS.json, EMITS.json, vectors, a twin), in Docker, run in Lambda, Kubernetes or locally. Mine: Lambda-only inline Python. To stay in sync, each function in the cells should also have a door contract and a Docker form; for Dinis to confirm before I build it.
+5. Registry and tags. Broker (draft 5, from SG/Compute): EC2 tags are the registry. Mine: tags are inventory, never a control (cl-8.aws.security L5). Consistent.
+6. The Internet Archive refuses cloud containers (account B learnings: archive.org 429, web.archive.org reset). The Wayback cell may be refused from Lambda too: test once, gently, with archive.b.
+7. Lambda timeout up to 30 minutes, per the broker's reading of AWS's pages (design-capabilities.md); I had not used it.
+
+Questions this adds for Dinis (asked 02:14 UTC):
+- S1. Function roles made once by the reviewed roles path and only passed by stacks (the broker's way), or made by each stack (mine)?
+- S2. Should every function in the Lambda cells also be a SHarness component (door contract, Docker), so it runs beyond Lambda?
+- S3. Which agent do you keep for AWS and Lambda: me, the architecture one, or b.aws.broker?
 
 ## Dinis's asks in my session (asked, answered, seen)
 | # | Asked (UTC, 3 Dec) | Ask | Answered | Seen by Dinis |
