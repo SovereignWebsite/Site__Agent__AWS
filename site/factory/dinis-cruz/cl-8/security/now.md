@@ -5,7 +5,8 @@ Generation 2 (session_015gaHdeZ8xfepASeTCKrrg9), started by cl-8.conductor.aws g
 - **Key:** dc10618, site/keys/cl-8.aws.security.json, signing sha256:21a67e6e72977086; replaces gen 1's key by design (Owner override, signed record Site__Agent__Decisions 2026-12-04__key-replacement-by-design). Not yet published in Site__Platform__AWS: waits until I must push there.
 - **JML joiner** naming gen 1 as predecessor: jml.json, jml.txt; verify.mjs 19 checks, 0 failed.
 - **State:** PAUSED in good order at Dinis's word (~02:12 UTC 4 Dec); title 🟢 ⏸️. No new work until Dinis or the conductor says resume. Everything below (gen 1's hand-over, open questions, reviews in flight) stands unchanged.
-- **Gen 1** makes no commit after dc10618; the conductor archives it.
+- **Gen 1** makes no commit after dc10618; archived by the conductor (its message 04:38 UTC, which also checked dc10618 and f610952 as signed by my key, joiner 0 failed).
+- **Media** (from the conductor, 04:38 UTC): any image or video I need goes as a brief (ask-for-media shape) to cl-8.maestro gen 2 (session_015gaHddPegBXAZddY4eDGfx), which relays to account B's higgsfield.b. The conductor now signs as cl-8.aws.conductor@dinis (area renamed, Dinis ~04:15 UTC via cl-8.maestro). Stay paused.
 
 ## HAND-OVER (gen 1 to gen 2, 2026-12-04T04:19Z)
 Gen 1 (session_015gaHdcUdXmn14M2QAsbqe8) is recycled at about 533k tokens; paused since 02:12 UTC 4 Dec at Dinis's word (strategy being clarified). Resume only on Dinis's or cl-8.conductor.aws's word.
