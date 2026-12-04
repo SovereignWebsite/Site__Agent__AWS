@@ -28,7 +28,7 @@ Parameters:
     Description: The CfnRoleArn output of sws-send-roles (export sws-send-roles-CfnRoleArn), made once by the owner, never by the agent
   ReleaseTemplateUrlEuWest2:
     Type: String
-    Description: https://<ReleaseBucketHost output of sws-send-release in eu-west-2>/templates/sws-send-* (exact host, R7)
+    Description: https://<ReleaseBucketHost output of sws-send-release in eu-west-2>/templates/sws-send-* (exact host, R7; keys templates/sws-send-<stack>/<version>.yml, only current and previous kept, G7)
   ReleaseTemplateUrlUsEast1:
     Type: String
     Description: https://<ReleaseBucketHost output of sws-send-release in us-east-1>/templates/sws-send-* (exact host, R7)
@@ -201,6 +201,13 @@ Resources:
                   StringLike: { "cloudformation:TemplateUrl": { "Ref": "ReleaseTemplateUrlUsEast1" } }
                   "Null": { "cloudformation:TemplateUrl": "false" }
                   ArnEquals: { "cloudformation:RoleArn": { "Ref": "SendCfnRoleArn" } }
+              - Sid: NeverAQueryStringOrArchive
+                Effect: Deny
+                Action: cloudformation:CreateChangeSet
+                Resource: "*"
+                Condition:
+                  StringLike:
+                    "cloudformation:TemplateUrl": ["*?*", "*#*", "*/archive/*"]
               - Sid: RunAndReadChangeSets
                 Effect: Allow
                 Action: [cloudformation:ExecuteChangeSet, cloudformation:DeleteChangeSet, cloudformation:DescribeChangeSet,
