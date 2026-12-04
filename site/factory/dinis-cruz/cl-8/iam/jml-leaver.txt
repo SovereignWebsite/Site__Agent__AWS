@@ -36,16 +36,16 @@
 |   [-] sessions                 May start or archive sessions                 |
 |         > under Never in my brief                                            |
 +------------------------------------------------------------------------------+
-| LEAVER        [#######...] 4/6                                               |
+| LEAVER        [########..] 5/6                                               |
 |   [x] state-saved              State saved                                   |
 |   [x] handover                 Successor named                               |
 |   [~] keys-retired             Keys retired                                  |
 |         > not marked retired by me and not deleted, as the conductor asked:  |
 |   [-] schedules-off     (self) Scheduled wakes off                           |
 |   [-] run-report        (self) Run report                                    |
-|   [ ] archived          (self) Archived                                      |
-|         > pending: cl-8.conductor.aws archives once session 4 confirms       |
+|   [-] archived          (self) Archived                                      |
+|         > leave called off                                                   |
 +------------------------------------------------------------------------------+
-| done 15  partial 4  missing 1  n/a 5   of 25                                 |
+| done 15  partial 4  missing 0  n/a 6   of 25                                 |
 | [x] done  [~] partial  [ ] missing  [-] n/a  (self) self-attested            |
 +==============================================================================+

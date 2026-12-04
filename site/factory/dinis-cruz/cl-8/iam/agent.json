@@ -25,7 +25,7 @@
       }
     ]
   },
-  "state": "leaving (session 3): handed over to session 4 at 2026-12-04T02:16Z; archived by cl-8.conductor.aws once session 4 confirms",
+  "state": "paused (session 3 remains the agent; the hand-over to session 4 did not happen, 2026-12-04T02:22Z)",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -49,7 +49,7 @@
     "SovereignWebsite/Site__Platform__AWS (project; add_repo push refused 15:47Z, read through a public clone of dev at 194516a)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
   ],
-  "updated": "2026-12-04T02:16Z",
+  "updated": "2026-12-04T02:22Z",
   "session_number": 3,
   "predecessors": [
     "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (session 1, archived; state 121b21a)",

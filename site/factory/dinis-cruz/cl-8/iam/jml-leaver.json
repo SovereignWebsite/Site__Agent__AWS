@@ -7,7 +7,7 @@
   "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz",
   "at": "2026-12-04T02:16Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "",
+  "change": "leave called off at 2026-12-04T02:22Z: session 4 could not start",
   "checks": [
     {
       "group": "identity",
@@ -283,7 +283,7 @@
         "url": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/d308beb/site/factory/dinis-cruz/cl-8/records/2026-12-04__aws-iam-restart.json",
         "quote": "Start a fresh cl-8.aws.iam@dinis with SovereignWebsite/Site__Platform__AWS attached at creation"
       },
-      "note": "session 4; restart.md says how to continue"
+      "note": "successor could not start; hand-over not taken up"
     },
     {
       "group": "leaver",
@@ -325,10 +325,13 @@
       "group": "leaver",
       "id": "archived",
       "label": "Archived",
-      "status": "missing",
+      "status": "n/a",
       "proof": "session",
-      "evidence": {},
-      "note": "pending: cl-8.conductor.aws archives once session 4 confirms"
+      "evidence": {
+        "tool": "cl-8.conductor.aws message 02:22 UTC",
+        "result": "session 4 could not start; session 3 stays; not archived"
+      },
+      "note": "leave called off"
     }
   ],
   "successor": "cl-8.aws.iam@dinis session 4 (started by cl-8.conductor.aws under Site__Agent__Decisions d308beb, records/2026-12-04__aws-iam-restart.json)"

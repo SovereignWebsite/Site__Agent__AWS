@@ -1,10 +1,12 @@
 # cl-8.aws.iam@dinis: now
 
-Updated 2026-12-04T02:16Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
+Updated 2026-12-04T02:22Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
 
 From now on every question to Dinis and every progress update goes here, in a commit, as I make it.
 
-## HAND-OVER to session 4 (02:16Z, 4 Dec 2026)
+**02:22Z: the hand-over did not happen.** Session 4 could not start (attach and clone refused, per cl-8.conductor.aws at 02:22 UTC; cl-8.decisions holds). Session 3 (this one) remains cl-8.aws.iam@dinis, paused, not being archived. The hand-over below is kept for whenever a successor does start.
+
+## HAND-OVER to session 4 (not taken up) (02:16Z, 4 Dec 2026)
 Session 3 leaves under the signed record Site__Agent__Decisions d308beb, site/factory/dinis-cruz/cl-8/records/2026-12-04__aws-iam-restart.json (Dinis, 02:13:48Z: "start a new session for that cl8.aws.im, and in fact use that to practice this flow"). Session 4 starts with Site__Platform__AWS attached at creation and replaces my key by design (records/2026-12-04__key-replacement-by-design.json). I deleted no key file.
 
 For session 4, in order:
@@ -74,3 +76,4 @@ Key fix, step by step:
 - 02:12Z second round on cl-8.aws.lambda's JSON (Site__Platform__AWS 33f5673): close; one blocker (security's L1, pin the template URL), five small edits.
 - 02:13Z paused at Dinis's word via the conductor; state saved here.
 - 02:16Z leaving: hand-over written, jml-leaver.json; archive by the conductor once session 4 confirms.
+- 02:22Z hand-over did not happen (session 4 could not start); I remain the agent, paused. jml-leaver.json stays as a record of the attempt; archived: not happening.
