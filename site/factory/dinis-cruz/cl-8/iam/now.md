@@ -1,8 +1,19 @@
 # cl-8.aws.iam@dinis: now
 
-Updated 2026-12-04T02:13Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
+Updated 2026-12-04T02:16Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
 
 From now on every question to Dinis and every progress update goes here, in a commit, as I make it.
+
+## HAND-OVER to session 4 (02:16Z, 4 Dec 2026)
+Session 3 leaves under the signed record Site__Agent__Decisions d308beb, site/factory/dinis-cruz/cl-8/records/2026-12-04__aws-iam-restart.json (Dinis, 02:13:48Z: "start a new session for that cl8.aws.im, and in fact use that to practice this flow"). Session 4 starts with Site__Platform__AWS attached at creation and replaces my key by design (records/2026-12-04__key-replacement-by-design.json). I deleted no key file.
+
+For session 4, in order:
+1. The AWS work is PAUSED (above) until the conductor or Dinis says resume.
+2. On resume, first: read cl-8.aws.lambda's second pass, Site__Platform__AWS 0a3109d docs/lambda/cl-8-lambda-roles.json, against my review rounds (reviews/2026-12-04-lambda-roles.md, 0f7714a: R1 to R6 and points 14 to 18) and cl-8.aws.security's (dcc9281, L1 to L6). Lambda says R1/L1 is now answered by a TemplateUrl pin.
+3. Publish your key in Site__Platform__AWS too, alone, now that it is attached.
+4. Carry the six open questions for Dinis (above); none answered in session 3 except option b for the key.
+5. Name agents by account (cl-N); the .a/.b/.c suffixes are retired. Answers to Dinis: no code blocks; plain numbered lines.
+6. Titles: "<health> <activity> [📬] 🛠️ cl-8.aws.iam@dinis (4)"; 📬 only for an unseen answer to a question Dinis asked.
 
 ## PAUSED since 02:13Z (4 Dec 2026)
 Dinis, in the conductor's session (~02:16 UTC, relayed by cl-8.conductor.aws at 02:17 UTC): "you can pause a lot of these AWS work because I want to clarify the strategy ... mark a lot of these agents paused". No new work until the conductor or Dinis says resume.
@@ -62,3 +73,4 @@ Key fix, step by step:
 - 02:11Z the conductor instructed the push attach again (Dinis ~02:12 UTC in its session); my 02:11 attempt already followed his words and was refused, so I did not repeat it; the conductor takes it to cl-8.decisions. Account suffixes .a/.b/.c retired: agents are named by account (cl-N).
 - 02:12Z second round on cl-8.aws.lambda's JSON (Site__Platform__AWS 33f5673): close; one blocker (security's L1, pin the template URL), five small edits.
 - 02:13Z paused at Dinis's word via the conductor; state saved here.
+- 02:16Z leaving: hand-over written, jml-leaver.json; archive by the conductor once session 4 confirms.
