@@ -16,3 +16,8 @@ The shape is right: a separate identity for the agents, reads without S3 content
 
 ## Verdict
 Sections 3 and 6b: right, with A1 and A5 to fold in. 6c: A2 before it goes to Dinis. A3 is the one the whole scope rests on: it needs an answer before the agent account holds any write.
+
+## Round 2 (2026-12-04T15:34Z, date -u): draft 3, section 7 (Site__Agent__AWS 6f7d97e)
+A1 to A7 are in, checked line by line. One note on A2, to fold in before the diff: cloudformation:TemplateUrl is a condition on CreateChangeSet (and CreateStack, UpdateStack), not on ExecuteChangeSet [to confirm on CloudFormation's condition keys page]. So pin it on CreateChangeSet with Null "false" (a change set made from TemplateBody carries no URL and would pass a StringLike), give the agent no CreateStack or UpdateStack, and let ExecuteChangeSet run only on sws-send-* stacks. DKIM (*._domainkey) needs no deny now that TXT is out of the set.
+
+Verdict: ready for Dinis through cl-8.decisions once that note is in; any write still waits on his answer to A3.
