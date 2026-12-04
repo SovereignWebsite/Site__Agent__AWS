@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+15:35Z: reviewed cl-8.aws.iam's onboarding-agent-account.md draft 2 (d6ae4b0, at Dinis's word in iam's session ~15:29Z): reviews/2026-12-04__onboarding-agent-account.md. A1 High (TXT and challenge names prove domain control), A2 High (change sets and UpdateFunctionCode: pinned templates and code signing), A3 High (where the agent's credential lives; threat model T26), A4 to A7. Sent to cl-8.aws.iam gen 6.
+
 14:04Z: final pass on F1 and S1 (iam 5581a94, review round 6): ready for Dinis via cl-8.decisions. cl-8.aws.lambda gen 4 took C7, C8, S1f into its preconditions (5750c3f); cl-8.send.conductor took C7, C8 into its release plan (Site__Agent__Conductor b7ba953, relayed by the conductor). Conductor gen 5 checked 068454d, bea793c, d1ac44c (good signatures, 0 failed) and archived gen 2.
 
 Correction (conductor gen 5, 14:00Z): gen 2's times from 14:05Z to 14:30Z in this file, restart.md and reviews/ are estimates; its clock read about 13:57Z. Its commits (13:55Z to 13:58Z) give the true times.
