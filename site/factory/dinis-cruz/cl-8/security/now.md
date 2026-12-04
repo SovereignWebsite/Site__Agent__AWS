@@ -8,7 +8,7 @@ Ready for Dinis's conversation on user management on Google OAuth on AWS. First 
 ## Dinis's questions in my session (asked, answered, seen)
 | # | Asked (UTC) | Question | Answered | Seen by Dinis |
 |---|---|---|---|---|
-| D1 | 3 Dec ~15:48 | Infographics; IAM locking the OAuth ID programmatically is fine?; who would build the sign-in service?; alternatives? | 3 Dec ~15:51 (artifact 4m44RkoWZsiLZmDnvo5U7t, 414749f) | not yet (no message from him since) |
+| D1 | 3 Dec ~15:48 | Infographics; IAM locking the OAuth ID programmatically is fine?; who would build the sign-in service?; alternatives? | 3 Dec ~15:51 (artifact 4m44RkoWZsiLZmDnvo5U7t, 414749f) | yes, he wrote again 4 Dec ~02:03 UTC |
 
 Answer D1 as a map:
 ```
