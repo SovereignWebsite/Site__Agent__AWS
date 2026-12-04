@@ -12,7 +12,7 @@
         "repo": "SovereignWebsite/Site__Platform__AWS",
         "access": "push",
         "branch": "dev",
-        "how": "add_repo access push refused twice. Session 1, 3 Dec 2026 15:28 UTC, and session 3, 15:47 UTC, word for word: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\" Read through a public clone of dev (194516a); my key is not published there."
+        "how": "add_repo access push refused three times (third: 4 Dec 2026 ~02:11 UTC, after Dinis's word in the conductor's session that every AWS agent needs it). Session 1, 3 Dec 2026 15:28 UTC, and session 3, 15:47 UTC, word for word: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\" Read through a public clone of dev (194516a); my key is not published there."
       }
     ],
     "cell": {
