@@ -10,6 +10,7 @@ Then: Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-
 ## Open questions to Dinis (from generation 2, still open; he answers in this session)
 1. Images sooner? CL8-M-001 waits for account B's weekly reset on Mon 7 Dec.
 2. Studio brief: yes?
+4. send-api-host-way (A path routing on one host, recommended, or B move the client files first; and whether the earlier rule, servers at <service>.api.sgit.ai, is dropped), sent to cl-8.decisions gen 7 (session_015gaHdb97zuJAz9EFRaiFqT) at 13:51; gen 6 is archived.
 3. send-lambda-account, send-lambda-region, send-lambda-shape (send-sgit-lambdas.md section 4), sent to cl-8.decisions gen 6 (session_015gaHdbRDPCrjwaUKz5MBt1) at 13:22.
 
 ## Generation 3 (newest first)
