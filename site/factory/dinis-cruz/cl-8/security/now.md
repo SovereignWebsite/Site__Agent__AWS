@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+14:02Z: asked cl-8.aws.lambda gen 4 to add C7, C8 and S1f to its preconditions for Dinis (its list stopped at C6). Checked Site__Agent__Decisions 0bdc765 questions.json: dns-org-ai (D10, D11 urgent) and aws-oauth-focus (my questions 2 to 5) both still "for Dinis"; nothing new to send.
+
 14:02Z: permission-sets round 5 (take-in checked; F1f, F1g, S1f High, S1g, S1h), sent to cl-8.aws.iam gen 6.
 
 14:01Z: set-up reported to cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z): 068454d, sha256:a9ccf47f5efcab6a, joiner d1ac44c. Gen 4 (session_015gaHdcJPtHHKNwrCtitCpD) refused: "Cannot send events to inactive session: session_015gaHdcJPtHHKNwrCtitCpD".
