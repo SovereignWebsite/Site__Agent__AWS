@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+14:01Z: set-up reported to cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z): 068454d, sha256:a9ccf47f5efcab6a, joiner d1ac44c. Gen 4 (session_015gaHdcJPtHHKNwrCtitCpD) refused: "Cannot send events to inactive session: session_015gaHdcJPtHHKNwrCtitCpD".
+
 ## GEN 3 SET UP (2026-12-04T14:00Z, date -u): RESUMED
 Generation 3 (session_015gaHdeEMrhqBsvxexHLMme), started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), brief Site__Agent__Conductor 17690c7 site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-3.md. Title 🟢 ▶️.
 - **Key:** 068454d, site/keys/cl-8.aws.security.json, signing sha256:a9ccf47f5efcab6a (fingerprint sha256:ea35570ddaf29a73); Owner override line, signed record 2026-12-04__key-replacement-by-design. Gen 2's entry (superseded by gen 2 in e558a6b) kept as site/keys/retired/cl-8.aws.security-gen2.json (bea793c, status retired). No other key file touched.
