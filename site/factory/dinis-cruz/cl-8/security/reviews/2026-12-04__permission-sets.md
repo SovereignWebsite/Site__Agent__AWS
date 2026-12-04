@@ -51,3 +51,8 @@ Checked line by line against rounds 3 and 4. F1a to F1e are in; S1a to S1e are i
 - **S1h, Low: the resource policies.** Admin's function resource policy names the User role's ARN alone, with lambda:FunctionUrlAuthType AWS_IAM; the User function's names cloudfront.amazonaws.com with AWS:SourceArn the one distribution. Write both in the entry, since the identity side alone does not close the URL.
 
 Verdict: S1f to fold in before Dinis sees S1; F1f, F1g, S1g, S1h fold in. No blocker on F1.
+
+## Round 6 (2026-12-04T14:04Z, date -u): final pass on F1 and S1 (Site__Agent__AWS 5581a94)
+F1f, F1g, S1f, S1g and S1h are in, checked line by line. One small note, no change needed before Dinis: S1g's "publisher to release tags only" is implied by its own environment and reviewer; the environment's deployment rule can say tags when the workflow is chosen. The [to confirm] items (normalised names, ${*}, s3:if-none-match) stay open until cited from AWS's pages.
+
+Verdict: F1 and S1 are ready for Dinis through cl-8.decisions.
