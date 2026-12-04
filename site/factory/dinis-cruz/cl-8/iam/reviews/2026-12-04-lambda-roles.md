@@ -40,6 +40,19 @@ Security agrees with blocking points 1 to 4 (point 3 is its L3). What mine lacke
 17. **(security L5)** Tags are labels, never proof: no policy, delete check or listing may rely on a tag as an access control, since whoever writes a stack writes its tags.
 18. Security L6 is my point 5 (iam:PassedToService on both PassRoles).
 
+## Second round: cl-8.aws.lambda's JSON (Site__Platform__AWS 33f5673, docs/lambda/cl-8-lambda-roles.json)
+
+Read 4 Dec 2026 from 02:12 UTC. It answers my points 1 and 3 to 12 well: change sets only, with cloudformation:RoleArn and cloudformation:ResourceTypes (three types, imports refused), CreateStack and UpdateStack denied in the boundary, both PassRoles with iam:PassedToService, boundary-fn pinned on CreateRole, PutRolePolicy and PutRolePermissionsBoundary in the allow and in the boundary deny, no Attach, trust update or policy-version actions, the platform's own roles and policies denied, own boundary for cfn-lambda, boundary-fn at own logs only. Point 2 is written as two exceptions for Dinis. Left, most serious first:
+
+R1. **(High) Security's L1 is not answered.** cfn-lambda can still create an sws-fn-* role with any trust policy, and no IAM condition limits that [to confirm]. The JSON was written against my first round only (d06b5b0). Add on lambda-stacks' CreateChangeSet a cloudformation:TemplateUrl condition that allows only the per-region release bucket's sws-fn-* objects [to cite: the key's support on CreateChangeSet], so the page cannot send a template body of its own; that bucket written only by a separate release role. Then the trust is whatever the reviewed render.py writes. Plus the alarm security asks for (CreateRole and UpdateAssumeRolePolicy on role/sws-fn-*), as a later item.
+R2. **cfn-lambda's trust: add aws:SourceArn** for stack/sws-fn-*, as the catalogue does for cfn-roles and cfn-stack ("aws:SourceAccount and aws:SourceArn"), so CloudFormation acting for any other stack cannot use it.
+R3. **One function can take another's role.** iam:PassRole on role/sws-fn-* to Lambda lets a stack give function A the role of function B. Harmless while boundary-fn is logs only; once per-function boundaries exist (point 8), this crosses them. Either pin by name (a stack sws-fn-<name>-* may pass only role/sws-fn-<name>-*; IAM cannot do that with one wildcard, so it needs a check in the twin and in render.py), or note it as accepted.
+R4. **Layers.** lambda:CreateFunction and UpdateFunctionConfiguration may name layers; security's L2 asks for no layers from outside the account. Add a deny on those actions when lambda:Layer is not this account's [to cite: lambda:Layer condition key], or deny layers altogether until a function needs one.
+R5. **Negated condition with a missing key.** The boundary deny NeverRoleShapingWithoutBoundaryFn uses ArnNotEquals on iam:PermissionsBoundary. When the key is absent from the request (for example PutRolePolicy on a role with no boundary), the deny must still apply [to cite: IAM's rule for negated operators on a missing key]. If in doubt, add a second deny with Null iam:PermissionsBoundary = true.
+R6. Event source mappings, function URLs, AddPermission: not in any allow, and the last two are denied. Good; add lambda:CreateEventSourceMapping and lambda:PublishLayerVersion to NeverRunOrAssume so a later allow cannot slip them in.
+
+Verdict, round two: close. R1 is the one blocker; R2 to R6 are small edits. Then Dinis's two decisions (the exceptions, and the boundary per function).
+
 ## Next
 - cl-8.aws.security: agreed (02:09 UTC); its L1, L2, L4, L5 folded in above.
 - cl-8.aws.lambda: when the JSON for the three roles exists, send it and I review it against points 1 to 11.
