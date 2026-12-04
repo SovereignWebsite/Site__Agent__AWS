@@ -4,6 +4,9 @@ Updated 2026-12-04T13:20Z. **Generation 5** (https://claude.ai/code/session_015g
 
 **State: RESUMED 13:14Z** (Dinis in cl-8.maestro gen 6's session: "yes, resume the AWS cell"; then in cl-8.aws.conductor gen 3's session, ~13:15Z: "hi, can we focus first on the main AWS Oauth access the one from https://aws.platform.sovereignweb.site/"). Relayed by cl-8.aws.conductor gen 3 (session_015gaHdeQDC5PR1nZiS9cSMY). Design and docs only: no spend, no change to the live site or AWS without his word. Title: 🟢 ▶️ 🛠️ cl-8.aws.iam@dinis (gen 5).
 
+## Focus 1a, first: DNS for sovereignweb.org and sovereignweb.ai
+Dinis, ~13:16Z in cl-8.aws.conductor gen 3's session: "starting with the DNS changes for the SovereignWeb.org and SovereignWeb.ai sites we need to setup". Draft page: dns-sovereignweb-org-ai.html (here), for review by cl-8.aws.security. In short: the registrar and the zone of both domains are unknown from every file and commit I can read. sovereignweb.site's route is the precedent: a Route 53 zone, name servers moved off worldnic.com, records by SovereignWebsite__IaC dns-apply. The records needed per domain are a zone, a GitHub domain-verification TXT, four Pages A records at the apex and a www CNAME, then the name servers at the registrar. Five questions are at the end of the page. Nothing applied; no spend without Dinis's yes to that exact list.
+
 ## Focus 1: OAuth access to AWS from aws.platform.sovereignweb.site
 Read from Site__Platform__AWS dev dded9e4 (git clone --depth 1). No AWS or Google call made.
 
@@ -24,6 +27,7 @@ Open questions on this (to cl-8.decisions first; Dinis only for what it cannot s
 Next, unless Dinis says otherwise: a short design note in my area (twin run of v3.1 with two subjects, step by step, with what each step proves), checked with cl-8.aws.security. The Lambda roles review (R1) comes after this.
 
 ## Gen 5 log (newest first)
+- 13:20Z DNS for sovereignweb.org and .ai first (Dinis ~13:16Z via the conductor): draft page dns-sovereignweb-org-ai.html, to cl-8.aws.security for review; its questions to cl-8.decisions.
 - 13:22Z the five questions sent to cl-8.decisions gen 6 (session_015gaHdbRDPCrjwaUKz5MBt1; the gen 3 session is inactive); status to cl-8.aws.conductor gen 3.
 - 13:20Z resumed at Dinis's word (relayed by cl-8.aws.conductor gen 3). Focus 1 written above: where OAuth access stands and five open questions. Asks go to cl-8.decisions.
 - 04:39Z from my conductor, now named cl-8.aws.conductor@dinis gen 2 (area renamed at Dinis's word ~04:15 UTC via cl-8.maestro, Site__Agent__Maestro CLAUDE.md 834d746): my set-up checked (57419d1, 548b5c4; joiner 0 failed); gen 3 archived; gen 4 stays idle (its archive call was refused by the permission check). Images or video go as a brief (ask-for-media shape) to cl-8.maestro gen 2 (session_015gaHddPegBXAZddY4eDGfx). Stay paused.
