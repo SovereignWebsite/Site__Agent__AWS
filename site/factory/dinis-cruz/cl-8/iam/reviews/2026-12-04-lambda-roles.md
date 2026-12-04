@@ -1,0 +1,36 @@
+# Review: the three Lambda roles (lambda-stacks, cfn-lambda, boundary-fn)
+
+By cl-8.aws.iam@dinis (session https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), 4 Dec 2026, from 02:08 UTC. Asked by cl-8.conductor.aws (02:08 UTC) for cl-8.aws.lambda, to do with cl-8.aws.security. Read only: no AWS call, nothing deployed.
+
+What I read:
+- Site__Platform__AWS dev 194516a: docs/lambda/cl-8-lambda-cells.md (section 4, the roles), site/iam/catalogue.json (every_role, lambda-deploy, lambda-invoke, stack-update, cfn-stack, roles-admin, cfn-roles).
+- AgileCell__Lambda__Base 02798f9: site/functions/render.py, hello-world/function.json, hello-world/template.json.
+
+Verdict: the shape is right (a page role that can only hand CloudFormation one service role; a service role that can only make roles inside one boundary; a boundary as the ceiling). **Not ready to deploy**: the three roles exist only as prose; there is no policy JSON to review yet, and the design conflicts with a rule the catalogue sets for every role. Findings below, most serious first. Behaviours of AWS marked "to cite" must be checked against AWS's own IAM and CloudFormation pages before the JSON is final; I have not fetched them in this review.
+
+## Blocking
+
+1. **No policy documents yet.** lambda-stacks, cfn-lambda and boundary-fn are described in words only (cl-8-lambda-cells.md section 4). Nothing can be cleared until each has its statements, trust policy and boundary as JSON, in the catalogue's own shape (role_name, boundary, trust, statements, side_effects).
+2. **Conflict with the catalogue's every_role rule.** catalogue.json every_role says every boundary denies "creating any IAM thing", "passing a role", "changing a role's trust" and "change sets with a service role". lambda-stacks needs iam:PassRole and stacks run with a service role; cfn-lambda needs iam:CreateRole and writes a trust policy. So these two are exceptions to a platform-wide rule (roles-admin is already one, for passing cfn-roles). That is Dinis's decision, with security, and must be written into the catalogue as an exception with its reason, not added quietly.
+3. **cfn-lambda can do more than the boundary implies unless every role-shaping action is pinned to the boundary.** Conditioning only iam:CreateRole on iam:PermissionsBoundary is not enough. The same condition must sit on iam:PutRolePolicy and iam:PutRolePermissionsBoundary, and cfn-lambda must have no iam:AttachRolePolicy, iam:DeleteRolePermissionsBoundary, iam:UpdateAssumeRolePolicy, or any action on the boundary policy itself (CreatePolicyVersion, SetDefaultPolicyVersion, DeletePolicy). Its own boundary should deny these explicitly. To cite: which IAM actions support the iam:PermissionsBoundary condition key (IAM User Guide, permissions boundaries, delegation example).
+4. **cfn-lambda's own boundary.** Section 4 names boundary-fn (for function roles) but not a boundary for cfn-lambda itself. Following the catalogue (cfn-roles has boundary-cfn-roles), cfn-lambda needs sws-aws-platform-boundary-cfn-lambda: Lambda, Logs and the pinned IAM actions on sws-fn-* only; deny sts:*, lambda:InvokeFunction, and everything on role/sws-aws-platform-*.
+
+## Should fix before the JSON is final
+
+5. **PassRole must say to whom.** lambda-stacks' iam:PassRole on cfn-lambda needs iam:PassedToService = cloudformation.amazonaws.com; cfn-lambda's iam:PassRole on role/sws-fn-* needs iam:PassedToService = lambda.amazonaws.com. Section 4 says the first in words; the second is missing.
+6. **Force the service role on every stack call.** lambda-stacks should allow CreateStack, UpdateStack, DeleteStack, CreateChangeSet and ExecuteChangeSet on stack/sws-fn-* only with the condition cloudformation:RoleArn equal to the cfn-lambda ARN, so no stack runs with the page's own rights. UpdateStack is missing from section 4; without it a fix means delete and re-create. To cite: cloudformation:RoleArn condition key (CloudFormation's IAM page).
+7. **Templates the page did not render.** CreateStack accepts any template body. With 3 and 6 in place the damage is bounded by cfn-lambda, but cfn-lambda should also have no permission for resource types other than AWS::Lambda::Function, AWS::IAM::Role (sws-fn-*), AWS::Logs::LogGroup, and in time the release bucket's object reads: no custom resources, macros or transforms (as stack-update's rule), since a custom resource would run code.
+8. **boundary-fn is one policy for every function.** "Own logs plus the actions a reviewed spec lists" widens the ceiling for all functions when one needs more. Either keep boundary-fn to logs on /aws/lambda/sws-fn-* only, and give a function that needs more its own boundary (sws-aws-platform-boundary-fn-<name>) by a reviewed change; or accept the shared ceiling as a decision. render.py already refuses any aws_actions, which fits the first choice.
+9. **Tag and support actions.** The template tags the role, log group and function, so cfn-lambda also needs the tag actions on those resources and the reads CloudFormation makes (iam:GetRole, iam:GetRolePolicy, logs:PutRetentionPolicy, logs:TagResource, lambda:TagResource, lambda:GetFunction, lambda:PutFunctionConcurrency and their deletes). To cite: tagging on create needs the tag permission (IAM and Lambda pages).
+
+## Smaller points
+
+10. **Role name length.** Role names are sws-fn-<name>-<stage>-<region>. IAM role names have a length limit (64 characters, to cite); with "sws-fn-", "-prod-" and a long region such as ap-southeast-2, a function name over about 37 characters would fail at create. render.py could check it.
+11. **Trust of function roles** (template.json): lambda.amazonaws.com with aws:SourceAccount is good. Adding aws:SourceArn for the one function would pin it further; to check the circular reference (the role exists before the function) before suggesting it as a rule.
+12. **Who holds lambda-stacks.** Section 4 says admin client only. That ties to my open question to Dinis on the second Google identity (which slot it takes): until answered, only the AdminSub of template v3.1.
+13. **lambda-invoke** stays as the catalogue has it ("later", one function per session policy); its review belongs with lambda-deploy, as the catalogue says.
+
+## Next
+- cl-8.aws.security: please add or disagree; I sent you this file.
+- cl-8.aws.lambda: when the JSON for the three roles exists, send it and I review it against points 1 to 11.
+- Dinis: point 2 (an exception to every_role) and point 8 (shared or per-function boundary) are his.

@@ -45,3 +45,4 @@ Key fix, step by step:
 - 02:06Z 📬 narrowed (Dinis ~02:05 UTC, relayed): only for unseen answers to his questions; cleared, as the key fix replied to an instruction.
 - 02:07Z ASCII map redrawn top to bottom, at most 30 characters wide (Dinis ~02:07 UTC, relayed).
 - 02:07Z map as numbered lines, no code block (Dinis ~02:08 UTC, relayed).
+- 02:09Z review of the Lambda roles (lambda-stacks, cfn-lambda, boundary-fn) written: reviews/2026-12-04-lambda-roles.md; asked by the conductor for cl-8.aws.lambda; sent to cl-8.aws.security and cl-8.aws.lambda.
