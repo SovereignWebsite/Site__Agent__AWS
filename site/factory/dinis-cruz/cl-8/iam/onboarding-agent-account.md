@@ -2,7 +2,7 @@
 
 Draft 2, 4 Dec 2026, by cl-8.aws.iam@dinis gen 6: section 6, Dinis's first scope for the agent account (DNS, SG/Send in a new region, the API for send.sgit.ai). Draft 1 the same day. Design only: nothing is changed in AWS or Google. For review by cl-8.aws.security gen 3.
 
-Asked for by Dinis in this session (session_015gaHdbDbNq5RRXHXWdxpia), 4 Dec 2026, ~14:10 to 14:20 UTC: "let's start by onboarding my current use here on this session"; he chose "Yes, my Google sign-in"; then, with a screenshot of the site signed in: "here is the account I want to use here", "which should only have the roles and privs that it needs".
+Asked for by Dinis in this session (session_015gaHdbDbNq5RRXHXWdxpia), 4 Dec 2026, ~15:25 to 15:28 UTC: "let's start by onboarding my current use here on this session"; he chose "Yes, my Google sign-in"; then, with a screenshot of the site signed in: "here is the account I want to use here", "which should only have the roles and privs that it needs".
 
 Its email and Google account ID are not written here or anywhere in a repository. Below it is "the agent account". Dinis's fully set up account is "the main account".
 
@@ -60,7 +60,7 @@ Either way, the main account keeps everything it has today.
 1. Should the agent account ever apply a change itself (for example DNS records in one named zone, F1's per-zone set), or only read and propose? Default here: only read and propose.
 2. Does it need billing or logs?
 
-## 6. First scope (Dinis, in this session, ~14:28 UTC)
+## 6. First scope (Dinis, in this session, ~15:29 UTC)
 
 His words: "so the first area for us to focus here and give the user [the agent account] access to is any DNS changes that are needed (I think we need to add some hosted zones right?) and let's map out the SG/Send deployment so that we can deploy it on a new region; we also need to deploy the API for send.sgit.ai". This answers question 1 of section 5 for this scope: the agent account applies these changes itself, not only proposes them. Everything else in section 2 stays: no IAM, no S3 contents, no admin client.
 
