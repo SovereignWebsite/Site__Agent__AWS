@@ -5,6 +5,30 @@ Updated 2026-12-03T15:42Z (date -u).
 ## Doing
 Ready for Dinis's conversation on user management on Google OAuth on AWS. First draft of the threat model: threat-model-oauth-users.md here (T1 to T23). AWS behaviours not yet quoted from AWS's pages are marked [to confirm].
 
+## Dinis's questions in my session (asked, answered, seen)
+| # | Asked (UTC) | Question | Answered | Seen by Dinis |
+|---|---|---|---|---|
+| D1 | 3 Dec ~15:48 | Infographics; IAM locking the OAuth ID programmatically is fine?; who would build the sign-in service?; alternatives? | 3 Dec ~15:51 (artifact 4m44RkoWZsiLZmDnvo5U7t, 414749f) | not yet (no message from him since) |
+
+Answer D1 as a map:
+```
+ Google sign-in ──> page ──> STS AssumeRoleWithWebIdentity ──> IAM trust check ──> 1 h keys
+                                                                   |
+ NOW (IAM only)                                                    v
+   teammate signs in once ─> admin PROPOSES change set ─> 2nd identity APPLIES ─> trust lists sub
+   limits: adding = admin power (split propose/apply); trust size ~ few dozen subs [to confirm]
+
+ LATER (broker = our Cognito)
+   page ─> broker (Lambda, own stack + boundary) ─> checks token + rules ─> sts:AssumeRole(SourceIdentity)
+   builds: cl-8.aws.lambda | IAM: cl-8.aws.iam | review: cl-8.aws.security | lands: aws.a | Approve: Dinis
+
+ ALTERNATIVES
+   Cognito identity pools ......... AWS runs it; role rules on claims [to confirm for Google]
+   IAM Identity Center + Workspace  needs Google Workspace
+   IAM SAML + Workspace ........... needs Google Workspace
+   GitHub OIDC .................... automation only, not people
+```
+
 ## Questions to Dinis (asked in my session, 2026-12-03 ~15:32 UTC; no answer yet)
 1. Shape: answered in part: IAM only for now, broker later. (a) IAM only (people in trust policies, changed by reviewed stack updates), or (b) a broker in AWS (a function that verifies the Google token, reads the rules, and assumes a role for the person)?
 2. Who may approve a new person, and may one approver ever be enough?
