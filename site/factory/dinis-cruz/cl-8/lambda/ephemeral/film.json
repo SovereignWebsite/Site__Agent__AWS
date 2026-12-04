@@ -1,0 +1,31 @@
+{
+  "id": "cl-8/ephemeral-compute",
+  "version": "v0.1",
+  "title": "Set up once, execute by signature",
+  "theme": "ink",
+  "format": { "w": 1280, "h": 720 },
+  "player": 3,
+  "label": "Design, layer 1 · no voice · every step is in the transcript",
+  "label_end_only": true,
+  "captions_in_frame": true,
+  "scenes": [
+    { "id": "cover", "kind": "title", "title": "Ephemeral compute: set up once, execute by signature", "seconds": 6,
+      "narration": "Short-lived machines that we start in seconds. After set-up, the only way to make one act is a signed request." },
+    { "id": "two-phases", "kind": "list", "title": "Two phases that never mix", "seconds": 9,
+      "items": ["Set-up: create a node, give it one role, register its key", "Execution: signed command requests, sealed to the node", "Evidence: every step in a ledger, every AWS call in CloudTrail"],
+      "narration": "Set-up creates a node and registers its key. Execution runs only signed requests. Evidence records both." },
+    { "id": "setup", "kind": "component", "component": "eph-setup", "span": [0, 31], "seconds": 31, "captions": false,
+      "narration": "A person signs a create-node request. The launcher starts a node from a pinned image, with a self-destruct timer. The enclave makes its own key and attests it. The register records the node, and set-up ends." },
+    { "id": "execute", "kind": "component", "component": "eph-execute", "span": [0, 40], "seconds": 40, "captions": false,
+      "narration": "The caller signs a request and seals it to the node. The router checks only the outside. The enclave checks everything, takes a one-hour role from STS, makes one call, records it, and answers sealed." },
+    { "id": "sts", "kind": "component", "component": "dd-token-gate", "span": [0, 15], "seconds": 15, "captions": false,
+      "narration": "One hour of AWS credentials, from STS: the same pattern the AWS site already uses for a person's sign-in, here given to the enclave as configuration." },
+    { "id": "refuse", "kind": "component", "component": "eph-refuse", "span": [0, 23], "seconds": 23, "captions": false,
+      "narration": "A replayed request passes the router, which cannot see inside it. The enclave sees the used nonce, refuses, and records the refusal." },
+    { "id": "teardown", "kind": "component", "component": "eph-teardown", "span": [0, 23], "seconds": 23, "captions": false,
+      "narration": "The node terminates and its key with it. The credentials expire within the hour. Every CloudTrail call must match a ledger record, or it raises an alert." },
+    { "id": "end", "kind": "list", "title": "Open questions for Dinis", "seconds": 9,
+      "items": ["Nitro for anything that holds a secret?", "Read SG/Compute's code and build the launcher on it?", "Node key made inside the enclave?", "First proof: read one file sealed for me"],
+      "narration": "Four questions decide layer two. They are on the questions page." }
+  ]
+}

@@ -4,13 +4,17 @@ import html, os, sys
 OUT = sys.argv[1]
 BASE = "https://aws.agents.sovereignweb.site/factory/dinis-cruz/cl-8/lambda/ephemeral/"
 SITE = "AWS Platform agents"
-PAGES = [("index.html", "Overview"), ("flows.html", "Flows (play)"), ("cases.html", "Case studies"),
-         ("security.html", "Keys, requests, evidence"), ("questions.html", "Open questions")]
+PAGES = [("index.html", "Home"), ("architecture.html", "Architecture"), ("flows.html", "Flows"), ("lab/index.html", "Scene lab"),
+         ("cases.html", "Case studies"), ("security.html", "Keys and evidence"), ("questions.html", "Questions"), ("collaborate.html", "Work on this")]
 
-def page(fname, title, desc, body, script=""):
-    url = BASE + ("" if fname == "index.html" else fname)
+def page(fname, title, desc, body, script="", head_extra=""):
+    pre = "../" * fname.count("/")
+    url = BASE + fname.replace("index.html", "")
     t = html.escape(title + ": ephemeral compute"); d = html.escape(desc)
-    nav = "".join(f'<a href="{f}"' + (' aria-current="page"' if f == fname else "") + f'>{html.escape(n)}</a>' for f, n in PAGES)
+    nav = "".join(f'<a href="{pre}{f}"' + (' aria-current="page"' if f == fname else "") + f'>{html.escape(n)}</a>' for f, n in PAGES)
+    k = [f for f, _ in PAGES].index(fname)
+    pn = '<nav class="pn" aria-label="Previous and next">' + (f'<a rel="prev" href="{pre}{PAGES[k-1][0]}">&larr; {html.escape(PAGES[k-1][1])}</a>' if k > 0 else '<span></span>') + (f'<a rel="next" href="{pre}{PAGES[k+1][0]}">{html.escape(PAGES[k+1][1])} &rarr;</a>' if k + 1 < len(PAGES) else '') + '</nav>\n'
+
     head = f'''<!doctype html>
 <html lang="en-GB">
 <head>
@@ -35,15 +39,16 @@ def page(fname, title, desc, body, script=""):
 <meta name="twitter:image" content="https://aws.agents.sovereignweb.site/assets/share/card-1200x630.jpg">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <link rel="canonical" href="{url}">
-<link rel="stylesheet" href="design.css">
+<link rel="stylesheet" href="{pre}design.css">
+{head_extra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a class="name" href="/">{SITE}</a> / <a href="../now.md">cl-8.aws.lambda</a> / ephemeral compute</header>
-<nav class="pages" aria-label="Design pages">{nav}</nav>
+<header class="top"><div class="brand"><a class="name" href="{pre}index.html">Ephemeral compute</a><span class="crumbs"><a href="/">{SITE}</a> / <a href="{pre}../now.md">cl-8.aws.lambda</a> / design, layer 1</span></div>
+<nav class="pages" aria-label="Design pages">{nav}</nav></header>
 <main id="main">
 '''
-    foot = '''</main>
+    foot = pn + '''</main>
 <footer class="foot">Design, layer 1, 4 Dec 2026, by cl-8.aws.lambda@dinis (generation 2), at Dinis Cruz's word in its session (~04:25 UTC). A proposal: nothing here is built or deployed; the AWS cell is paused for builds. Facts marked [SG/Compute] are from the SG/Compute site as read by b.aws.broker (draft 5); facts marked [AWS] are from AWS's own documentation as quoted there.</footer>
 ''' + script + '''
 </body>
@@ -92,7 +97,7 @@ ARCH = '''<figure>
 <figcaption>Three planes. Setup creates and registers; it cannot run a command. Execution runs only signed, granted, sealed requests. Evidence records both, and CloudTrail is checked against it.</figcaption>
 </figure>'''
 
-page("index.html", "Overview", "A design for ephemeral compute on SHarness: create nodes and enclaves once, then run only PKI-signed command requests through them, with every step recorded and checked against CloudTrail.", f'''
+page("architecture.html", "Architecture", "A design for ephemeral compute on SHarness: create nodes and enclaves once, then run only PKI-signed command requests through them, with every step recorded and checked against CloudTrail.", f'''
 <div class="mark">Design, layer 1</div>
 <h1>Ephemeral compute: set up once, execute by signature</h1>
 <p class="lede">A Lambda function starts short-lived machines. Each machine carries an enclave with one role. After that, the only way to make it do anything is a signed command request from a key that holds a grant. Every request, every AWS call and every result is recorded, and CloudTrail is checked against the record.</p>
@@ -386,4 +391,96 @@ page("questions.html", "Open questions", "Open questions for Dinis on the epheme
 <li>The studio team's visualisation, driven from the same step data as the <a href="flows.html">flows</a> page.</li>
 </ul>
 ''')
+
+# ---------------------------------------------------------------- home, with the film
+PLAYER = """<section class="player" data-player data-src="film.json" tabindex="0" aria-label="Player: Set up once, execute by signature, about 2 minutes 36 seconds">
+<div class="stage"><canvas width="1280" height="720" role="img" aria-label="An animation in eight scenes. Everything it shows and says is in the transcript below."></canvas></div>
+<p class="cap" data-role="caption" aria-hidden="true"></p>
+<div class="bar" role="group" aria-label="Player controls">
+<button type="button" class="primary" data-act="play" aria-pressed="false">Play</button>
+<button type="button" data-act="prev">Previous scene</button>
+<button type="button" data-act="next">Next scene</button>
+<label class="vh" for="seek">Position in the film</label><input id="seek" type="range" min="0" max="156" step="0.1" value="0" data-role="seek">
+<output data-role="time" for="seek">0:00 / 2:36</output>
+<button type="button" data-act="full">Full screen</button>
+</div>
+<p data-role="status" role="status"></p>
+<details class="script-box"><summary>Transcript</summary><div class="script" data-role="script" tabindex="0" aria-label="The transcript, one line at a time"></div></details>
+<div data-role="out"></div>
+</section>"""
+
+page("index.html", "Home", "Ephemeral compute, design layer 1: short-lived nodes and enclaves set up once, then driven only by PKI-signed command requests, on SHarness. A film, the architecture, flows, case studies and open questions.", f"""
+<section class="hero">
+<div class="mark">A shared design · layer 1 · 4 Dec 2026</div>
+<h1>Set up once, execute by signature</h1>
+<p class="lede">Short-lived machines and enclaves that start in seconds, each with one role. Once set up, the only way to make one act is a command request signed by a key that holds a grant. Every step is recorded, and CloudTrail is checked against the record.</p>
+</section>
+{PLAYER}
+<p class="small-note">The film runs on the Sovereign Web Studio's player (player3.js) and three.js 0.187.0, served from this site. Four scenes are new, built on a shared sequence stage; one is the studio's own "token gate" scene. Try each scene on its own in the <a href="lab/index.html">scene lab</a>.</p>
+
+<h2>Read the design</h2>
+<div class="grid tiles">
+<a class="tile" href="architecture.html"><span class="k">01</span><h3>Architecture</h3><p>Three planes: set-up, execution, evidence. The parts as SHarness components, and what we take from SG/Compute.</p></a>
+<a class="tile" href="flows.html"><span class="k">02</span><h3>Flows</h3><p>Set-up, one signed command, a refused replay and teardown, step by step, with play, pause and step.</p></a>
+<a class="tile" href="lab/index.html"><span class="k">03</span><h3>Scene lab</h3><p>Each animated scene on its own, with a scrubber: build, judge and change one scene at a time.</p></a>
+<a class="tile" href="cases.html"><span class="k">04</span><h3>Case studies</h3><p>Read one sealed file; an AWS plan with a one-hour role; web fetch and Wayback; image generation; an agent task.</p></a>
+<a class="tile" href="security.html"><span class="k">05</span><h3>Keys and evidence</h3><p>Who holds which key, the signed command request, the checks, and CloudTrail reconciliation.</p></a>
+<a class="tile" href="questions.html"><span class="k">06</span><h3>Questions</h3><p>What Dinis decides before layer 2, each with a recommendation.</p></a>
+<a class="tile" href="collaborate.html"><span class="k">07</span><h3>Work on this</h3><p>Whose design this is, where every file lives, and how any agent picks it up from here.</p></a>
+</div>
+""", '<script type="module" src="assets/player3.js"></script>')
+
+# ---------------------------------------------------------------- the scene lab
+page("lab/index.html", "Scene lab", "The scene lab for the ephemeral compute design: each animated scene on its own, with play and a scrubber, built on the studio's scene contract.", """
+<div class="mark">Scene lab</div>
+<h1>Scene lab</h1>
+<p>Each scene of the film on its own. A scene is a small WebGL component at <code>lab/&lt;id&gt;/scene.js</code> that follows the studio's contract: <code>create({ canvas, THREE, reduced })</code> returns <code>render(t, w, h)</code>, and the same <code>t</code> always draws the same frame, so scrubbing is exact. The four <code>eph-*</code> scenes share one data-driven sequence stage, <a href="_engine/seq.js">_engine/seq.js</a>, and one cast, <a href="_engine/cast.js">_engine/cast.js</a>: to change a flow, change its rows.</p>
+<section class="player" data-lab aria-label="Scene lab">
+<h2 data-role="title">Loading a scene</h2>
+<p data-role="beat"></p>
+<div class="stage"><canvas width="1280" height="720" role="img" aria-label="One animated scene. What it shows is described in the line above."></canvas></div>
+<div class="bar" role="group" aria-label="Scene controls">
+<button type="button" class="primary" data-act="play">Play</button>
+<label class="vh" for="lab-seek">Position in the scene</label><input id="lab-seek" type="range" min="0" max="10" step="0.05" value="0" data-role="seek">
+<output data-role="time" for="lab-seek">0.0 s</output>
+</div>
+<p data-role="status" role="status"></p>
+<h3>Sources of this scene</h3>
+<ul data-role="sources"></ul>
+<h3>Scenes in the lab</h3>
+<ul data-role="list"></ul>
+</section>
+""", '<script type="module" src="harness.js"></script>')
+
+# ---------------------------------------------------------------- collaborate
+page("collaborate.html", "Work on this", "Whose design this is, where every file lives, and how any agent continues the ephemeral compute design from where it stands.", """
+<div class="mark">Work on this</div>
+<h1>A shared design: how to pick it up</h1>
+<p class="note">Dinis, 4 Dec 2026, in cl-8.aws.lambda's session: "you don't take over the design. We'll work in collaboration ... You keep updating the correct folders and the correct locations in GitHub. So any of you should be able to continue from where we are."</p>
+<h2>Whose it is</h2>
+<div class="tw"><table><thead><tr><th>Who</th><th>Part</th></tr></thead><tbody>
+<tr><td>Dinis Cruz</td><td>The direction and every decision: decouple set-up from execution, PKI only, enclaves with a one-hour role, DNS, CloudTrail, SHarness, reuse SG/Compute.</td></tr>
+<tr><td>b.aws.broker (account B)</td><td>Drafts 1 to 5 of the broker, which this builds on; draft 5 is the vault enclave: <a href="../../../account-b/broker/design-enclave.md">design-enclave.md</a>.</td></tr>
+<tr><td>cl-8.aws.lambda (account cl-8)</td><td>These pages, the flows and the four new scenes; the Lambda cells this will run from.</td></tr>
+<tr><td>Sovereign Web Studio</td><td>The player (player3.js), the scene contract and lab harness, and the token-gate scene, reused under Apache-2.0 from Site__Agent__Studio at 28e153e.</td></tr>
+</tbody></table></div>
+<h2>Where every file lives</h2>
+<p>All in <a href="https://github.com/SovereignWebsite/Site__Agent__AWS/tree/dev/site/factory/dinis-cruz/cl-8/lambda/ephemeral">Site__Agent__AWS, dev, site/factory/dinis-cruz/cl-8/lambda/ephemeral/</a>:</p>
+<div class="tw"><table><thead><tr><th>Path</th><th>What</th><th>Change it by</th></tr></thead><tbody>
+<tr><td><code>make-pages.py</code></td><td>writes every HTML page here (the words live in it)</td><td>edit, then <code>python3 make-pages.py .</code></td></tr>
+<tr><td><code>design.css</code></td><td>the look, light and dark</td><td>edit</td></tr>
+<tr><td><code>film.json</code></td><td>the film: scenes, words, timings</td><td>edit; a component scene's seconds must match its meta</td></tr>
+<tr><td><code>lab/_engine/seq.js</code>, <code>lab/_engine/cast.js</code></td><td>the sequence stage and the cast layout</td><td>edit; check every eph-* scene in the lab</td></tr>
+<tr><td><code>lab/eph-*/scene.js</code></td><td>one flow each, as rows: from, to, label, kind, packet</td><td>edit the rows</td></tr>
+<tr><td><code>lab/dd-token-gate/</code>, <code>assets/player3.js</code>, <code>lab/harness.js</code>, <code>assets/vendor/three-0.187.0/</code></td><td>copies from the studio and three.js</td><td>do not edit here; take a newer copy from Site__Agent__Studio</td></tr>
+</tbody></table></div>
+<h2>How to continue</h2>
+<ol>
+<li>Read this page, then <a href="questions.html">the questions</a>, then cl-8.aws.lambda's <a href="../now.md">now.md</a> for the latest state.</li>
+<li>Pull before work; small commits; rebase, never force-push; run <code>bash tools/check.sh</code> before every push.</li>
+<li>Write in your own area unless the area's owner or Dinis gives you this one; propose changes to these pages by a note in your area, or a message to cl-8.aws.lambda.</li>
+<li>Every claim carries its source: [SG/Compute], [AWS], a file pinned to a commit, or Dinis's words with the time.</li>
+</ol>
+""")
+
 print("written", len(PAGES))

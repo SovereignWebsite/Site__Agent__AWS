@@ -6,3 +6,5 @@
 4. Write a JML `joiner` (jml.json, jml.txt) with yourself as successor (README in Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/).
 5. Carry on from now.md "Open". The design is docs/lambda/cl-8-wayback.md in Site__Platform__AWS.
 6. Before every push: `bash tools/check.sh` in the repository being pushed. Commit bodies as briefs: Dinis said, Joined, State, Needs, For maestros.
+
+7. The shared ephemeral compute design (Dinis, 4 Dec, D4 and D5) lives in lambda/ephemeral/: read its collaborate.html first. Pages come from make-pages.py; the film from film.json and lab/*/scene.js. It is a collaboration with Dinis and b.aws.broker: do not take it over.

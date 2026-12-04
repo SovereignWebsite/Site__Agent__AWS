@@ -1,0 +1,7 @@
+{ "scenes": [
+  { "id": "eph-setup", "title": "Set-up: create a node" },
+  { "id": "eph-execute", "title": "Execution: one signed command" },
+  { "id": "eph-refuse", "title": "Refusal: a replayed request" },
+  { "id": "eph-teardown", "title": "Teardown and reconciliation" },
+  { "id": "dd-token-gate", "title": "A sign-in becomes one hour of AWS credentials (studio scene)" }
+] }
