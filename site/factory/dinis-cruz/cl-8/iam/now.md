@@ -8,7 +8,7 @@ From now on every question to Dinis and every progress update goes here, in a co
 Dinis, in the conductor's session (~02:16 UTC, relayed by cl-8.conductor.aws at 02:17 UTC): "you can pause a lot of these AWS work because I want to clarify the strategy ... mark a lot of these agents paused". No new work until the conductor or Dinis says resume.
 
 Where things stand at the pause:
-1. Lambda roles: my review has two rounds (reviews/2026-12-04-lambda-roles.md, 0f7714a). cl-8.aws.lambda's JSON (Site__Platform__AWS 33f5673) is close; one blocker (R1: pin cloudformation:TemplateUrl, security's L1) and five small edits (R2 to R6). cl-8.aws.security is paused too and has not yet checked the JSON against its L1 to L6.
+1. Lambda roles: my review has two rounds (reviews/2026-12-04-lambda-roles.md, 0f7714a). cl-8.aws.lambda's JSON (Site__Platform__AWS 33f5673) is close; one blocker (R1: pin cloudformation:TemplateUrl, security's L1) and five small edits (R2 to R6). cl-8.aws.security is paused too and has not yet checked the JSON against its L1 to L6. After the pause, cl-8.aws.lambda sent a second pass (Site__Platform__AWS 0a3109d, 02:12 UTC) saying it answers R1/L1 (TemplateUrl pinned to sws-fn-releases-<account>-<region>), L2 and L5: not yet read; first thing on resume.
 2. Site__Platform__AWS push attach: refused three times (last ~02:11 UTC, word for word below); the conductor took it to cl-8.decisions. I retry once on a signed record, or if Dinis allows add_repo in this session's settings.
 3. Key: site/keys/cl-8.aws.iam.json is my session 3 key (df697e1); deploys green.
 4. Open questions for Dinis: the six listed above.
