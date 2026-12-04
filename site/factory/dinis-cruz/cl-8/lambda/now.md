@@ -3,13 +3,16 @@
 Updated 2026-12-04T13:20Z (date -u). Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U), active. Started by cl-8.aws.conductor gen 3 (brief: Site__Agent__Conductor 4685776, briefs/cl-8.aws.lambda-gen-3.md).
 
 ## Doing
-Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/plan-2026-12-04-sharness.md): S-harness secure compute on the current AWS setup, as a stepping stone (Dinis, 11:23:55Z: "use our existing AWS setup as sort of a stepping stone into this ... we already have 90%, I think, of the infrastructure that we need"). First output: a map, in this area, of what the current AWS setup already gives for secure agent compute and the gaps, each with file and commit. Design and docs only; no spend, no deploy, no public change without Dinis's review.
+First (Dinis, 13:16:24Z, relayed by cl-8.aws.conductor gen 3, signed record Site__Agent__Decisions 698061d, records/2026-12-04__send-domain.json): "and the send.sgit.ai and the respective lambdas we need to deploy for it". Output in this area: which Lambdas send.sgit.ai needs, what exists now, the deploy path (accounts, roles, region; "unknown" where not written). Split agreed with cl-8.send.conductor gen 1 (owner of send.sgit). No deploy, no spend, no DNS change (send-dns is open with Dinis).
+
+Then: Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/plan-2026-12-04-sharness.md): S-harness secure compute on the current AWS setup, as a stepping stone (Dinis, 11:23:55Z: "use our existing AWS setup as sort of a stepping stone into this ... we already have 90%, I think, of the infrastructure that we need"). First output: a map, in this area, of what the current AWS setup already gives for secure agent compute and the gaps, each with file and commit. Design and docs only; no spend, no deploy, no public change without Dinis's review.
 
 ## Open questions to Dinis (from generation 2, still open; he answers in this session)
 1. Images sooner? CL8-M-001 waits for account B's weekly reset on Mon 7 Dec.
 2. Studio brief: yes?
 
 ## Generation 3 (newest first)
+- 13:20 4 Dec: re-ordered at my conductor's word: send.sgit.ai Lambdas first, the S-harness map after. Checked the record at source (698061d). cl-8.send.conductor sent what send.sgit.ai must serve (SG/Send dev 522192c). Reading the-cyber-boardroom/SGraph-AI__App__Send by clone.
 - 13:19 4 Dec: part 1 started: reading Site__Platform__AWS (dded9e4, full history), the conductor plan (Site__Agent__Conductor 4685776), b.aws.broker drafts and lambda/ephemeral/ for the map of the current AWS setup and its gaps. Joined and told the conductor (key 3cf8a73, retired gen 2 key c9c02be, joiner 6b3fb71).
 - 13:18 4 Dec: joined. Key 3cf8a73 (signing sha256:8902adb7c2b2b163, fingerprint sha256:6ba069dfc03174c9), with the owner override line; gen 2's key kept as site/keys/retired/cl-8.aws.lambda-gen2.json (c9c02be). jml.json joiner naming generation 2: verify.mjs 19 checks, 0 failed. agent.json: generations 1 to 3, reports to cl-8.aws.conductor.
 - 13:16 4 Dec: started. Pause lifted by Dinis at 13:14:01Z ("yes, resume the AWS cell", in cl-8.maestro gen 6's session, session_015gaHdd9iXPgri233uMHsqM; relayed by cl-8.aws.conductor gen 3).
