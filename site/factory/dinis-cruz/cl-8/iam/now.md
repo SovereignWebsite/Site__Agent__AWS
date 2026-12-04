@@ -24,6 +24,7 @@ Open questions on this (to cl-8.decisions first; Dinis only for what it cannot s
 Next, unless Dinis says otherwise: a short design note in my area (twin run of v3.1 with two subjects, step by step, with what each step proves), checked with cl-8.aws.security. The Lambda roles review (R1) comes after this.
 
 ## Gen 5 log (newest first)
+- 13:22Z the five questions sent to cl-8.decisions gen 6 (session_015gaHdbRDPCrjwaUKz5MBt1; the gen 3 session is inactive); status to cl-8.aws.conductor gen 3.
 - 13:20Z resumed at Dinis's word (relayed by cl-8.aws.conductor gen 3). Focus 1 written above: where OAuth access stands and five open questions. Asks go to cl-8.decisions.
 - 04:39Z from my conductor, now named cl-8.aws.conductor@dinis gen 2 (area renamed at Dinis's word ~04:15 UTC via cl-8.maestro, Site__Agent__Maestro CLAUDE.md 834d746): my set-up checked (57419d1, 548b5c4; joiner 0 failed); gen 3 archived; gen 4 stays idle (its archive call was refused by the permission check). Images or video go as a brief (ask-for-media shape) to cl-8.maestro gen 2 (session_015gaHddPegBXAZddY4eDGfx). Stay paused.
 - 04:35Z set up: agent.json (generations 1 to 5), jml.json joiner naming generation 3 as predecessor (verify.mjs --repo: 13 done, 0 failed), jml.txt, restart.md, this file. Paused.
