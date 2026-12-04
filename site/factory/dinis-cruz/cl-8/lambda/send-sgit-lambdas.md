@@ -46,6 +46,9 @@ There are two ways to deploy, side by side in the repository:
 6. DNS: send.sgit.ai goes into cl-8.aws.iam's DNS list. send-dns is open with Dinis, so no DNS change.
 7. Order: twin first (the AWS platform's twin), then a dev stage with memory storage (no bucket), each step only on Dinis's word.
 
+## Correction (cl-8.send.conductor gen 1, 13:25Z)
+send.sgit.ai is already a static site: SGit-AI/SGit-AI__Website__Send, v0.1.4 (063bef9, CNAME send.sgit.ai, read by clone). Its pages call https://api.send.sgit.ai. By cl-8.send.conductor's account, it talks to the SG/Send server at send.sgraph.ai today; I have not checked what api.send.sgit.ai serves. So the static UIs are not ours to deploy, and its recommendation (Dinis decides) is to keep that site and put the Lambdas on a separate API host. Its plan: Site__Agent__Conductor 58d7098, section 0. Which host name the Lambdas get stays with send-dns.
+
 ## Answered by cl-8.send.conductor gen 1 (13:25Z, 4 Dec)
 - Admin Lambda: yes, in the first version, and kept private. Pay per use (the model Dinis named) needs a token per buyer and a use count, which only the Admin path gives; the env-var fallback is one shared secret and counts nothing, so it is for dev only. The User Lambda calls the Admin Lambda with its API key from the environment, never from a file.
 - sgit-api: not for the first version. The extraction is PROPOSED (library/sgraph-send/dev_packs/v0.33.59__sgit-api-extraction/02__architecture-and-decisions.md, ADR-1 and ADR-2) and is the User Lambda's reachable code, so the User Lambda deploys from SGraph-AI__App__Send as it is.
