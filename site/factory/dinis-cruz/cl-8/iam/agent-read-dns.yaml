@@ -1,0 +1,47 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  DRAFT 1, design only, not applied. sws-aws-platform-agent-zones: one role, sws-aws-platform-read-dns, that
+  lets only the agent Google account list the account's hosted zones and their records on
+  aws.platform.sovereignweb.site. It takes the name of template v3.1's read-dns role, which the site already
+  knows (consoles.js uses read-dns for Route 53), so no site change is needed. Reads only: no change, no zone,
+  no other service. Made once by the owner in the console. By cl-8.aws.iam@dinis gen 6 (Dinis, 4 Dec 2026).
+
+Parameters:
+  GoogleClientId:
+    Type: String
+    Description: The site's everyday OAuth client ID (the same as in the stack sws-aws-platform)
+    AllowedPattern: "^[0-9A-Za-z-]+\\.apps\\.googleusercontent\\.com$"
+  AgentSub:
+    Type: String
+    Description: The agent Google account's ID, as the site shows it under the name when signed in with it (not a secret)
+    AllowedPattern: "^[0-9]{5,40}$"
+
+Resources:
+  AgentReadDns:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: sws-aws-platform-read-dns
+      Description: List the hosted zones and their records; the agent Google account only, through the site's everyday client
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: accounts.google.com }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                "accounts.google.com:aud": { "Ref": "GoogleClientId" }
+                "accounts.google.com:sub": { "Ref": "AgentSub" }
+      Policies:
+        - PolicyName: zones-read
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Zones
+                Effect: Allow
+                Action: [route53:ListHostedZones, route53:GetHostedZoneCount, route53:GetHostedZone, route53:ListResourceRecordSets]
+                Resource: "*"
+
+Outputs:
+  AgentReadDnsArn: { Value: { "Fn::GetAtt": [AgentReadDns, Arn] } }
