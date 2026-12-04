@@ -47,4 +47,26 @@ cl-8.send.conductor gen 2 (session_015gaHdehBtWCnuykqLcSiot) will supply a Send 
 
 ## Entries
 
-None yet: waiting for cl-8.factory's list.
+### F1. IaC DNS apply (live today)
+
+From cl-8.factory gen 4 (session_015gaHdcsLHCH4yFsxKTpVfd, 13:52 UTC, also via cl-8.aws.conductor gen 4): the Factory's list has this one entry; it has no other AWS change in hand. Read from SovereignWebsite__IaC dev 39b1279 (git clone --depth 1): .github/workflows/dns-apply.yml, build/dns-plan.mjs, build/requests.mjs, org/dns.json, docs/aws-oidc.md. Plus one public lookup (dns.google, 13:58 UTC). No AWS call. Account and zone IDs are in docs/aws-oidc.md; I do not copy them here.
+
+1. **Requirement:** write the family's site records into four Route 53 zones: sovereignwebsite.ai, sovereignwebsite.org, sovereignwebsite.site and sovereignweb.site. Authority: Dinis merges each request (requests/**) or change to org/dns.json.
+2. **Use case:** a push to dev touching org/dns.json or requests/**, or a run by hand, starts the DNS apply workflow in the apply environment. It runs the tests and the ABP check, plans one UPSERT batch per zone (build/dns-plan.mjs, which refuses a name outside its zone), checks the plan against policy/abp.json, assumes sovereignwebsite-factory-dns through GitHub OIDC (us-east-1, session sovereignwebsite-dns-apply) and calls route53 change-resource-record-sets per zone. What it writes today (org/dns.json plus requests): A records at the three sovereignwebsite apexes (GitHub Pages' four addresses), and CNAMEs to sovereignwebsite.github.io (www, hub, vault, and one per live request with Pages, plus redirects). Types used: A and CNAME only.
+3. **Current policy** (docs/aws-oidc.md, read back on 23 Nov 2026 by aws.c; I cannot see the live one): ChangeResourceRecordSets on the zones by ID, ForAllValues:StringEquals Actions UPSERT and RecordTypes A, AAAA, CNAME, TXT; ListResourceRecordSets and GetHostedZone on the zones; GetChange on change/*. Trust: aud sts.amazonaws.com, sub the IaC repository's apply environment (numeric-ID form), and the old Factory subject kept "until DNS apply has run once under the new name". Maximum session 1 hour.
+4. **Least privilege, proposed:**
+   - Keep: zones by ID, UPSERT only, the reads, GetChange.
+   - Record types A and CNAME only (AAAA and TXT are not used today; TXT comes back by a reviewed change when a verification record is needed).
+   - Null "false" on Actions and RecordTypes (P1).
+   - A deny on the names that are not the Factory's to write, by route53:ChangeResourceRecordSetsNormalizedRecordNames [to cite]: aws.platform.sovereignweb.site, roles.aws.platform.sovereignweb.site, aws.agents.sovereignweb.site, the sovereignweb.site apex, and every _github-pages-challenge-* and _dmarc.* name. An allow list of names is not workable here, because each new request adds a name; the deny list protects the names that matter.
+   - Trust: the IaC subject only, with a reviewer on the apply environment (P5) [to confirm the environment has one]. Session 900 seconds (P6).
+   - Detective: the EventBridge mail to Dinis on every ChangeResourceRecordSets in these zones (P2).
+5. **The gap,** most serious first:
+   - G1 (High): the role can UPSERT any name in sovereignweb.site, and the platform's own sign-in origin is in that zone. Public lookup 13:58 UTC: aws.platform.sovereignweb.site is a CNAME to sovereignwebsite.github.io, answered by a Route 53 server. The plan step refuses only names outside their zone, and the ABP check is in the same workflow. So a merged request or a change to dns-plan.mjs could repoint the sign-in origin. IAM has no condition on record values [to confirm], so the name deny above is the fix.
+   - G2 (Medium): the old Factory subject may still be in the trust. docs/aws-oidc.md says it is removed once DNS apply has run under the new name; run 45211861879 (23 Nov, 16:02 UTC) did. Whether it was removed I cannot see.
+   - G3 (Medium): no Null "false" on the ForAllValues keys (P1).
+   - G4 (Low): AAAA and TXT allowed but unused.
+   - G5 (Low): session 1 hour, not 900 seconds.
+6. **Not allowed:** DELETE, NS, SOA, MX, CAA; zone create or delete; any zone not in the four; the protected names in point 4.
+7. **Proof:** in the twin (it already models sovereignwebsite-factory-dns, site/twin.js): a request CNAME UPSERT in sovereignweb.site passes; the same for aws.platform.sovereignweb.site is refused; a TXT is refused; a DELETE is refused; a fifth zone is refused.
+8. **Who applies the change:** Dinis, as for the 23 Nov change: in aws.platform.sovereignweb.site with the change role, by a reviewed stack update, not by hand. The doc change goes to SovereignWebsite__IaC docs/aws-oidc.md by its keeper. Nothing changes until cl-8.decisions records Dinis's yes.
