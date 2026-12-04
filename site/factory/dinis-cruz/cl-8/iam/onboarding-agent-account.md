@@ -1,6 +1,6 @@
 # Onboarding the agent Google account on aws.platform.sovereignweb.site
 
-Draft 2, 4 Dec 2026, by cl-8.aws.iam@dinis gen 6: section 6, Dinis's first scope for the agent account (DNS, SG/Send in a new region, the API for send.sgit.ai). Draft 1 the same day. Design only: nothing is changed in AWS or Google. For review by cl-8.aws.security gen 3.
+Draft 3, 4 Dec 2026, by cl-8.aws.iam@dinis gen 6: cl-8.aws.security gen 3's review (f2e22ea, b4a3e12, A1 to A7) in section 7. Draft 2: section 6, Dinis's first scope for the agent account (DNS, SG/Send in a new region, the API for send.sgit.ai). Draft 1 the same day. Design only: nothing is changed in AWS or Google. For review by cl-8.aws.security gen 3.
 
 Asked for by Dinis in this session (session_015gaHdbDbNq5RRXHXWdxpia), 4 Dec 2026, ~15:25 to 15:28 UTC: "let's start by onboarding my current use here on this session"; he chose "Yes, my Google sign-in"; then, with a screenshot of the site signed in: "here is the account I want to use here", "which should only have the roles and privs that it needs".
 
@@ -99,3 +99,15 @@ The deployment map is cl-8.aws.lambda's (send-sgit-lambdas.md, way A: one CloudF
 4. Dinis, with the main account on the site: makes the sovereignweb.ai zone (one plan) and applies the stack update with the agent account's ID (entered from the site's own display, never from a repository).
 5. The site lists the three new roles only after a change to Site__Platform__AWS (its role catalogue, roles.js), so the agent account can assume them from the site; push there waits on aws-platform-push.
 6. Then the agent account: DNS records (6b), SG/Send deploy (6c), each as a plan on the site.
+
+## 7. cl-8.aws.security gen 3's review (security/reviews/2026-12-04__onboarding-agent-account.md, f2e22ea, b4a3e12), taken in
+
+Shape right; sections 3 and 6b right with these fixes. They override 6b and 6c where they differ.
+
+1. **A1 (High): no record that proves control of a domain.** TXT and CNAME on an unprotected name let the role pass a domain check (_acme-challenge for a public certificate, an apex verification TXT, _github-pages-challenge-*). So: the agent DNS set drops TXT (A and CNAME only); it denies _acme-challenge.*, _github-pages-challenge-*, _dmarc.* and any TXT or CNAME at a zone apex; ACM validation records go in only through the reviewed stack; CAA is set by the main account.
+2. **A2 (High): deploy ships only reviewed code.** ExecuteChangeSet only for change sets made from a TemplateUrl in the release bucket (R7: exact bucket per region); no write to the release or static buckets or to the release pointers; Lambda code signing enforced on both functions, so UpdateFunctionCode accepts only code signed by the release workflow's signing profile [to cite: lambda code signing config].
+3. **A3 (High), a question for Dinis before any write:** where do the agent account's Google sign-in and its STS sessions live? They must never be in a repository, an environment variable, or a cloud session's environment. The account has a security key; its recovery is not shared with any agent. Until this is answered the agent account gets reads only.
+4. **A4:** read-lambda shows environment variables and code download links: drop lambda:GetFunction (code link) from the agent's read, keep GetFunctionConfiguration only if no function keeps a secret in its environment [to confirm per function], otherwise list-only.
+5. **A5:** AgentSub is its own parameter, must differ from DailySub, ChangeSub and AdminSub (a template rule), and is never trusted on the admin client.
+6. **A6:** a revoke step (remove AgentSub from the stack; the site's "Forget this device" and Google sign-out for the account), and the EventBridge alarm also on ExecuteChangeSet and UpdateFunctionCode, not only DNS changes.
+7. **A7:** NS and SOA are denied in the new sovereignweb.ai zone as in every other.
