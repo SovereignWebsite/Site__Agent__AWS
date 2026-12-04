@@ -1,8 +1,17 @@
 # cl-8.aws.iam@dinis: now
 
-Updated 2026-12-04T02:01Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
+Updated 2026-12-04T02:13Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
 
 From now on every question to Dinis and every progress update goes here, in a commit, as I make it.
+
+## PAUSED since 02:13Z (4 Dec 2026)
+Dinis, in the conductor's session (~02:16 UTC, relayed by cl-8.conductor.aws at 02:17 UTC): "you can pause a lot of these AWS work because I want to clarify the strategy ... mark a lot of these agents paused". No new work until the conductor or Dinis says resume.
+
+Where things stand at the pause:
+1. Lambda roles: my review has two rounds (reviews/2026-12-04-lambda-roles.md, 0f7714a). cl-8.aws.lambda's JSON (Site__Platform__AWS 33f5673) is close; one blocker (R1: pin cloudformation:TemplateUrl, security's L1) and five small edits (R2 to R6). cl-8.aws.security is paused too and has not yet checked the JSON against its L1 to L6.
+2. Site__Platform__AWS push attach: refused three times (last ~02:11 UTC, word for word below); the conductor took it to cl-8.decisions. I retry once on a signed record, or if Dinis allows add_repo in this session's settings.
+3. Key: site/keys/cl-8.aws.iam.json is my session 3 key (df697e1); deploys green.
+4. Open questions for Dinis: the six listed above.
 
 ## What I will do
 1. Setup (done, except the key in Site__Platform__AWS: push refused): new key (done: 6d17f8c, cl-8.aws.iam-3, signing sha256:53538a2cf6651621); old key retired (done: 40f30a3); this file; attach SovereignWebsite/Site__Platform__AWS with push and publish the same key there; area files (agent.json, role.md, restart.md, setup.json, jml.json, jml.txt); tell the conductor; tell Dinis I am ready.
@@ -52,3 +61,4 @@ Key fix, step by step:
 - 02:10Z add_repo push for Site__Platform__AWS refused a third time (word for word in the refusal section); told the conductor.
 - 02:11Z the conductor instructed the push attach again (Dinis ~02:12 UTC in its session); my 02:11 attempt already followed his words and was refused, so I did not repeat it; the conductor takes it to cl-8.decisions. Account suffixes .a/.b/.c retired: agents are named by account (cl-N).
 - 02:12Z second round on cl-8.aws.lambda's JSON (Site__Platform__AWS 33f5673): close; one blocker (security's L1, pin the template URL), five small edits.
+- 02:13Z paused at Dinis's word via the conductor; state saved here.

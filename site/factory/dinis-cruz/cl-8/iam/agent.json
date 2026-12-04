@@ -25,7 +25,7 @@
       }
     ]
   },
-  "state": "active (session 3)",
+  "state": "paused since 2026-12-04T02:13Z (Dinis via cl-8.conductor.aws: clarifying the AWS strategy); resume on the conductor's or Dinis's word",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -49,7 +49,7 @@
     "SovereignWebsite/Site__Platform__AWS (project; add_repo push refused 15:47Z, read through a public clone of dev at 194516a)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
   ],
-  "updated": "2026-12-03T15:48Z",
+  "updated": "2026-12-04T02:13Z",
   "session_number": 3,
   "predecessors": [
     "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (session 1, archived; state 121b21a)",
