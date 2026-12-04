@@ -26,21 +26,11 @@ add_repo access push, 15:47 UTC, word for word: "Permission for this action was 
 |---|---|---|---|---|
 | 1 | "go with option b, ask the conductor" (fix my key) | 2026-12-03 ~18:56Z | done 18:59Z: eee27d4 (conductor), df697e1, 54c9114; Signers and Pages green | not yet (no 📬: a reply to an instruction, not a question) |
 
-```
-option b: key fix
-|
-conductor eee27d4
- removes old key file
-|
-me df697e1
- adds session 3 key at
- cl-8.aws.iam.json
-|
-me 54c9114
- removes cl-8.aws.iam-3
-|
-Signers + Pages: green
-```
+Key fix, step by step:
+1. Conductor eee27d4 removes the old key file.
+2. I add my session 3 key at site/keys/cl-8.aws.iam.json (df697e1).
+3. I remove cl-8.aws.iam-3.json (54c9114).
+4. Signers and Pages: green.
 
 ## Progress log
 - 15:45Z session 3 started; read my area (121b21a).
@@ -54,3 +44,4 @@ Signers + Pages: green
 - 02:01Z titles v4 (relayed by the conductor): 📬 set for the unseen key-fix answer; asks table added.
 - 02:06Z 📬 narrowed (Dinis ~02:05 UTC, relayed): only for unseen answers to his questions; cleared, as the key fix replied to an instruction.
 - 02:07Z ASCII map redrawn top to bottom, at most 30 characters wide (Dinis ~02:07 UTC, relayed).
+- 02:07Z map as numbered lines, no code block (Dinis ~02:08 UTC, relayed).
