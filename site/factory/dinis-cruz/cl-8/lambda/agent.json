@@ -2,7 +2,7 @@
   "name": "cl-8.aws.lambda@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s",
+  "session": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6",
   "role": "builds Lambda functions for aws.platform.sovereignweb.site in cells (template, web fetch, Wayback, Playwright), created and deleted from the site, twin first; nothing deployed to a real account without Dinis's Approve",
   "reports_to": "cl-8.conductor.aws@dinis",
   "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:00 UTC 3 Dec 2026",
@@ -10,12 +10,12 @@
   "keys": {
     "home": {
       "file": "site/keys/cl-8.aws.lambda.json",
-      "fingerprint": "sha256:f2f85459d73a342c",
-      "signing_fingerprint": "sha256:6e47b5778b427258",
-      "commit": "edf844f (here); 98210ba (Site__Platform__AWS)"
+      "fingerprint": "sha256:46e531297baf260b",
+      "signing_fingerprint": "sha256:2679974a1dee8157",
+      "commit": "13fe300 (here; generation 2)"
     }
   },
-  "state": "handed over",
+  "state": "paused",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -30,14 +30,25 @@
     }
   ],
   "repositories": [
-    "SovereignWebsite/Site__Agent__AWS (home, push; pushed edf844f)",
-    "SovereignWebsite/Site__Platform__AWS (project, push via add_repo; pushed 98210ba)",
-    "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)",
-    "SovereignWebsite/AgileCell__Lambda__Base, __Web-Fetch, __Wayback, __Playwright (lead, push via add_repo 4 Dec; keys published)"
+    "SovereignWebsite/Site__Agent__AWS (home, push; pushed 13fe300)",
+    "Site__Platform__AWS, AgileCell__Lambda__* (generation 1 pushed there; not attached in generation 2 while paused)",
+    "Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Decisions, Site__Agent__Maestro (read, clone --depth 1)"
   ],
-  "updated": "2026-12-04T04:18Z",
-  "successor": {
-    "name": "cl-8.aws.lambda@dinis gen 2",
-    "session": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6"
-  }
+  "updated": "2026-12-04T04:19Z",
+  "generations": [
+    {
+      "n": 1,
+      "session": "https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s",
+      "from": "2026-12-03T15:00Z",
+      "to": "2026-12-04T04:17Z",
+      "why_ended": "past 300k tokens (Site__Agent__Decisions 2026-12-04__no-auto-compaction)"
+    },
+    {
+      "n": 2,
+      "session": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6",
+      "from": "2026-12-04T04:17Z",
+      "started_by": "cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK)",
+      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/656199c/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-2.md"
+    }
+  ]
 }

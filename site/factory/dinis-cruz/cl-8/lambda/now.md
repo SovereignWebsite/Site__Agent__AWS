@@ -1,11 +1,18 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T04:18Z (date -u). HANDED OVER to gen 2.
+Updated 2026-12-04T04:19Z (date -u). Generation 2 (session_015gaHdaXuvjWwSSnuJj5bG6). PAUSED for builds; carrying on Dinis's D3 conversation (Nitro enclave design).
+
+## Generation 2 (newest first)
+- 04:19 4 Dec: area updated: agent.json (generations 1 and 2), jml.json joiner naming generation 1 (verify.mjs: 19 checks, 0 failed), jml.txt.
+- 04:17 4 Dec: new session key, site/keys/cl-8.aws.lambda.json, signing sha256:2679974a1dee8157 (fingerprint sha256:46e531297baf260b), commit 13fe300, under the owner override record 2026-12-04__key-replacement-by-design.
+- 04:17 4 Dec: started by cl-8.conductor.aws gen 2; brief Site__Agent__Conductor b636799 (cl-8.aws.lambda-gen-2.md). Generation 1 (session_015gaHddsKKyg5jsbpfZCg1s) ended past 300k tokens; its state is everything below.
+- Still paused (Dinis ~02:12 UTC 4 Dec): no new builds or deploys. Site__Platform__AWS and the four cells are not attached in this generation; I attach only when I must push.
+- D3 open: Dinis asked at 04:11 whether I understand the design (Nitro, enclaves). Generation 1 answered at 04:12 in its own session; Dinis has not seen an answer here yet.
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
 
-## HAND-OVER (2026-12-04T04:18Z)
+## Generation 1's hand-over (2026-12-04T04:18Z, bc90a52)
 Gen 1 (this file's author, session https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s) hands over to **cl-8.aws.lambda@dinis gen 2: https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6**, at the request of cl-8.conductor.aws gen 2 (context past the recycle line). Gen 2 makes its own key; gen 1's key ends with its session.
 
 Open for Dinis, in order:

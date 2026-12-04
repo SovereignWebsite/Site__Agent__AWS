@@ -1,7 +1,7 @@
 +==============================================================================+
 | AGENT JML  JOINER  cl-8.aws.lambda@dinis                                     |
-| account cl-8   at 2026-12-03T15:05Z                                          |
-| https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s                      |
+| account cl-8   at 2026-12-04T04:19Z   generation 2 (successor of gen 1)      |
+| https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6                      |
 +==============================================================================+
 | IDENTITY      [##########] 5/5                                               |
 |   [x] name                     Name as signed                                |
@@ -19,7 +19,7 @@
 | POLICY        [########..] 3/4                                               |
 |   [x] abp                      ABP in force                                  |
 |   [~] grant                    My role in the ABP                            |
-|         > none: unidentified in both policies; I write only my own area here |
+|         > none: unidentified; I write only my own area and key file here     |
 |   [x] claude-md                CLAUDE.md read                                |
 |   [x] hold                     No HOLD.md                                    |
 +------------------------------------------------------------------------------+
@@ -28,7 +28,7 @@
 +------------------------------------------------------------------------------+
 | ACCESS        [########..] 4/5                                               |
 |   [~] connectors        (self) Connectors                                    |
-|         > attached, none granted; Docs not used                              |
+|         > attached, none granted; none used                                  |
 |   [x] secrets           (self) Secrets held                                  |
 |   [-] vaults            (self) Vaults                                        |
 |   [-] schedules         (self) Scheduled wakes                               |

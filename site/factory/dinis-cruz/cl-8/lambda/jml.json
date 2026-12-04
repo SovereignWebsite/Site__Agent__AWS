@@ -4,10 +4,10 @@
   "agent": "cl-8.aws.lambda@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s",
-  "at": "2026-12-03T15:05Z",
+  "session": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6",
+  "at": "2026-12-04T04:19Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "",
+  "change": "successor: generation 2 takes over from generation 1 (https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s), past 300k tokens; new session, new key",
   "checks": [
     {
       "group": "identity",
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "edf844f",
-        "cmd": "git log -1 --format=%(trailers:key=Agent) edf844f",
+        "commit": "13fe300",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) 13fe300",
         "out": "Agent: cl-8.aws.lambda@dinis"
       },
-      "note": ""
+      "note": "session title: 🟣 ▶️ 🛠️ cl-8.aws.lambda@dinis (gen 2)"
     },
     {
       "group": "identity",
@@ -30,9 +30,9 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/lambda/agent.json",
-        "quote": "https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s"
+        "quote": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6"
       },
-      "note": ""
+      "note": "predecessor: generation 1, https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s"
     },
     {
       "group": "identity",
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/edf844f/site/keys/cl-8.aws.lambda.json",
-        "commit": "edf844f",
-        "quote": "signing_fingerprint sha256:6e47b5778b427258"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/13fe300/site/keys/cl-8.aws.lambda.json",
+        "commit": "13fe300",
+        "quote": "signing_fingerprint sha256:2679974a1dee8157"
       },
-      "note": "also Site__Platform__AWS 98210ba"
+      "note": "replaces generation 1's key in the same file, by design (Site__Agent__Decisions site/factory/dinis-cruz/cl-8/records/2026-12-04__key-replacement-by-design.json)"
     },
     {
       "group": "identity",
@@ -54,9 +54,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "edf844f",
+        "commit": "13fe300",
         "cmd": "node verify.mjs jml.json --repo . (Site__Agent__ABP account-d/jml)",
-        "out": "edf844f is signed by sha256:6e47b5778b427258 alone"
+        "out": "13fe300 is signed by sha256:2679974a1dee8157 alone"
       },
       "note": ""
     },
@@ -91,10 +91,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/5c79fcd/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda.md",
-        "quote": "I want to work on the creation of a Lambda function that's going to help with making calls to the Wayback Machine."
+        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/656199c/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-2.md",
+        "quote": "You are cl-8.aws.lambda@dinis, generation 2, started by your parent cl-8.conductor.aws@dinis"
       },
-      "note": "a relay: Dinis's words in cl-8.conductor.aws's session, quoted in its brief"
+      "note": "a relay: the generation 2 brief from cl-8.conductor.aws; the original words are in the generation 1 brief (5c79fcd)"
     },
     {
       "group": "mandate",
@@ -128,15 +128,9 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Agent__AWS",
+            "repo": "SovereignWebsite/Site__Agent__AWS@13fe300",
             "path": "site/policy/abp.json",
             "sha256": "be5242f7739ff2bc"
-          },
-          {
-            "repo": "SovereignWebsite/Site__Platform__AWS",
-            "path": "site/policy/abp.json",
-            "sha256": "53038a370c0280ef",
-            "commit": "f52fd4f"
           }
         ]
       },
@@ -149,10 +143,10 @@
       "status": "partial",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/f52fd4f/site/policy/abp.json",
-        "quote": "no role for cl-8.aws.lambda; lambda.aws.a and lambda.aws.c hold docs/lambda/**"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/13fe300/site/policy/abp.json",
+        "quote": "no role for cl-8.aws.lambda"
       },
-      "note": "none: unidentified in both policies; I write only my own area here and docs/lambda/cl-8-wayback.md there, per my brief"
+      "note": "none: unidentified; I write only my own area and site/keys/cl-8.aws.lambda.json here"
     },
     {
       "group": "policy",
@@ -163,14 +157,9 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Agent__AWS",
+            "repo": "SovereignWebsite/Site__Agent__AWS@13fe300",
             "path": "CLAUDE.md",
             "sha256": "bb169c03023c4645"
-          },
-          {
-            "repo": "SovereignWebsite/Site__Platform__AWS",
-            "path": "CLAUDE.md",
-            "sha256": "d3b055dcb4aa6902"
           }
         ]
       },
@@ -195,8 +184,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "98210ba",
-        "quote": "Site__Agent__AWS: push (attached at creation, pushed edf844f). Site__Platform__AWS: push (add_repo access push, pushed 98210ba, f52fd4f). Read by public clone: Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro."
+        "commit": "13fe300",
+        "quote": "Site__Agent__AWS: push (source at creation, pushed 13fe300). Read by clone --depth 1, not attached: Site__Agent__ABP, Site__Agent__Conductor. Site__Platform__AWS and AgileCell__Lambda__*: not attached this generation (paused; attach only to push)."
       },
       "note": "no refusals"
     },
@@ -208,9 +197,9 @@
       "proof": "session",
       "evidence": {
         "tool": "session tool list",
-        "result": "a Claude Docs MCP server and claude-code-remote attached"
+        "result": "Claude Docs MCP server, a Drive MCP server and claude-code-remote attached"
       },
-      "note": "attached, none granted; Docs not used"
+      "note": "attached, none granted; none used"
     },
     {
       "group": "access",
@@ -222,7 +211,7 @@
         "tool": "tools/setup-signing.sh",
         "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sg-send/keys/ (mode 600, this container only)"
       },
-      "note": ""
+      "note": "new key made in this session; generation 1's private half stays in its own container"
     },
     {
       "group": "access",
