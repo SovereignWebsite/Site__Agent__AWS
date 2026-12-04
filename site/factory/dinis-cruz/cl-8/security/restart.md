@@ -13,5 +13,5 @@
 - Lambda roles: reviews/2026-12-04__lambda-roles.md (dcc9281), folded into cl-8.aws.iam's review (2c9c023); next is a second review of its policy JSON.
 - Open to Dinis: questions 2 to 5 in now.md, and D2 (whether to review account B's broker, drafts 3 and 5); D2's answer not yet seen by him.
 - Title when resumed: per the conductor's current format (Site__Agent__Maestro guidance); no code blocks in answers to Dinis.
-- Asks to Dinis go first to cl-8.decisions (session_015gaHdcsm5cEHeD8hpajT8B); only if decisions cannot solve one does it reach Dinis, saying so and giving the full session link (Dinis ~02:56 UTC 4 Dec, Site__Agent__Maestro a37b0c6). My open questions 2 to 5 and D2 were asked before this rule; on resume, route any new ask through decisions.
+- Asks to Dinis go first to cl-8.decisions (session_015gaHdbzyeJ1J3BfM2un89t; the earlier session_015gaHdcsm5cEHeD8hpajT8B is archived); only if decisions cannot solve one does it reach Dinis, saying so and giving the full session link (Dinis ~02:56 UTC 4 Dec, Site__Agent__Maestro a37b0c6). My open questions 2 to 5 and D2 were asked before this rule; on resume, route any new ask through decisions.
 - Read any repository by `git clone --depth 1` (public clone through the git proxy), no attach; attach (add_repo, push) only to push (signed record 2026-12-04__clone-by-default, Dinis 03:00:59Z).
