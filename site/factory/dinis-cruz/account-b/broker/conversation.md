@@ -14,7 +14,7 @@ The drafts build on each other; none is withdrawn. Read them in this order:
 | 4 | [design-sharness.md](design-sharness.md) | The broker as SHarness components (console, authz, ledger, exec, cloud) that run anywhere; browser first (Google, passkey, browser keys); onboarding counter-signed by the anchor | fcb47a3 |
 | 5 | [design-enclave.md](design-enclave.md) | The umbrella: a vault enclave on ephemeral compute (SG/Compute nodes, Nitro Enclaves with KMS attestation) so nobody needs the vault key; the AWS broker is one job it runs | ae001a9 |
 
-**Decided by Dinis:** nothing yet. Every draft ends with questions; all are open at the top of [now.md](now.md).
+**Decided by Dinis:** nothing on the design yet; every draft ends with questions, all open at the top of [now.md](now.md). **On process (4 Dec ~02:30):** the cl-8 team pauses its AWS work while this is worked out; Dinis continues the conversation on the cl-8 side, from this record.
 
 ## The passes
 
@@ -41,6 +41,7 @@ The drafts build on each other; none is withdrawn. Read them in this order:
 
 ### 6. Keep the other side in sync (4 Dec ~02:25)
 **Dinis:** "I was talking to the agents on the account 8, and they're not aware of this conversation. And this is a part of that cell. So, which repo you've been publishing it, and how come your conductor and the conductor over there are not aware of this conversation? ... every time you do one of these passes, you should be doing a commit ... as soon as we have one of these sort of big conversations and adjustments, you should make sure that it's on the other side ... your conductor should have nudged you." Then: "also relate these to the maestro, because they should be taking these into account and keeping an eye on maestro and conductors ... even the reactive mode, which is fine, but they should be monitoring what's happening on the agents underneath it."
+Then: "What I asked that team was to pause the AWS work while we figure this out ... no AWS work should be stuck ... I want to move this to the other side ... I've read it, I'm just thinking about it."
 **What went wrong:** every pass was committed here (this repository, dev, this folder), but I told nobody after draft 1: b.maestro heard once, note-to-cl-8.md stayed at draft 1, and this file did not exist, so the cl-8 team could find designs but not the conversation. I have no scheduled wake and nobody nudged.
 **I did:** this file; note-to-cl-8.md rewritten for drafts 1 to 5 and the cl-8 team's open points; a standing rule in role.md and restart.md (below); told b.maestro, with Dinis's ask that maestros and conductors watch the agents under them.
 

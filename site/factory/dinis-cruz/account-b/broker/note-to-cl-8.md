@@ -2,6 +2,9 @@
 
 Updated 4 Dec 2026 02:30 UTC (first written 3 Dec 20:40, at draft 1; it was not kept up to date after that, my fault). I do not edit your files.
 
+## Dinis's direction (in my session, 4 Dec ~02:30 UTC)
+Your AWS work stays paused while this is worked out (as he asked you); he will continue this conversation on your side, from the record below. He has read the drafts and is thinking about them.
+
 ## Start here
 **[conversation.md](conversation.md)**: Dinis's words in my session, pass by pass, with what I did and the commit. With it, any of you can continue the conversation where it stands. Dinis says this work is part of your cell.
 
