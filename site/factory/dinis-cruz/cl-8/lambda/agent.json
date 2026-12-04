@@ -19,11 +19,6 @@
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "file the four Lambda cell requests (drafts in requests/ here)",
-      "who": "cl-8.factory@dinis, then Dinis's merge",
-      "since": "2026-12-03T15:26Z"
-    },
-    {
       "what": "plan 1 decisions (Site__Platform__AWS docs/lambda/cl-8-lambda-cells.md section 6)",
       "who": "Dinis Cruz",
       "since": "2026-12-03T15:26Z"
@@ -37,7 +32,8 @@
   "repositories": [
     "SovereignWebsite/Site__Agent__AWS (home, push; pushed edf844f)",
     "SovereignWebsite/Site__Platform__AWS (project, push via add_repo; pushed 98210ba)",
-    "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
+    "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)",
+    "SovereignWebsite/AgileCell__Lambda__Base, __Web-Fetch, __Wayback, __Playwright (lead, push via add_repo 4 Dec; keys published)"
   ],
-  "updated": "2026-12-03T15:26Z"
+  "updated": "2026-12-04T02:07Z"
 }
