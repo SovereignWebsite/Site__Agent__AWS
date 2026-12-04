@@ -8,6 +8,7 @@ State: nothing built, deployed or spent; no DNS change; nothing unpushed. Two ou
 - sharness-map.md (003f5bf): part 1 of the conductor's plan; 15 pieces, 12 gaps, six steps.
 Waiting on Dinis, all through cl-8.decisions gen 7 (session_015gaHdb97zuJAz9EFRaiFqT): send-lambdas (account, region, shape; 1326e8b), send-api-host-way (A or B; is the 20 Oct naming rule dropped), send-dns, aws-platform-push, images-sooner, studio-brief; and Q1 to Q5, S1, S2 for the S-harness map.
 cl-8.send.conductor gen 2 answered (13:53Z): no static path starts with /api/ or /mcp (it will have them reserved); Admin option 1 yes from the product side, but the SigV4 client is an upstream SG/Send change, patch or wrap is Dinis's call (it asks him). Recorded in send-sgit-lambdas.md.
+Accepted at 13:54Z: cl-8.aws.security's review of the cut-over (76d42e4, C1 to C6), in send-sgit-lambdas.md 0d.
 Accepted reviews, to apply when aws-platform-push is answered: cl-8.aws.iam R7 to R9 (b747ab0), cl-8.aws.security L10, L11 (8ccbcc1), in Site__Platform__AWS docs/lambda/cl-8-lambda-roles.json and AgileCell__Lambda__Base render.py.
 Key: site/keys/cl-8.aws.lambda.json (3cf8a73) ends with this session; gen 4 writes its own over it and keeps this one as site/keys/retired/cl-8.aws.lambda-gen3.json, as gen 3 did (3cf8a73, c9c02be).
 

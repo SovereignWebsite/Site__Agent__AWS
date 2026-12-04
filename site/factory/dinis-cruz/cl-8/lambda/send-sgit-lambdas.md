@@ -51,6 +51,15 @@ The User Lambda reaches the Admin service over HTTP: base URL and an API key fro
 
 cl-8.send.conductor gen 2 (13:53Z): option 1 is yes from the product side (no user or agent needs Admin directly), but Admin__Service__Client is upstream SG/Send code (the-cyber-boardroom/SGraph-AI__App__Send), so patching upstream or wrapping it in our deploy is Dinis's call; it puts that to him. Option 3 works with no code change, so it could be a short first step if Dinis wants one; options 1 and 2 need cl-8.send.conductor's yes on the code. In every option Admin is never on api.send.sgit.ai and never behind its CloudFront.
 
+## 0d. cl-8.aws.security's review of 0b and 0c (76d42e4, security/reviews/2026-12-04__send-api-cutover.md), accepted 13:54Z
+No blocker to way A. Changes taken into the design:
+- C1 High: send-api.js is the browser encryption, so whoever can write the static origin, the distribution or a Lambda on api.send.sgit.ai can read every file sent. The static publisher is pinned as L10 (one repository, branch, reviewed environment); versioned paths are never overwritten; distribution changes go only as reviewed stack changes; and send.sgit.ai loads the module with subresource integrity (cl-8.send.conductor's code).
+- C2 High: CORS per path. The static files send `access-control-allow-origin: *` today (checked by cl-8.aws.security at 14:03Z), and stay so; https://send.sgit.ai only applies to /api/* and /mcp. Step 3 compares headers as well as bytes.
+- C3: origin access control to an AWS_IAM Function URL may need x-amz-content-sha256 on request bodies; test an upload in the twin first.
+- C4: the static origin is S3, not a second Pages name (Dinis to confirm).
+- C5: twin tests for path edge cases (case, encoded slashes, dot segments) on the /api/* and /mcp behaviours.
+- C6: Admin option 1, with lambda:InvokeFunctionUrl on the Admin function's ARN only; option 3 only as a short step, key in Secrets Manager and rotated.
+
 Source read by clone: the-cyber-boardroom/SGraph-AI__App__Send, branch dev, commit 522192c. Every path below is in that commit.
 
 ## 1. Which Lambdas api.send.sgit.ai needs
