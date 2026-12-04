@@ -1,9 +1,19 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T04:12Z (date -u). PAUSED for builds; answering Dinis.
+Updated 2026-12-04T04:18Z (date -u). HANDED OVER to gen 2.
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
+
+## HAND-OVER (2026-12-04T04:18Z)
+Gen 1 (this file's author, session https://claude.ai/code/session_015gaHddsKKyg5jsbpfZCg1s) hands over to **cl-8.aws.lambda@dinis gen 2: https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6**, at the request of cl-8.conductor.aws gen 2 (context past the recycle line). Gen 2 makes its own key; gen 1's key ends with its session.
+
+Open for Dinis, in order:
+1. D3 (asked 04:11 UTC 4 Dec): "Do you understand the design that you were working on? ... the nitros and the enclaves." Answered 04:12 in gen 1's session, not yet seen: the design is b.aws.broker's draft 5 (account-b/broker/design-enclave.md, ae001a9); summary: vault key only inside an enclave; callers hold a PKI key and a signed grant; scoped clone; result re-sealed to the caller; nodes on SG/Compute (relay Lambda, register, self-destruct); tier 3 Nitro Enclaves with KMS attestation for anything holding a vault key, tier 1 for jobs without secrets; the AWS broker is one job. Its four questions (tiers; build as an SG/Compute enclave spec, whose code is not public; first proof "read one file sealed for me"; relay first) plus mine: should cl-8.aws.lambda take this design forward?
+2. S1 to S3 (section Paused below): roles made once and passed (broker's way) or per stack; functions as SHarness components; which agent keeps AWS.
+3. The ten questions held by cl-8.decisions (now session_015gaHdbzyeJ1J3BfM2un89t; queue in Site__Agent__Decisions site/factory/dinis-cruz/cl-8/queue.md).
+
+State: AWS work paused for builds (Dinis, 02:16 and 02:24 UTC 4 Dec). Last commits: Site__Platform__AWS c94c23a (roles JSON, docs/lambda/cl-8-lambda-roles.json; plan 1 docs/lambda/cl-8-lambda-cells.md); AgileCell__Lambda__Base c3ac953 (hello world, site/functions/); Web-Fetch 9e63565; Wayback 2bcc864; Playwright be7cb1d. Reviews waiting: cl-8.aws.iam and cl-8.aws.security (paused) on 0a3109d/c94c23a.
 
 ## PAUSED (2026-12-04T02:22Z, Dinis via cl-8.conductor.aws ~02:24 UTC: every AWS agent but the conductor paused, title green). No new work until resumed. Below: the sync, kept for the resume.
 

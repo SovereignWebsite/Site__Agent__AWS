@@ -15,7 +15,7 @@
       "commit": "edf844f (here); 98210ba (Site__Platform__AWS)"
     }
   },
-  "state": "paused",
+  "state": "handed over",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -35,5 +35,9 @@
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)",
     "SovereignWebsite/AgileCell__Lambda__Base, __Web-Fetch, __Wayback, __Playwright (lead, push via add_repo 4 Dec; keys published)"
   ],
-  "updated": "2026-12-04T02:22Z"
+  "updated": "2026-12-04T04:18Z",
+  "successor": {
+    "name": "cl-8.aws.lambda@dinis gen 2",
+    "session": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6"
+  }
 }
