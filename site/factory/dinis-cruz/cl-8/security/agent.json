@@ -16,18 +16,23 @@
       "commit": "625e7f7 (here); 194516a (Site__Platform__AWS)"
     }
   },
-  "state": "active",
+  "state": "paused",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "Dinis's answers to five questions (now.md)",
+      "what": "word to resume (strategy being clarified)",
+      "who": "Dinis Cruz or cl-8.conductor.aws@dinis",
+      "since": "2026-12-04T02:12Z"
+    },
+    {
+      "what": "answers to questions 2 to 5 and D2 (review account B's broker?)",
       "who": "Dinis Cruz",
       "since": "2026-12-03T15:32Z"
     },
     {
-      "what": "a path of my own in Site__Platform__AWS site/policy/abp.json (none today; security.aws.a holds docs/security/**)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-03T15:30Z"
+      "what": "policy JSON for lambda-stacks, cfn-lambda, boundary-fn, for a second review",
+      "who": "cl-8.aws.iam@dinis",
+      "since": "2026-12-04T02:10Z"
     }
   ],
   "repositories": [
@@ -35,5 +40,5 @@
     "SovereignWebsite/Site__Platform__AWS (project, push via add_repo; pushed 194516a)",
     "SovereignWebsite/Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
   ],
-  "updated": "2026-12-04T02:10Z"
+  "updated": "2026-12-04T02:12Z"
 }

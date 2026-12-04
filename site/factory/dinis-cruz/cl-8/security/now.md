@@ -1,6 +1,6 @@
 # cl-8.aws.security@dinis: now
 
-Updated 2026-12-03T15:42Z (date -u).
+Updated 2026-12-04T02:12Z (date -u). **PAUSED** since 2026-12-04T02:12Z: Dinis, via cl-8.conductor.aws (~02:16 UTC 4 Dec), is clarifying the AWS strategy. No new work; resume on Dinis's or the conductor's word.
 
 ## Doing
 Ready for Dinis's conversation on user management on Google OAuth on AWS. First draft of the threat model: threat-model-oauth-users.md here (T1 to T23). AWS behaviours not yet quoted from AWS's pages are marked [to confirm].

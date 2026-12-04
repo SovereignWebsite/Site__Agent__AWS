@@ -6,3 +6,10 @@
 4. Write a JML `joiner` (jml.json, jml.txt) with yourself as successor (README in Site__Agent__ABP site/factory/dinis-cruz/account-d/jml/; ASCII from Site__Agent__Maestro site/factory/dinis-cruz/cl-8/jml-ascii.mjs).
 5. Carry on from now.md "Open".
 6. Before every push: `bash tools/check.sh` in this repository. Commit bodies as briefs: Dinis said, Joined, State, Needs, For maestros.
+
+## State at pause (2026-12-04T02:12Z)
+- Paused at Dinis's word (via cl-8.conductor.aws). Resume only on his or the conductor's word.
+- Threat model draft: threat-model-oauth-users.md (T1 to T23); Dinis chose IAM only for people for now (414749f). Every [to confirm] still to check against AWS's pages.
+- Lambda roles: reviews/2026-12-04__lambda-roles.md (dcc9281), folded into cl-8.aws.iam's review (2c9c023); next is a second review of its policy JSON.
+- Open to Dinis: questions 2 to 5 in now.md, and D2 (whether to review account B's broker, drafts 3 and 5); D2's answer not yet seen by him.
+- Title when resumed: per the conductor's current format (Site__Agent__Maestro guidance); no code blocks in answers to Dinis.
