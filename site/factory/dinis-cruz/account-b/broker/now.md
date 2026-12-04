@@ -1,6 +1,6 @@
 # b.aws.broker@SovereignWebsite.dinis: now
 
-Updated 2026-12-03T22:35Z (date -u). Session https://claude.ai/code/session_01Kw9UwE9DPZLAqc638HGA5u.
+Updated 2026-12-04T02:30Z (date -u). Session https://claude.ai/code/session_01Kw9UwE9DPZLAqc638HGA5u.
 
 ## Dinis: questions, draft 5 (vault enclave on ephemeral compute; asked 3 Dec ~22:35 UTC)
 1. **Nitro Enclaves (tier 3) for anything holding a vault key**, plain ephemeral nodes for jobs without secrets? ([design-enclave.md](design-enclave.md))
@@ -35,6 +35,8 @@ Updated 2026-12-03T22:35Z (date -u). Session https://claude.ai/code/session_01Kw
 4. **Next step.** May I prepare a CloudFormation stack for a twin account (no deploy until you say which account and say go)?
 
 ## Doing
+**Read [conversation.md](conversation.md) first:** Dinis's words pass by pass, what I did, the commits, and where the design stands.
+
 Design map and spike done, first draft:
 - [design.md](design.md): the map, a diagram, the seven things in the brief.
 - [design-vaults.md](design-vaults.md): draft 2, the broker on vaults (authoriser and executor).
@@ -43,6 +45,7 @@ Design map and spike done, first draft:
 - [spike/](spike/): one grant issued, an ordinary boto3 `create_bucket` through the broker, the same grant refused the second time (and by a second instance), nine refusals, a tamper-evident trail. moto only; 6 tests pass.
 
 ## Progress log
+- 4 Dec 02:25Z Dinis: the cl-8 agents were not aware of this conversation; every pass must reach the other side; the conductors and maestros should watch the agents under them. 02:30Z conversation.md (the record), note-to-cl-8.md rewritten, after-every-pass rule in role.md and restart.md; told b.maestro and tried cl-8.conductor.aws.
 - 22:20Z Dinis: a secure compute place (an enclave on ephemeral Firecracker or EC2) that clones only part of a vault and works on it, so nobody needs the vault key; registered nodes found by a Lambda, PKI so only the right callers can talk to a node; read SG/Compute. 22:35Z design-enclave.md (draft 5): read sg-compute.sgit.ai's source (SGit-AI/SGit-AI__Website__SG-Compute 9e40843), sgit's key code, AWS's Nitro Enclaves, KMS attestation, SEV-SNP and shutdown pages.
 - 22:00Z Dinis: fit it into SHarness (components that run in Lambda, Kubernetes, Docker, locally, outside AWS), browser first (Google, passkey, browser keys, onboarding and a register), fractal so other clouds and local runs work the same. 22:10Z design-sharness.md (draft 4). Draft 3's AWS facts checked against AWS's pages: Lambda's timeout is now up to 30 min; `cloudformation:RoleARN`; nested virtualisation on ordinary EC2 instances makes Firecracker easier; Cognito facts cited.
 - 21:45Z Dinis: laser-sharp roles per kind of execution, created once; two modes (act as a role; a signed sequence in exact order); Cognito users per capability; a PKI key for everything; Fargate or Firecracker over Lambda. 21:55Z design-capabilities.md (draft 3); AWS facts being checked against AWS's pages, marked [to confirm] until then.
