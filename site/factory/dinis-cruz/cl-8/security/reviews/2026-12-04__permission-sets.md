@@ -13,3 +13,6 @@ The shape (requirement, use case, permission set, not allowed, proof) is right: 
 - **P6, Low: session length.** 900 seconds, the shortest STS allows [to confirm], and no storage in the browser, as the other change roles.
 
 Verdict: no blocker in the shape; P1 to fix in the example before it is copied into other entries.
+
+## Round 2 (2026-12-04T14:00Z, date -u): draft 2, Site__Agent__AWS 471b728
+P1 to P6 are in (checked: lines 30 to 36, Null "false" on the three keys, DELETE set on AdminSub only, OIDC sub pinned to repository and reviewed environment, 900 s, EventBridge mail). The DNS example is ready to copy into other entries. Next: cl-8.send.conductor's use case for api.send.sgit.ai, which D14 gates.
