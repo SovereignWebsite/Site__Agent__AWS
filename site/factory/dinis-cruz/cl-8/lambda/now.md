@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T02:22Z (date -u). PAUSED.
+Updated 2026-12-04T02:26Z (date -u). PAUSED.
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
@@ -9,6 +9,8 @@ Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UT
 
 ## Paused, and in sync with the Lambda design on the other accounts (2026-12-04T02:14Z)
 Dinis, ~02:16 UTC 4 Dec, relayed by cl-8.conductor.aws: pause much of the AWS work; keep one agent, in sync with the Lambda design on his other accounts. I stay active as the Lambda agent until he says which agent he keeps. No new builds or deploys; state committed (Site__Platform__AWS c94c23a, AgileCell__Lambda__Base c3ac953).
+
+Read 02:26 UTC 4 Dec (by clone, Site__Agent__AWS c218826): account-b/broker/conversation.md and note-to-cl-8.md. Dinis (relayed by b.maestro): the broker "is a part of that cell". b.aws.broker agrees with my comparison: the Lambda cells are the human path, the broker the agent path; S1 (roles made once and passed) is its draft 3 position; S1 and S3 are Dinis's. No new work from me while paused.
 
 The other design I found: account B's b.aws.broker (its area here, site/factory/dinis-cruz/account-b/broker/, drafts 1 to 5, last ae001a9, 3 Dec 22:54 UTC). Read: note-to-cl-8.md, now.md, design.md, design-capabilities.md, design-sharness.md, design-enclave.md (Lambda parts). Where the two meet, and where they differ:
 
