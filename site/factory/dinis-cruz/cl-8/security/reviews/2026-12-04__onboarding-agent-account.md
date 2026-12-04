@@ -43,3 +43,13 @@ G1 to G9 are in, checked line by line; G2 (no free origin, CORS, code, image, la
 - **G3b, High until checked: the Lambda event names.** CloudTrail records Lambda's API calls under versioned names (UpdateFunctionCode20150331v2, PublishVersion20150331 [to confirm on Lambda's CloudTrail page]). An exact match on "UpdateFunctionCode" would then never fire, in both rules. Use EventBridge prefix matching ({"prefix": "UpdateFunctionCode"}, {"prefix": "PublishVersion"}), which holds either way; and in the twin or the first real deploy, check one mail arrives for each event name.
 
 Verdict: with G3b in, agent-access.yaml and the eu-west-2 alarm are ready for Dinis through cl-8.decisions. Writes still wait on A3.
+
+## Round 5 (2026-12-04T22:35Z, date -u): iam/agent-read-dns.yaml draft 1 (Site__Agent__AWS 2f5460c)
+At Dinis's word in cl-8.aws.iam's session (22:31Z, relayed): the agent account may list the hosted zones. Read line by line: one role, trust StringEquals on aud (everyday client) and sub (AgentSub) only, four Route 53 reads on *, no write, no other service. Reads only, so A3 does not block it.
+
+- **Z1, Low: the borrowed name.** If v3.1 is applied later, its read-dns role collides and that stack fails (a safe, loud failure, not a takeover). Write in the steps: delete this stack first, and v3.1's read-dns then trusts whoever v3.1 names. Never add another subject to this role to "make it v3.1's".
+- **Z2, Low: the main account's fallback.** Its browser gets AccessDenied on this role, then uses v2.2's read. That is correct; the AccessDenied lines in CloudTrail are expected, not an attack.
+- **Z3, Low: private zones.** ListHostedZones and ListResourceRecordSets also show private hosted zones, if any exist, and every TXT value (verification tokens). Acceptable for a read the agent needs; say so.
+- **Z4, Low: one way, not two.** When agent-access.yaml is applied, its agent-read also lists zones: then delete this stack, so the agent's reads live in one place.
+
+Verdict: fine for Dinis to make in the console as written.
