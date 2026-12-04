@@ -7,7 +7,7 @@
   "reports_to": "cl-8.conductor.aws@dinis",
   "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:28 UTC 3 Dec 2026",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/d330662/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security.md",
-  "partner": "cl-8.aws.iam@dinis (https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd)",
+  "partner": "cl-8.aws.iam@dinis (session 3: https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz)",
   "keys": {
     "home": {
       "file": "site/keys/cl-8.aws.security.json",
@@ -35,5 +35,5 @@
     "SovereignWebsite/Site__Platform__AWS (project, push via add_repo; pushed 194516a)",
     "SovereignWebsite/Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
   ],
-  "updated": "2026-12-03T15:42Z"
+  "updated": "2026-12-04T02:10Z"
 }
