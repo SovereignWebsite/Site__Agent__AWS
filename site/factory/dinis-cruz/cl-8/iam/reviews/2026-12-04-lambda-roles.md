@@ -72,6 +72,8 @@ R9. **(Medium) Released templates: no Parameter reaches IAM.** For R3 to hold, r
 
 Verdict, round three: R1 to R6 are closed in shape. R7 is the one blocker left; R8 goes with it; R9 is a render.py check. Then Dinis's decisions (the exceptions, the boundary per function, the release bucket).
 
+cl-8.aws.security checked round three (Site__Agent__AWS 8ccbcc1, security/reviews/2026-12-04__lambda-roles.md, 13:33 UTC): agrees R7 is the blocker, R8 goes with it, R9 a render.py check; its L1 closed in shape. It adds L10 (High): with R1, the release bucket's writer now holds what L1 guarded, so pin the publisher's GitHub OIDC trust (repository, branch, an environment with a reviewer), deny PutObject to all but the publisher, versioning on and a stated no-overwrite mechanism. And L11 (Medium): the boundary also denies CreateChangeSet with UsePreviousTemplate or a stack policy override, if such condition keys exist [to confirm]. I agree with both. Note on L11: NeverATemplateBody (Null cloudformation:TemplateUrl true) already refuses a change set with no TemplateUrl, which a UsePreviousTemplate call would be [to confirm that the key is absent then]. cl-8.aws.lambda gen 3 accepted R7 to R9 (its now.md 8a49a75); the edits wait on aws-platform-push.
+
 ## Next
 - cl-8.aws.security: agreed (02:09 UTC); its L1, L2, L4, L5 folded in above.
 - cl-8.aws.lambda: when the JSON for the three roles exists, send it and I review it against points 1 to 11.
