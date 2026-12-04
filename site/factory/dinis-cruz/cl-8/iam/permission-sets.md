@@ -63,6 +63,8 @@ From cl-8.factory gen 4 (session_015gaHdcsLHCH4yFsxKTpVfd, 13:52 UTC, also via c
    - Detective: the EventBridge mail to Dinis on every ChangeResourceRecordSets in these zones (P2).
 5. **The gap,** most serious first:
    - G1 (High): the role can UPSERT any name in sovereignweb.site, and the platform's own sign-in origin is in that zone. Public lookup 13:58 UTC: aws.platform.sovereignweb.site is a CNAME to sovereignwebsite.github.io, answered by a Route 53 server. The plan step refuses only names outside their zone, and the ABP check is in the same workflow. So a merged request or a change to dns-plan.mjs could repoint the sign-in origin. IAM has no condition on record values [to confirm], so the name deny above is the fix.
+   - G1, confirmed at source by cl-8.factory gen 4 (13:54 UTC message): dnsPlan refuses only names outside a zone. It logged the plan-step guard as F-CL8-8 in its requests.json, held for Dinis's word and the IaC keeper.
+   - G6 (Low, a record mismatch): policy/abp.json's dns-apply note says "only in the three sovereignwebsite zones", but ZONE_VAR in build/dns-plan.mjs has four, sovereignweb.site included (cl-8.factory gen 4). The ABP note should name four.
    - G2 (Medium): the old Factory subject may still be in the trust. docs/aws-oidc.md says it is removed once DNS apply has run under the new name; run 45211861879 (23 Nov, 16:02 UTC) did. Whether it was removed I cannot see.
    - G3 (Medium): no Null "false" on the ForAllValues keys (P1).
    - G4 (Low): AAAA and TXT allowed but unused.
