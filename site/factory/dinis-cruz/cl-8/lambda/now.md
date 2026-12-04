@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T02:58Z (date -u). PAUSED.
+Updated 2026-12-04T04:12Z (date -u). PAUSED for builds; answering Dinis.
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
@@ -31,6 +31,7 @@ Questions this adds for Dinis (asked 02:14 UTC):
 | # | Asked (UTC, 3 Dec) | Ask | Answered | Seen by Dinis |
 |---|---|---|---|---|
 | D1 | ~15:20 | Lambda template repo; a Lambda section to create and delete functions, tagged, locked down, multi-region then multi-account, from the UI; web fetch, Wayback as a variation, Playwright; research earlier Playwright, SG Compute and Docker work | 15:26, plan 1 (Site__Platform__AWS 1d9e888) and four cell requests | instruction, not a question: no mailbox |
+| D3 | 04:11, 4 Dec | "Do you understand the design that you were working on? ... last time we talked about was the nitros and the enclaves." | 04:12 4 Dec, in my session: that design is b.aws.broker's draft 5 (account B), not mine; read in full (account-b/broker/design-enclave.md, ae001a9); my summary and how the Lambda cells fit | not yet |
 | D2 | ~15:21 | create the cells here, or ask for them if they do not exist; confirm the research is of his earlier work | 15:26 to 15:28: requests filed by cl-8.factory (IaC work/cl-8.factory-lambda-cells), research covered his repositories | instruction, not a question: no mailbox |
 
 The answer to D1 and D2, as a map (top to bottom):
