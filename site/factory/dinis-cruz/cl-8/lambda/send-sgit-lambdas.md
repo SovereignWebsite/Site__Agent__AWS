@@ -131,8 +131,8 @@ Dinis, ~15:29Z in cl-8.aws.iam gen 6's session (iam/onboarding-agent-account.md 
 | 6 | sws-send-<stage> | <region> | Admin function | `arn:aws:lambda:<region>:<acct>:function:sg-send-admin--<stage>` | lambda__admin |
 | 7 | sws-send-<stage> | <region> | Admin Function URL, AuthType AWS_IAM; only role sws-send-user-fn may call it | on function 6 | 0c option 1 |
 | 8 | sws-send-<stage> | <region> | ciphertext bucket (Retain) | `<acct>--sgraph-send-transfers--<region>` | Send__Config.py line 18, lambda.cfn.yml |
-| 9 | sws-send-<stage> | <region> | public-vault bucket | `<acct>--sgraph-send-public--<region>` | Send__Config.py line 19; is it in v1? (cl-8.send.conductor) |
-| 10 | sws-send-<stage> | <region> | the Admin's cache bucket | unknown: set from CACHE__SERVICE__BUCKET_NAME in CI, name not in the repository | lambda__admin Deploy__Service.py line 20 |
+| 9 | (not in v1) | <region> | public-vault bucket | `<acct>--sgraph-send-public--<region>` | Send__Config.py line 19; optional in code (line 21), serves sgit public vaults, not transfer; SEND__PUBLIC_VAULT__S3_BUCKET left unset (cl-8.send.conductor) |
+| 10 | sws-send-<stage> | <region> | the Admin's cache bucket, in v1: token metadata (namespaces tokens, analytics; Send__Cache__Client.py); private, read and write by sws-send-admin-fn only, never the User role or the public host | `<acct>--sgraph-send-cache--<region>` (proposed; today's name set in CI) | lambda__admin Deploy__Service.py line 20, Send__Cache__Setup.py |
 | 11 | sws-send-<stage> | <region> | log groups | `/aws/lambda/sg-send-user--<stage>`, `/aws/lambda/sg-send-admin--<stage>` | AWSLambdaBasicExecutionRole |
 | 12 | sws-send-static | <region> | client files bucket (private, OAC read only) | `<acct>--sgit-send-api-static--<region>` (proposed) | 0b step 1, C4 |
 | 13 | sws-send-edge | us-east-1 | ACM certificate for api.send.sgit.ai | `arn:aws:acm:us-east-1:<acct>:certificate/<id>` | lambda.cfn.yml CertificateArn |
@@ -141,4 +141,5 @@ Dinis, ~15:29Z in cl-8.aws.iam gen 6's session (iam/onboarding-agent-account.md 
 
 Secrets: the Admin API key goes away under option 1. The deployment's access token (lambda.cfn.yml AccessToken, NoEcho) and the Admin's other environment values are not written here; where they live is open (Secrets Manager, C6).
 
-Open: same account or not, region; zip or image; public-vault bucket and the cache bucket in v1; the sgit.ai zone holder. Sent to cl-8.aws.iam for exact ARNs.
+Answers from cl-8.send.conductor gen 2 (15:33Z, recommendations, Dinis decides): (1) container image, one per function, if the Admin can be built as one; else zip for both as today, adding the dependencies bucket `<acct>--osbot-lambdas--<region>` (read at cold start) to the list. (2) public-vault bucket not in v1. (3) the cache bucket is in v1 (token lookup and usage counts for pay per use), Admin role only.
+Open: same account or not, region; whether SG/Send's image can serve the Admin (Dockerfile serves one app, sgraph_ai_app_send__docker.app; to read); the sgit.ai zone holder. Sent to cl-8.aws.iam for exact ARNs.
