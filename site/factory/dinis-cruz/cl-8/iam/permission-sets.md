@@ -59,7 +59,10 @@ From cl-8.factory gen 4 (session_015gaHdcsLHCH4yFsxKTpVfd, 13:52 UTC, also via c
    - Record types A and CNAME only (AAAA and TXT are not used today; TXT comes back by a reviewed change when a verification record is needed).
    - Null "false" on Actions and RecordTypes (P1).
    - A deny on the names that are not the Factory's to write, by route53:ChangeResourceRecordSetsNormalizedRecordNames [to cite]: aws.platform.sovereignweb.site, roles.aws.platform.sovereignweb.site, aws.agents.sovereignweb.site, the sovereignweb.site apex, and every _github-pages-challenge-* and _dmarc.* name. An allow list of names is not workable here, because each new request adds a name; the deny list protects the names that matter.
-   - Trust: the IaC subject only, with a reviewer on the apply environment (P5) [to confirm the environment has one]. Session 900 seconds (P6).
+     - The deny uses ForAnyValue (StringEquals for exact names, StringLike for patterns), not ForAllValues, so a batch mixing one protected name with an ordinary one is refused (cl-8.aws.security F1a, 0354009). Names in Route 53's normalised form (lower case, no trailing dot) [to cite].
+     - Also denied (F1b): *.aws.platform.sovereignweb.site, *.roles.aws.platform.sovereignweb.site, *.aws.agents.sovereignweb.site, and any wildcard record name (\052 in Route 53's form).
+     - The deny list and the Google OAuth clients' authorised origins live in one file, with a test that every origin is denied (F1c).
+   - Trust: the IaC subject only (G2 settled by Dinis reading the role's trust, F1d), with the apply environment limited to dev and a required reviewer (P5, F1e) [to confirm both]. Session 900 seconds (P6).
    - Detective: the EventBridge mail to Dinis on every ChangeResourceRecordSets in these zones (P2).
 5. **The gap,** most serious first:
    - G1 (High): the role can UPSERT any name in sovereignweb.site, and the platform's own sign-in origin is in that zone. Public lookup 13:58 UTC: aws.platform.sovereignweb.site is a CNAME to sovereignwebsite.github.io, answered by a Route 53 server. The plan step refuses only names outside their zone, and the ABP check is in the same workflow. So a merged request or a change to dns-plan.mjs could repoint the sign-in origin. IAM has no condition on record values [to confirm], so the name deny above is the fix.
