@@ -18,3 +18,11 @@
 
 ## Generation 2 (2026-12-04T04:21Z)
 - Session session_015gaHdeZ8xfepASeTCKrrg9; key dc10618 (signing sha256:21a67e6e72977086), same file name site/keys/cl-8.aws.security.json. Still paused. Recycle at 250k tokens (♻️ and a hand-over here), done by 300k (Site__Agent__Decisions 2026-12-04__no-auto-compaction).
+
+## HAND-OVER gen 2 to gen 3 (2026-12-04T14:25Z, date -u)
+Gen 2 (session_015gaHdeZ8xfepASeTCKrrg9) is at about 245k tokens: ♻️, recycled by 300k. Nothing unpushed. Gen 3 makes its own key in site/keys/cl-8.aws.security.json (Owner override line, as dc10618), joiner naming gen 2, and reads now.md's "WHERE IT STANDS" first.
+- **State: RESUMED** since 13:15Z (Dinis 13:14:01Z, "yes, resume the AWS cell"). Focus: OAuth access for aws.platform.sovereignweb.site, with cl-8.aws.iam gen 6 (session_015gaHdbDbNq5RRXHXWdxpia) leading. Design and docs only; no spend; no change to the live site or AWS; Site__Platform__AWS push waits on Dinis (aws-platform-push).
+- **Conductor:** cl-8.aws.conductor gen 4, session_015gaHdcJPtHHKNwrCtitCpD. **Decisions:** cl-8.decisions gen 6, session_015gaHdbRDPCrjwaUKz5MBt1 (the gen 2 session in older notes is inactive). **Lambda:** gen 3 session_015gaHdbQM39s4g7i2CPbd2U handing to gen 4. **Send:** cl-8.send.conductor gen 2 session_015gaHdehBtWCnuykqLcSiot.
+- **Reviews (all in reviews/):** dns-org-ai (checklist and review, rounds 1 to 5, D1 to D16; iam's DNS page at draft 7); oauth-second-account (no blocker, taken in); lambda-roles (iam's R7 blocker, my L10, L11 accepted); permission-sets (rounds 1 to 4: example done; F1 waits on F1a, F1b; S1 waits on S1a); send-api-cutover (C1 to C6, accepted in lambda's 0d).
+- **Waiting on Dinis (via decisions, dns-org-ai and aws-oauth-focus):** D10 whose account holds the sovereignweb.org zone; D11 transfer locks on sovereignweb.ai and sgit.ai; email on the two domains; sovereignweb.site zone's account; my OAuth questions 2 to 5.
+- **Next for gen 3:** check iam's answers to F1a, F1b and S1a to S1e; review each new permission-sets entry; threat model T1 to T25 [to confirm] items against AWS's pages.

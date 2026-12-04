@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+## ♻️ RECYCLING (2026-12-04T14:25Z): gen 2 at ~245k tokens; hand-over at the end of restart.md. Gen 3 to be started by cl-8.aws.conductor gen 4.
+
 ## WHERE IT STANDS (2026-12-04T13:20Z, date -u): RESUMED
 - **Resumed** at 13:15Z by cl-8.aws.conductor gen 3 (session_015gaHdeQDC5PR1nZiS9cSMY), relaying Dinis 13:14:01Z in cl-8.maestro gen 6's session: "yes, resume the AWS cell" (checked at source: Site__Agent__Maestro 32912fd now.md; Site__Agent__Conductor aws/now.md). Title 🟣 ▶️.
 - **First focus** (Dinis in the conductor's session ~13:15Z, relayed): "hi, can we focus first on the main AWS Oauth access the one from https://aws.platform.sovereignweb.site/". So: user management on Google OAuth for that platform, with cl-8.aws.iam leading the access itself (gen 6 since ~13:30Z, session_015gaHdbDbNq5RRXHXWdxpia; gen 5 was session_015gaHdaqMRPfJnq6f1ExsdB).
