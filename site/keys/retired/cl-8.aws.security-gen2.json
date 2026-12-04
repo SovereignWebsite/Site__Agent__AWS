@@ -1,0 +1,20 @@
+{
+  "agent": "cl-8.aws.security@dinis",
+  "session": "https://claude.ai/code/session_015gaHdeZ8xfepASeTCKrrg9",
+  "status": "retired",
+  "fingerprint": "sha256:6b41a31868bc75dc",
+  "signing_fingerprint": "sha256:21a67e6e72977086",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBB7PYSU07QEWywRcszlW9nk4mnPg1snOxmHeRZQRuLMRsg4D9yVjbqzQ670kKvrWopyI4AdrWoQ7Y+d9Njheli0=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAz9Hw7pLRoANKHyt3pwG5\n0jLvrWtZED6LNijFF+fE4inYfmw8fA7waBS5zsq+b5l8A+r1Ar3/08jBcOxb2XL1\nVTz0NhFqIetvyQNGKou/f4sDqdDuZrgHiBlWtHJJGtQKcAZKWmuGePIC/bbgbVeK\n4SWfbOsAdiM7Hzxje7WHxI0jTK5wvsHoKtYUOaaXBsNA02xlbUvEFPWkPwpiCno+\nQ+z0msEdZG05vy6rJIdEZYbnjacwCVbH3dTaPhrA+Jx2Rdqhr7G0IrCZ/g04VQwc\nfPQyMYkPUJtVlivgLrmgpWrsyz2GQva+xFUuTFZ/Jt+7eAfrU4nV5Ero64ZMkMxJ\nQ4zgWUIUjS78/sWEqIK0S5VLjNJNFk9LqxQXFtvlGSPyBRlsw3r2IxkJAw1RA6LZ\nta0B1HaYuOhrLXV4VyQQ9ce811lh9ZmZvNpsy75U420MXjr7km4NKhXcsZoBFWeZ\ndmSEsTDTXOnsCqnlekndkxVWRGg12RPheoL7guM6Q+H4wA31u08mO9U7vT3uvv8g\ny3symMiz5wWyZhJW7NQe0JdQ3bLG1vOKfRhsSlvtqYzaemRtjjEL7phFF6y55NX2\nMt4rfRwTkrYJnCl1AV9J+MCXrHz2cgYMwlVpQh7mLr2Do9dLv2Ga5t+//syIMNLD\nWRtAF77t2YUEvgOBt5RmGikCAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEHs9hJTTtARbLBFyzOVb2eTiac+DW\nyc7GYd5FlBG4sxGyDgP3JWNurNDrvSQq+tainIjgB2tahDtj5302OF6WLQ==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-8-aws-security-sovereignwebsite",
+    "fingerprint": "sha256:6b41a31868bc75dc",
+    "signing_fingerprint": "sha256:21a67e6e72977086"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "superseded_at": "2026-12-04T14:00Z",
+  "superseded_by": "cl-8.aws.security@dinis gen 3 (key to follow in this file)",
+  "retired": "2026-12-04T14:00Z, kept by generation 3 (session_015gaHdeEMrhqBsvxexHLMme) from the parent of its key commit (068454d)"
+}
