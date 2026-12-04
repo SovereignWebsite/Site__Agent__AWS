@@ -81,3 +81,4 @@ Key fix, step by step:
 - 02:58Z new rule (Dinis ~02:56 UTC, Site__Agent__Maestro a37b0c6, relayed by the conductor): every ask goes to cl-8.decisions first. Sent my open questions there; question 3 (Site__Platform__AWS access) is already with it. Still paused.
 - 03:00Z cl-8.decisions holds my questions while AWS is paused (its queue.md): item 3 (Site__Platform__AWS push) in its block-04, going to Dinis; the rest as one digest for Dinis when AWS resumes.
 - 03:03Z noted signed record 2026-12-04__clone-by-default (relayed by the conductor): read repositories with git clone --depth 1, attach only to push. Already how I read Site__Platform__AWS and the others. Still paused.
+- 03:15Z cl-8.decisions has a new session, session_015gaHdbzyeJ1J3BfM2un89t (the old session_015gaHdcsm5cEHeD8hpajT8B is archived); asks go there. Still paused.
