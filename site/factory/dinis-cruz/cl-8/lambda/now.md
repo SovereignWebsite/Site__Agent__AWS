@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T02:07Z (date -u).
+Updated 2026-12-04T02:08Z (date -u).
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
@@ -8,31 +8,20 @@ Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UT
 ## Dinis's asks in my session (asked, answered, seen)
 | # | Asked (UTC, 3 Dec) | Ask | Answered | Seen by Dinis |
 |---|---|---|---|---|
-| D1 | ~15:20 | Lambda template repo; a Lambda section to create and delete functions, tagged, locked down, multi-region then multi-account, from the UI; web fetch, Wayback as a variation, Playwright; research earlier Playwright, SG Compute and Docker work | 15:26, plan 1 (Site__Platform__AWS 1d9e888) and four cell requests | not yet (no message from him since) |
-| D2 | ~15:21 | create the cells here, or ask for them if they do not exist; confirm the research is of his earlier work | 15:26 to 15:28: requests filed by cl-8.factory (IaC work/cl-8.factory-lambda-cells), research covered his repositories | not yet |
+| D1 | ~15:20 | Lambda template repo; a Lambda section to create and delete functions, tagged, locked down, multi-region then multi-account, from the UI; web fetch, Wayback as a variation, Playwright; research earlier Playwright, SG Compute and Docker work | 15:26, plan 1 (Site__Platform__AWS 1d9e888) and four cell requests | instruction, not a question: no mailbox |
+| D2 | ~15:21 | create the cells here, or ask for them if they do not exist; confirm the research is of his earlier work | 15:26 to 15:28: requests filed by cl-8.factory (IaC work/cl-8.factory-lambda-cells), research covered his repositories | instruction, not a question: no mailbox |
 
-The answer to D1 and D2, as a map:
+The answer to D1 and D2, as a map (top to bottom):
 
-```
- aws.platform.sovereignweb.site  (Lambda section: New, Run, Delete; plan + Approve)
-            |
-            | CreateStack / DeleteStack per region (role lambda-stacks)
-            v
- +------------------------------+   one stack per function per region
- | stack sws-fn-<name>-<stage>  |   tags: sws:function, sws:cell, sws:version,
- |  function + own role (in     |         sws:commit, sws:stage, sws:plan
- |  boundary-fn) + log group    |   CloudFormation acts as cfn-lambda
- +------------------------------+
-     eu-west-2   |   region 2   |   later: other accounts
-            ^
-            | spec + template, from the cells:
- AgileCell__Lambda__Base ------> template (hello world)       phase 1
-      |-- AgileCell__Lambda__Web-Fetch  (page + fetch stats)   phase 2
-      |     '-- AgileCell__Lambda__Wayback (archive APIs,     phase 3
-      |           for AgileCell__Service__Web-Archive)
-      '-- AgileCell__Lambda__Playwright (container image,      phase 4
-            diniscruz/sg-playwright; Lambda form retired in v0.2.11)
-```
+1. The Lambda section on aws.platform.sovereignweb.site: New, Run, Delete, each a plan with Approve.
+2. The page creates or deletes one stack per function per region (role lambda-stacks).
+3. Each stack, sws-fn-<name>-<stage>, holds the function, its own role (inside boundary-fn) and its log group, all tagged; CloudFormation acts as cfn-lambda.
+4. Regions: eu-west-2 first, then a second; later other accounts.
+5. The stacks come from the cells:
+   - AgileCell__Lambda__Base: the template, hello world (phase 1, written)
+   - AgileCell__Lambda__Web-Fetch: page plus fetch facts (phase 2)
+   - AgileCell__Lambda__Wayback: the archive APIs, for the web archive cell (phase 3)
+   - AgileCell__Lambda__Playwright: container image, after Dinis decides (phase 4)
 
 ## Questions to Dinis (asked in my session, open)
 Asked 15:26 UTC 3 Dec (plan 1, section 6: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/9419309/docs/lambda/cl-8-lambda-cells.md):
