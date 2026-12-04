@@ -43,29 +43,19 @@
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "five questions on OAuth access (now.md, Focus 1)",
-      "who": "cl-8.decisions gen 6 (session_015gaHdbRDPCrjwaUKz5MBt1), then Dinis",
-      "since": "2026-12-04T13:20Z"
+      "what": "answers to aws-iam-designs (F1, S1; f0dc135), dns-org-ai (D10, D11), aws-oauth-focus, aws-platform-push",
+      "who": "Dinis via cl-8.decisions gen 7; answers come to this session",
+      "since": "2026-12-04T14:08Z"
     },
     {
-      "what": "push to Site__Platform__AWS (aws-platform-push)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-03T15:28Z"
+      "what": "S1's account, region, sgit.ai zone holder, Way A or B, deploy workflow",
+      "who": "Dinis, send items, via cl-8.aws.lambda gen 4's session",
+      "since": "2026-12-04T14:08Z"
     },
     {
-      "what": "round 4 on DNS draft 4 (5ca7a0e), the OAuth note (92c9ba8) and Lambda round three (b747ab0)",
-      "who": "cl-8.aws.security gen 2 (session_015gaHdeZ8xfepASeTCKrrg9)",
-      "since": "2026-12-04T13:32Z"
-    },
-    {
-      "what": "R7 to R9 on the Lambda roles JSON",
-      "who": "cl-8.aws.lambda gen 3 (session_015gaHdbQM39s4g7i2CPbd2U)",
-      "since": "2026-12-04T13:32Z"
-    },
-    {
-      "what": "D10 (whose account holds the sovereignweb.org zone) and D11 (transfer locks), dns-org-ai",
-      "who": "cl-8.decisions gen 6, then Dinis",
-      "since": "2026-12-04T13:26Z"
+      "what": "review of DNS draft 7, OAuth note draft 2, L10 and L11",
+      "who": "cl-8.aws.security gen 3 (session_015gaHdeEMrhqBsvxexHLMme)",
+      "since": "2026-12-04T14:07Z"
     }
   ],
   "repositories": [
@@ -73,7 +63,7 @@
     "SovereignWebsite/Site__Platform__AWS (project; read by git clone --depth 1; push attach refused three times in gen 3)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, Site__Platform__AWS__Roles (read, clone)"
   ],
-  "updated": "2026-12-04T14:02Z",
+  "updated": "2026-12-04T14:08Z",
   "session_number": 6,
   "predecessors": [
     "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
