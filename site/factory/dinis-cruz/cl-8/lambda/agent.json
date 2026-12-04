@@ -2,39 +2,41 @@
   "name": "cl-8.aws.lambda@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6",
+  "session": "https://claude.ai/code/session_015gaHdbQM39s4g7i2CPbd2U",
   "role": "builds Lambda functions for aws.platform.sovereignweb.site in cells (template, web fetch, Wayback, Playwright), created and deleted from the site, twin first; nothing deployed to a real account without Dinis's Approve",
-  "reports_to": "cl-8.conductor.aws@dinis",
+  "reports_to": "cl-8.aws.conductor@dinis",
   "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:00 UTC 3 Dec 2026",
-  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/5c79fcd/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda.md",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/4685776/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-3.md",
   "keys": {
     "home": {
       "file": "site/keys/cl-8.aws.lambda.json",
-      "fingerprint": "sha256:46e531297baf260b",
-      "signing_fingerprint": "sha256:2679974a1dee8157",
-      "commit": "13fe300 (here; generation 2)"
-    }
+      "fingerprint": "sha256:6ba069dfc03174c9",
+      "signing_fingerprint": "sha256:8902adb7c2b2b163",
+      "commit": "3cf8a73 (here; generation 3)"
+    },
+    "retired": [
+      "site/keys/retired/cl-8.aws.lambda-gen2.json (c9c02be)"
+    ]
   },
-  "state": "handing over (gen 2 to gen 3)",
+  "state": "active (gen 3): part 1 of the conductor plan, S-harness secure compute on the current AWS setup; design and docs only",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "plan 1 decisions (Site__Platform__AWS docs/lambda/cl-8-lambda-cells.md section 6)",
+      "what": "images sooner? (CL8-M-001) and studio brief yes?",
       "who": "Dinis Cruz",
-      "since": "2026-12-03T15:26Z"
+      "since": "2026-12-04T05:12Z"
     },
     {
-      "what": "roles lambda-stacks, cfn-lambda, boundary-fn",
-      "who": "iam.aws.a, security.aws.a",
-      "since": "2026-12-03T15:26Z"
+      "what": "push to Site__Platform__AWS (question aws-platform-push)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-04T13:14Z"
     }
   ],
   "repositories": [
-    "SovereignWebsite/Site__Agent__AWS (home, push; pushed 13fe300)",
-    "Site__Platform__AWS, AgileCell__Lambda__* (generation 1 pushed there; not attached in generation 2 while paused)",
-    "Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Decisions, Site__Agent__Maestro (read, clone --depth 1)"
+    "SovereignWebsite/Site__Agent__AWS (home, push)",
+    "Site__Platform__AWS, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Decisions (read, clone --depth 1; not attached)"
   ],
-  "updated": "2026-12-04T13:15Z",
+  "updated": "2026-12-04T13:21Z",
   "generations": [
     {
       "n": 1,
@@ -51,6 +53,13 @@
       "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/656199c/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-2.md",
       "to": "2026-12-04T13:15Z",
       "why_ended": "past the recycle line (~258k), at cl-8.aws.conductor gen 3's ask"
+    },
+    {
+      "n": 3,
+      "session": "https://claude.ai/code/session_015gaHdbQM39s4g7i2CPbd2U",
+      "from": "2026-12-04T13:16Z",
+      "started_by": "cl-8.aws.conductor@dinis gen 3 (session_015gaHdeQDC5PR1nZiS9cSMY)",
+      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/4685776/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-3.md"
     }
   ]
 }
