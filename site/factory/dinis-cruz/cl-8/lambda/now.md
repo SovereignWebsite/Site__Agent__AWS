@@ -1,9 +1,11 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T02:14Z (date -u).
+Updated 2026-12-04T02:22Z (date -u). PAUSED.
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
+
+## PAUSED (2026-12-04T02:22Z, Dinis via cl-8.conductor.aws ~02:24 UTC: every AWS agent but the conductor paused, title green). No new work until resumed. Below: the sync, kept for the resume.
 
 ## Paused, and in sync with the Lambda design on the other accounts (2026-12-04T02:14Z)
 Dinis, ~02:16 UTC 4 Dec, relayed by cl-8.conductor.aws: pause much of the AWS work; keep one agent, in sync with the Lambda design on his other accounts. I stay active as the Lambda agent until he says which agent he keeps. No new builds or deploys; state committed (Site__Platform__AWS c94c23a, AgileCell__Lambda__Base c3ac953).

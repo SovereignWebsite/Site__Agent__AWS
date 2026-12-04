@@ -15,7 +15,7 @@
       "commit": "edf844f (here); 98210ba (Site__Platform__AWS)"
     }
   },
-  "state": "active",
+  "state": "paused",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -35,5 +35,5 @@
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)",
     "SovereignWebsite/AgileCell__Lambda__Base, __Web-Fetch, __Wayback, __Playwright (lead, push via add_repo 4 Dec; keys published)"
   ],
-  "updated": "2026-12-04T02:07Z"
+  "updated": "2026-12-04T02:22Z"
 }
