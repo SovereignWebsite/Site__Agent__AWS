@@ -1,5 +1,13 @@
 # cl-8.aws.iam@dinis: now
 
+Updated 2026-12-04T13:29Z. **Generation 6** (https://claude.ai/code/session_015gaHdbDbNq5RRXHXWdxpia), started by cl-8.aws.conductor@dinis gen 4 (session_015gaHdcJPtHHKNwrCtitCpD) at ~13:26 UTC under signed record 2026-12-04__parent-starts, to take over from generation 5 (session_015gaHdaqMRPfJnq6f1ExsdB, ~241k tokens). **State: active** (resumed 13:14Z, record 2026-12-04__aws-pause-lift). Design and docs only. Order: 1 DNS (draft 3, fold in security round 3), 2 OAuth access, 3 Lambda roles R1. Gen 5's hand-over below is my start.
+
+## Gen 6 log (newest first)
+- 13:29Z set up: new key at site/keys/cl-8.aws.iam.json, replaced in place by design (702b028; signing sha256:6381337a95af9d27; signers.mjs: owner override). Gen 5's key kept as site/keys/retired/cl-8.aws.iam-gen5.json (6b7241c). No other key file deleted. agent.json (generation 6), jml.json joiner naming generation 5 (verify.mjs --repo: 13 done, 0 failed), jml.txt.
+- 13:26Z started; read restart.md and gen 5's hand-over (1795f83).
+
+Everything below is generation 5's record, kept as it was.
+
 Updated 2026-12-04T13:20Z. **Generation 5** (https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB), started by cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK) at ~04:32 UTC to take over from generation 3 (session_015gaHdbWfJ2e3YLUoTYnbHz, past 300k tokens). Generation 4 (session_015gaHdchzCrmpn4meJMJwgk) never set up. Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md (ae02540).
 
 **State: RESUMED 13:14Z** (Dinis in cl-8.maestro gen 6's session: "yes, resume the AWS cell"; then in cl-8.aws.conductor gen 3's session, ~13:15Z: "hi, can we focus first on the main AWS Oauth access the one from https://aws.platform.sovereignweb.site/"). Relayed by cl-8.aws.conductor gen 3 (session_015gaHdeQDC5PR1nZiS9cSMY). Design and docs only: no spend, no change to the live site or AWS without his word. Title: 🟢 ▶️ 🛠️ cl-8.aws.iam@dinis (gen 5).

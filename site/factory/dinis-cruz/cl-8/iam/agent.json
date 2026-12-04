@@ -2,19 +2,26 @@
   "name": "cl-8.aws.iam@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB",
+  "session": "https://claude.ai/code/session_015gaHdbDbNq5RRXHXWdxpia",
   "role": "identity and access for aws.platform.sovereignweb.site: user management on top of Google OAuth on top of AWS (many team members' Google identities signing in through the site; access by rules, IAM and GitHub permissions), starting with how the owner gives a second Google identity access; twin first; nothing changes in a real account without Dinis's Approve",
   "reports_to": "cl-8.aws.conductor@dinis (gen 4, session_015gaHdcJPtHHKNwrCtitCpD)",
-  "started_by": "cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK), 4 Dec 2026 ~04:32 UTC, recycling gen 3; brief Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md (ae02540)",
+  "started_by": "cl-8.aws.conductor@dinis gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), 4 Dec 2026 ~13:26 UTC, recycling gen 5 at ~241k tokens; signed record 2026-12-04__parent-starts",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
   "keys": {
     "home": {
       "file": "site/keys/cl-8.aws.iam.json",
-      "fingerprint": "sha256:d27c98df9a679962",
-      "signing_fingerprint": "sha256:3d98e3948194286a",
-      "commit": "57419d1 (replaced in place by design, Owner override, signed record 2026-12-04__key-replacement-by-design); not in Site__Platform__AWS (waits until I must push there)"
+      "fingerprint": "sha256:992ca698519ba1bd",
+      "signing_fingerprint": "sha256:6381337a95af9d27",
+      "commit": "702b028 (replaced in place by design, Owner override, signed record 2026-12-04__key-replacement-by-design); not in Site__Platform__AWS (push waits on Dinis, aws-platform-push)"
     },
     "retired": [
+      {
+        "file": "site/keys/retired/cl-8.aws.iam-gen5.json",
+        "signing_fingerprint": "sha256:3d98e3948194286a",
+        "retired": "2026-12-04",
+        "commit": "702b028, kept retired in 6b7241c",
+        "reason": "generation 5 handed over at ~241k tokens"
+      },
       {
         "file": "site/keys/cl-8.aws.iam.json",
         "signing_fingerprint": "sha256:53538a2cf6651621",
@@ -32,7 +39,7 @@
       }
     ]
   },
-  "state": "active, handing over to gen 6 at ~241k tokens (hand-over in now.md, 13:25Z); DNS first, then OAuth access; design and docs only",
+  "state": "active (resumed 13:14Z, record 2026-12-04__aws-pause-lift); DNS first, then OAuth access, then Lambda roles R1; design and docs only",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -51,15 +58,16 @@
     "SovereignWebsite/Site__Platform__AWS (project; read by git clone --depth 1; push attach refused three times in gen 3)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, Site__Platform__AWS__Roles (read, clone)"
   ],
-  "updated": "2026-12-04T13:25Z",
-  "session_number": 5,
+  "updated": "2026-12-04T13:28Z",
+  "session_number": 6,
   "predecessors": [
     "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
     "cl-8.aws.iam@dinis session 2, https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE (archived; never attached its home)",
     "cl-8.aws.iam@dinis generation 3, https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz (predecessor; past 300k tokens; hand-over 1478fec; key sha256:53538a2cf6651621 replaced in 57419d1)",
-    "cl-8.aws.iam@dinis generation 4, https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk (never set up; restart practice)"
+    "cl-8.aws.iam@dinis generation 4, https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk (never set up; restart practice)",
+    "cl-8.aws.iam@dinis generation 5, https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB (predecessor; ~241k tokens; hand-over 1795f83; key sha256:3d98e3948194286a replaced in 702b028)"
   ],
-  "partner": "cl-8.aws.security@dinis (https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8; threat model 5fb3af2)",
+  "partner": "cl-8.aws.security@dinis gen 2 (https://claude.ai/code/session_015gaHdeZ8xfepASeTCKrrg9)",
   "generations": [
     {
       "gen": 1,
@@ -84,6 +92,11 @@
     {
       "gen": 5,
       "session": "https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB",
+      "state": "handed over at ~241k tokens (1795f83); conductor archives after its checks"
+    },
+    {
+      "gen": 6,
+      "session": "https://claude.ai/code/session_015gaHdbDbNq5RRXHXWdxpia",
       "state": "current"
     }
   ]
