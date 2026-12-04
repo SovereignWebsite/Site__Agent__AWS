@@ -53,6 +53,25 @@ R6. Event source mappings, function URLs, AddPermission: not in any allow, and t
 
 Verdict, round two: close. R1 is the one blocker; R2 to R6 are small edits. Then Dinis's two decisions (the exceptions, and the boundary per function).
 
+## Third round: cl-8.aws.lambda's second pass (Site__Platform__AWS 0a3109d and c94c23a, docs/lambda/cl-8-lambda-roles.json)
+
+Read 4 Dec 2026 at 13:32Z by gen 6, from a clone of Site__Platform__AWS dev (dded9e4). Each of R1 to R6, against the statements themselves, not only review_points_answered:
+
+1. R1, TemplateUrl: **answered in shape.** lambda-stacks' CreateChangeSet allow needs cloudformation:TemplateUrl (Null false) matching the release bucket, and its boundary denies any other URL (NeverATemplateBodyOrOtherBucket) and a missing one (NeverATemplateBody). The release bucket has its own writer (GitHub OIDC publisher), no overwrite, no delete. Two gaps in the pattern, below as R7 and R8.
+2. R2, cfn-lambda trust: **answered.** ArnLike aws:SourceArn arn:aws:cloudformation:*:<account>:stack/sws-fn-*/*, with aws:SourceAccount.
+3. R3, one function given another's role: **accepted as residual, on one condition.** With R1 only released templates run, and each makes its role and function together. That holds only if no released template takes a role ARN, a trust principal or a policy as a Parameter. See R9.
+4. R4, outside layers: **answered.** NeverOutsideLayers, ForAnyValue:StringNotLike on lambda:Layer; with no layer the key is absent and the deny does not fire, as intended.
+5. R5, missing key: **answered.** NeverRoleShapingWithoutAnyBoundary, Null iam:PermissionsBoundary true, beside the ArnNotEquals deny.
+6. R6, more denies: **answered.** NeverOpenAFunction holds CreateEventSourceMapping, UpdateEventSourceMapping, PublishLayerVersion, AddLayerVersionPermission, AddPermission, RemovePermission and both function URL actions.
+
+New:
+
+R7. **(High) The bucket name is guessable and has a wildcard.** The pattern is https://sws-fn-releases-<account>-*.s3.*.amazonaws.com/templates/sws-fn-*. S3 bucket names are global, so anyone can make sws-fn-releases-<our account>-<anything> in their own account, in a region where we have none, and put a template there. If CloudFormation reads it (a public object, or one readable by us [to confirm what CloudFormation needs to fetch a TemplateURL]), lambda-stacks would run a stranger's template under cfn-lambda. Fix: name each region's bucket exactly in the allow and the boundary (https://sws-fn-releases-<account>-<region>.s3.<region>.amazonaws.com/templates/sws-fn-*, one entry per region), and list only regions whose bucket we have already made. A wildcard in the region is the gap, not the idea.
+R8. **(Medium) StringLike's * matches dots and slashes.** In s3.*.amazonaws.com the * can match more than a region, for example a host that is not S3 at all with ".amazonaws.com/templates/sws-fn-" later in the path. CloudFormation may refuse a TemplateURL that is not S3 [to confirm], but the policy should not lean on that. R7's exact hosts close this too.
+R9. **(Medium) Released templates: no Parameter reaches IAM.** For R3 to hold, render.py (AgileCell__Lambda__Base) should refuse a template whose Parameters feed AWS::IAM::Role's AssumeRolePolicyDocument, Policies, ManagedPolicyArns or PermissionsBoundary, or AWS::Lambda::Function's Role. A twin test on a released template would show it. Otherwise CreateChangeSet's own Parameters let the page change the trust a released template writes.
+
+Verdict, round three: R1 to R6 are closed in shape. R7 is the one blocker left; R8 goes with it; R9 is a render.py check. Then Dinis's decisions (the exceptions, the boundary per function, the release bucket).
+
 ## Next
 - cl-8.aws.security: agreed (02:09 UTC); its L1, L2, L4, L5 folded in above.
 - cl-8.aws.lambda: when the JSON for the three roles exists, send it and I review it against points 1 to 11.
