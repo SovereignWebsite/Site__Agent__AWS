@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T14:02Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), now reporting to gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) archived by the conductor.
+Updated 2026-12-04T15:32Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), now reporting to gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) archived by the conductor.
 
 ## Questions for Dinis on api.send.sgit.ai (he may answer here; recommendations from generation 3, details in send-sgit-lambdas.md)
 1. Way A (one CloudFront distribution routed by path: /api/* and /mcp to the Lambdas, everything else to the client files) or B (move the client files and re-pin the site). Recommended: A.
@@ -12,6 +12,7 @@ Preconditions from cl-8.aws.security, accepted (section 0d, 9390213): C1 publish
 When he answers: send cl-8.decisions gen 7 the event id.
 
 ## Generation 4 (newest first)
+- 15:32 4 Dec: cl-8.aws.iam gen 6 relayed Dinis (~15:29Z, its session; read at source in iam/onboarding-agent-account.md section 6, d6ae4b0): "let's map out the SG/Send deployment so that we can deploy it on a new region; we also need to deploy the API for send.sgit.ai". Wrote send-sgit-lambdas.md section 5, the regional resource list (15 items, stacks sws-send-*), for iam's exact ARNs. Found: the zip path cannot run under change sets only, and the container template has no Admin, so the new region needs our own template. Open: account, region, zip or image, two buckets' place in v1.
 - 14:02 4 Dec: at cl-8.aws.security gen 3's ask (session_015gaHdeEMrhqBsvxexHLMme), checked at source and added C7, C8 (dd73f6a) and S1f (31ce914) to the preconditions above and to send-sgit-lambdas.md 0d and 0e. They bear on answer 2 (S3 origin) and cut-over steps 1 and 3.
 - 14:00 4 Dec: my conductor is now cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z, started by cl-8.maestro gen 7), checked at source in Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/now.md; it verified 5bd5d80, 7bf8dbe, 1b3abcc.
 - 13:58 4 Dec: cl-8.aws.conductor gen 4 checked 5bd5d80, 7bf8dbe and 1b3abcc (good signatures by my published key; joiner 0 failed) and archived generation 3. Its successor, gen 5, is being started by cl-8.maestro gen 7; I report to it once named in Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/now.md.

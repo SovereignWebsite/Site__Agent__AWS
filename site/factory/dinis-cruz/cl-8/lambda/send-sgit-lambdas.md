@@ -114,3 +114,31 @@ There are two ways to deploy, side by side in the repository:
 7. Order: twin first (the AWS platform's twin), then a dev stage with memory storage (no bucket), each step only on Dinis's word on that step.
 
 Waiting on: send-lambdas with cl-8.decisions (1326e8b): account, region, shape; send-dns; and way A or B (section 0).
+
+## 5. Regional deploy: the resource list (draft 1, 15:32Z, generation 4)
+
+Dinis, ~15:29Z in cl-8.aws.iam gen 6's session (iam/onboarding-agent-account.md section 6, d6ae4b0): "let's map out the SG/Send deployment so that we can deploy it on a new region; we also need to deploy the API for send.sgit.ai". Written for way A and Admin option 1, so cl-8.aws.iam's roles can name exact ARNs. Placeholders: `<acct>` (Dinis: same AWS account or not), `<region>` (Dinis), `<stage>` (dev first). Source: SGraph-AI__App__Send dev 522192c. Design only.
+
+**Which deploy path.** SG/Send's zip path (User and Admin, OSBot, deployed by pytest in CI) calls the Lambda API directly, so it cannot run under "change sets only" (iam section 6c). Its container template (deploy/aws/lambda.cfn.yml) is CloudFormation but has one function, no Admin, AuthType NONE and `Principal: '*'`. So the new region needs our own template, sws-send-*, built from lambda.cfn.yml plus an Admin function; zip or image packaging is open (cl-8.send.conductor, then Dinis).
+
+| # | Stack | Region | Resource | Name or ARN shape | From |
+|---|---|---|---|---|---|
+| 1 | sws-send-roles | <region> | IAM roles, made once by a reviewed stack, only passed | sws-send-user-fn, sws-send-admin-fn, sws-send-deploy, the CloudFormation role | iam S1 |
+| 2 | sws-send-release | <region> | S3 release bucket (templates; zips if zip packaging) | one exact bucket per region (R7) | Lambda roles review |
+| 3 | sws-send-release | <region> | ECR repository, if image packaging (the image must be in the same account and region) | `arn:aws:ecr:<region>:<acct>:repository/sg-send-vault` | lambda.cfn.yml ImageUri |
+| 4 | sws-send-<stage> | <region> | User function | `arn:aws:lambda:<region>:<acct>:function:sg-send-user--<stage>` | lambda.cfn.yml (renamed from sg-send-vault--<stage>) |
+| 5 | sws-send-<stage> | <region> | User Function URL, AuthType AWS_IAM, reached only through CloudFront origin access control | on function 4 | 0b D16, S1c |
+| 6 | sws-send-<stage> | <region> | Admin function | `arn:aws:lambda:<region>:<acct>:function:sg-send-admin--<stage>` | lambda__admin |
+| 7 | sws-send-<stage> | <region> | Admin Function URL, AuthType AWS_IAM; only role sws-send-user-fn may call it | on function 6 | 0c option 1 |
+| 8 | sws-send-<stage> | <region> | ciphertext bucket (Retain) | `<acct>--sgraph-send-transfers--<region>` | Send__Config.py line 18, lambda.cfn.yml |
+| 9 | sws-send-<stage> | <region> | public-vault bucket | `<acct>--sgraph-send-public--<region>` | Send__Config.py line 19; is it in v1? (cl-8.send.conductor) |
+| 10 | sws-send-<stage> | <region> | the Admin's cache bucket | unknown: set from CACHE__SERVICE__BUCKET_NAME in CI, name not in the repository | lambda__admin Deploy__Service.py line 20 |
+| 11 | sws-send-<stage> | <region> | log groups | `/aws/lambda/sg-send-user--<stage>`, `/aws/lambda/sg-send-admin--<stage>` | AWSLambdaBasicExecutionRole |
+| 12 | sws-send-static | <region> | client files bucket (private, OAC read only) | `<acct>--sgit-send-api-static--<region>` (proposed) | 0b step 1, C4 |
+| 13 | sws-send-edge | us-east-1 | ACM certificate for api.send.sgit.ai | `arn:aws:acm:us-east-1:<acct>:certificate/<id>` | lambda.cfn.yml CertificateArn |
+| 14 | sws-send-edge | us-east-1 (CloudFront is global; stack there) | distribution: /api/* and /mcp to 5, default to 12; two origin access controls; a response headers policy per path (C2, S1e) | `arn:aws:cloudfront::<acct>:distribution/<id>` | 0b step 2 |
+| 15 | none (DNS plan, iam 6b) | global | api.send.sgit.ai alias to 14; the ACM validation CNAME | sgit.ai zone, holder unknown | D14, send-dns |
+
+Secrets: the Admin API key goes away under option 1. The deployment's access token (lambda.cfn.yml AccessToken, NoEcho) and the Admin's other environment values are not written here; where they live is open (Secrets Manager, C6).
+
+Open: same account or not, region; zip or image; public-vault bucket and the cache bucket in v1; the sgit.ai zone holder. Sent to cl-8.aws.iam for exact ARNs.
