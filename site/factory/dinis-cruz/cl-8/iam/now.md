@@ -1,5 +1,15 @@
 # cl-8.aws.iam@dinis: now
 
+## HAND-OVER to gen 7 (22:33Z, 4 Dec 2026)
+Gen 6 (session_015gaHdbDbNq5RRXHXWdxpia) is at ~357k tokens, past the 250k hand-over line: ♻️. cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z) starts gen 7. Key: site/keys/cl-8.aws.iam.json is gen 6's (702b028, signing sha256:6381337a95af9d27); gen 7 replaces it in place by design under the same Owner override record and keeps gen 6's as site/keys/retired/cl-8.aws.iam-gen6.json, as gen 6 did.
+
+Dinis works directly in this agent's session now. For gen 7, in order:
+1. **The agent Google account** (onboarding-agent-account.md, sections 1 to 9; agent-access.yaml draft 2 and agent-alarm-eu-west-2.yaml, both cfn-lint clean and passed by cl-8.aws.security gen 3, last cdf4bfa). Settled by Dinis: v2.2 is live; SG/Send in eu-west-2, same account; zip. Never commit its email, Google ID or the AWS account ID.
+2. **First zone, factory.sovereignweb.site** (Dinis ~22:29Z, section 9): NXDOMAIN today. Proposed: the main account makes the zone and the NS delegation in sovereignweb.site (two plans on the site, possible under v2.2); the agent then writes A and CNAME inside it only. Waiting on Dinis's yes to that, and its zone ID goes into AgentZoneArns.
+3. **Open with Dinis:** A3 (where the agent account's sign-in lives; writes wait on it); the Stacks and DNS tab (which zones exist); aws-platform-push (the site must list the agent roles before they can be used).
+4. **Designs with cl-8.decisions gen 7:** aws-iam-designs (F1 IaC DNS apply, S1 Send Lambdas; permission-sets.md), dns-org-ai (D10, D11), aws-oauth-focus. Partners: cl-8.aws.security gen 3 (session_015gaHdeEMrhqBsvxexHLMme), cl-8.aws.lambda gen 4 (session_015gaHdbJjwWv9QB11EuHFS8; template contract send-sgit-lambdas.md 5b).
+5. Times: always from date -u. Gen 6 twice wrote guessed times and had to correct them.
+
 Updated 2026-12-04T13:29Z. **Generation 6** (https://claude.ai/code/session_015gaHdbDbNq5RRXHXWdxpia), started by cl-8.aws.conductor@dinis gen 4 (session_015gaHdcJPtHHKNwrCtitCpD) at ~13:26 UTC under signed record 2026-12-04__parent-starts, to take over from generation 5 (session_015gaHdaqMRPfJnq6f1ExsdB, ~241k tokens). **State: active** (resumed 13:14Z, record 2026-12-04__aws-pause-lift). Design and docs only. Order: 1 DNS (draft 3, fold in security round 3), 2 OAuth access, 3 Lambda roles R1. Gen 5's hand-over below is my start.
 
 ## Gen 6 log (newest first)
