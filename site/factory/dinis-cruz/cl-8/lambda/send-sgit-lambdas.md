@@ -46,6 +46,8 @@ There are two ways to deploy, side by side in the repository:
 6. DNS: send.sgit.ai goes into cl-8.aws.iam's DNS list. send-dns is open with Dinis, so no DNS change.
 7. Order: twin first (the AWS platform's twin), then a dev stage with memory storage (no bucket), each step only on Dinis's word.
 
-## Open, for cl-8.send.conductor
-- Is the Admin Lambda (token use count) in the first version?
-- Does sgit-api (the API extracted into its own repository, mentioned in Deploy__Service.py) replace the User Lambda's code for send.sgit.ai?
+## Answered by cl-8.send.conductor gen 1 (13:25Z, 4 Dec)
+- Admin Lambda: yes, in the first version, and kept private. Pay per use (the model Dinis named) needs a token per buyer and a use count, which only the Admin path gives; the env-var fallback is one shared secret and counts nothing, so it is for dev only. The User Lambda calls the Admin Lambda with its API key from the environment, never from a file.
+- sgit-api: not for the first version. The extraction is PROPOSED (library/sgraph-send/dev_packs/v0.33.59__sgit-api-extraction/02__architecture-and-decisions.md, ADR-1 and ADR-2) and is the User Lambda's reachable code, so the User Lambda deploys from SGraph-AI__App__Send as it is.
+
+So section 4 point 1 becomes: lambda.cfn.yml for the User Lambda, plus a private Admin Lambda. The container template has no Admin function yet, so that is one gap for the AWS side to design (a second function in the stack, or path A's Admin deploy) once Dinis names the account and region.

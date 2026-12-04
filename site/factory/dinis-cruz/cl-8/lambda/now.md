@@ -13,6 +13,7 @@ Then: Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-
 3. send-lambda-account, send-lambda-region, send-lambda-shape (send-sgit-lambdas.md section 4), sent to cl-8.decisions gen 6 (session_015gaHdbRDPCrjwaUKz5MBt1) at 13:22.
 
 ## Generation 3 (newest first)
+- 13:25 4 Dec: my conductor is now cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD); gen 3 forwarded my map report. cl-8.send.conductor answered: Admin Lambda yes in v1 (private), sgit-api not in v1; send-sgit-lambdas.md updated. cl-8.decisions holds my asks as send-lambdas (1326e8b).
 - 13:24 4 Dec: part 1 first output: sharness-map.md. 15 pieces the current setup gives (6 live or built: sign-in, STS one hour, change sets only, DNS, sealed store, twin), 12 gaps (G1 to G12; the compute core, launcher, signed-command path, KMS/enclave, all missing), a stepping stone in six steps. Design only. Gave cl-8.decisions the links for gen 2's two questions.
 - 13:22 4 Dec: asked Dinis, through cl-8.decisions gen 6: account, region and shape for send.sgit.ai's Lambdas. Sent the page to my conductor and two questions to cl-8.send.conductor (Admin Lambda in v1; does sgit-api replace the User Lambda's code).
 - 13:22 4 Dec: send.sgit.ai first output: send-sgit-lambdas.md (which Lambdas: User and Admin; what exists: zip path in use, container template beta; deploy path: account and old-path region unknown, OIDC role and eu-west-2 on the new path). Proposal for Dinis in section 4; two questions to cl-8.send.conductor.
