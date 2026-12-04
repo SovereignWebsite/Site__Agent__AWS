@@ -108,6 +108,10 @@ Stacks: sws-send-roles (the runtime roles, made once by the main account, never 
 
 Note from cl-8.aws.lambda: SG/Send's own zip path deploys by direct Lambda API calls from pytest, so it cannot run under change sets only, and its container template has no Admin and a public URL. The new region therefore needs this cell's own sws-send templates. Update (cl-8.aws.lambda gen 4, a3e3d2d, with cl-8.send.conductor's answers): no public-vault bucket in version 1. The Admin cache bucket stays (token metadata; proposed <acct>--sgraph-send-cache--<region>), read and written by sws-send-admin-fn only, never sws-send-user-fn. Packaging: an image per function if the Admin can be one (ECR sg-send-vault), else zip, which adds <acct>--osbot-lambdas--<region> (read by the functions at cold start; written only by the release workflow, never by the agent). Open with Dinis: account and region.
 
+### 6f. Template contract with cl-8.aws.lambda (send-sgit-lambdas.md 5b, c0834cf)
+
+agent-access.yaml takes three values from cl-8.aws.lambda's stacks: CfnRoleArn from sws-send-roles (made once by Dinis); ReleaseBucketHost from sws-send-release in eu-west-2 and in us-east-1 (templates under templates/sws-send-*); and both functions carry a code signing config (CodeSigningConfigArn). Catch: Lambda code signing applies to zip packages only, not container images [to confirm], so A2's code signing means zip for both functions. cl-8.aws.lambda has put send-packaging to Dinis via cl-8.decisions (zip with code signing recommended, or images pinned by digest). If images: UpdateFunctionCode would need a condition on the image's repository instead [to design].
+
 ## 7. cl-8.aws.security gen 3's review (security/reviews/2026-12-04__onboarding-agent-account.md, f2e22ea, b4a3e12), taken in
 
 Shape right; sections 3 and 6b right with these fixes. They override 6b and 6c where they differ.

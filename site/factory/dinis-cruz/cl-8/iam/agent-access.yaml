@@ -25,13 +25,13 @@ Parameters:
     Description: The hosted zones the agent may write, as arn:aws:route53:::hostedzone/<id>, one per zone
   SendCfnRoleArn:
     Type: String
-    Description: The CloudFormation role for sws-send-* stacks, made by sws-send-roles (never by the agent)
+    Description: The CfnRoleArn output of sws-send-roles (export sws-send-roles-CfnRoleArn), made once by the owner, never by the agent
   ReleaseTemplateUrlEuWest2:
     Type: String
-    Description: https://<release bucket>.s3.eu-west-2.amazonaws.com/templates/sws-send-* (exact host, R7)
+    Description: https://<ReleaseBucketHost output of sws-send-release in eu-west-2>/templates/sws-send-* (exact host, R7)
   ReleaseTemplateUrlUsEast1:
     Type: String
-    Description: https://<release bucket>.s3.us-east-1.amazonaws.com/templates/sws-send-* (exact host, R7)
+    Description: https://<ReleaseBucketHost output of sws-send-release in us-east-1>/templates/sws-send-* (exact host, R7)
   SendFunctionArns:
     Type: CommaDelimitedList
     Description: The two functions, sg-send-user--<stage> and sg-send-admin--<stage>, in eu-west-2
