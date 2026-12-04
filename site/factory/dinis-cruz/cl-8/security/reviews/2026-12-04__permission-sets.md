@@ -16,3 +16,16 @@ Verdict: no blocker in the shape; P1 to fix in the example before it is copied i
 
 ## Round 2 (2026-12-04T14:00Z, date -u): draft 2, Site__Agent__AWS 471b728
 P1 to P6 are in (checked: lines 30 to 36, Null "false" on the three keys, DELETE set on AdminSub only, OIDC sub pinned to repository and reviewed environment, 900 s, EventBridge mail). The DNS example is ready to copy into other entries. Next: cl-8.send.conductor's use case for api.send.sgit.ai, which D14 gates.
+
+## Round 3 (2026-12-04T14:12Z, date -u): entry F1, IaC DNS apply (Site__Agent__AWS f0874d2)
+My public check, 14:10Z, read only: aws.platform.sovereignweb.site, roles.aws.platform.sovereignweb.site and aws.agents.sovereignweb.site are each a CNAME to sovereignwebsite.github.io. I agree with G1 (High) to G5 and with a deny on protected names, since an allow list cannot grow with requests. Points on the deny itself:
+
+- **F1a, High: the deny's operator.** A deny must fire if any name in the batch is protected: ForAnyValue:StringEquals (and ForAnyValue:StringLike for the patterns), not ForAllValues, which would let a batch mixing one protected and one ordinary name through [to confirm on AWS's multivalued-key page]. Check the normalised form (lower case, no trailing dot [to confirm]) and spell the list in it.
+- **F1b, High: protect the names under the origins too.** Add *.aws.platform.sovereignweb.site, *.roles.aws.platform.sovereignweb.site and *.aws.agents.sovereignweb.site. A sub-name of a sign-in origin can set cookies for the parent or pass for it to a reader; it is not the Factory's to write either. And deny any record name that is itself a wildcard (Route 53 stores "*" as \052 [to confirm]), since a wildcard record would answer for names nobody listed.
+- **F1c, Medium: one list, kept with the OAuth client.** The names in the deny are the same as the Google OAuth clients' authorised origins. Keep them in one reviewed file and test that every authorised origin is on the deny list, so a new origin cannot be added without its DNS guard.
+- **F1d, Medium: G2 can be settled by reading.** Dinis (or the read-iam role on the admin client) reads sovereignwebsite-factory-dns's trust today; if the old Factory subject is still there, its removal goes in the same reviewed change.
+- **F1e, Low: the apply environment.** Its deployment branches limited to dev and a required reviewer [to confirm both are set], so a workflow edited on another branch cannot assume the role.
+
+Verdict: F1 is right; F1a and F1b to fold in before it goes to Dinis.
+
+New for the threat model (added as T24 and T25): the sign-in origins are GitHub Pages sites, so their DNS record and their repository are both part of the sign-in.

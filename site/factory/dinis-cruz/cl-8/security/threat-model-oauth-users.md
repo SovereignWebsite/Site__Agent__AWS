@@ -59,6 +59,9 @@ Two shapes; each has its own threats.
 - **T21 Shared devices.** The sealed store is per browser profile; a teammate on a shared machine leaves a session for up to 1 h. Sign-out must clear it; read-role only.
 - **T22 No secret in the browser.** No GitHub token, no broker secret, no long-lived AWS key, ever.
 
+- **T24 DNS of the sign-in origins** (added 2026-12-04T14:12Z, gen 2). aws.platform.sovereignweb.site and roles.aws.platform.sovereignweb.site are CNAMEs in the sovereignweb.site Route 53 zone (public lookup 14:10Z), which the IaC DNS role and, today, the platform's change role can write. Repointing either serves a look-alike sign-in on the real name, which receives Google ID tokens and STS credentials. Keep: a deny on those names and their sub-names in every role that writes the zone (permission-sets review F1a, F1b), and a mail to Dinis on every change in it.
+- **T25 Whoever deploys the sign-in page** (added 2026-12-04T14:12Z, gen 2). Both origins are served by GitHub Pages (sovereignwebsite.github.io). Anyone who can push to the repository that publishes them can ship script that reads the ID token and the STS credentials in the page; with R-030 that includes agents pushing as Dinis. Keep: the signer check on the publishing branch (R-009, R-031), a strict Content-Security-Policy with exact connect-src (R-013c), and no admin action on the everyday origin (T20).
+
 ### 3.9 Audit
 - **T23 Cover tracks.** No team role may stop, delete or change CloudTrail, its bucket or its alarms (catalogue kind "cover-tracks"). An alert on any trust change on `sws-*` roles and on the rule source (R-008 suggestion c).
 
