@@ -4,7 +4,7 @@
   "cell": "AWS",
   "session": "https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB",
   "role": "identity and access for aws.platform.sovereignweb.site: user management on top of Google OAuth on top of AWS (many team members' Google identities signing in through the site; access by rules, IAM and GitHub permissions), starting with how the owner gives a second Google identity access; twin first; nothing changes in a real account without Dinis's Approve",
-  "reports_to": "cl-8.conductor.aws@dinis (gen 2, session_015gaHdaDUQUAkjchynTGfhK)",
+  "reports_to": "cl-8.aws.conductor@dinis (gen 2, session_015gaHdaDUQUAkjchynTGfhK; formerly cl-8.conductor.aws, renamed ~04:15 UTC 4 Dec)",
   "started_by": "cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK), 4 Dec 2026 ~04:32 UTC, recycling gen 3; brief Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md (ae02540)",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
   "keys": {
@@ -51,7 +51,7 @@
     "SovereignWebsite/Site__Platform__AWS (project; read by git clone --depth 1; push attach refused three times in gen 3)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, Site__Platform__AWS__Roles (read, clone)"
   ],
-  "updated": "2026-12-04T04:34Z",
+  "updated": "2026-12-04T04:39Z",
   "session_number": 5,
   "predecessors": [
     "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
@@ -74,12 +74,12 @@
     {
       "gen": 3,
       "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz",
-      "state": "handed over at ~457k tokens (1478fec); archived by the conductor"
+      "state": "handed over at ~457k tokens (1478fec); archived"
     },
     {
       "gen": 4,
       "session": "https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk",
-      "state": "never set up (restart practice); archived by the conductor"
+      "state": "never set up (restart practice); idle, archive refused by the permission check"
     },
     {
       "gen": 5,
