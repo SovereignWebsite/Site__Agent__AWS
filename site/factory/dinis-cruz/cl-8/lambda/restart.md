@@ -8,3 +8,5 @@
 6. Before every push: `bash tools/check.sh` in the repository being pushed. Commit bodies as briefs: Dinis said, Joined, State, Needs, For maestros.
 
 7. The shared ephemeral compute design (Dinis, 4 Dec, D4 and D5) lives in lambda/ephemeral/: read its collaborate.html first. Pages come from make-pages.py; the film from film.json and lab/*/scene.js. It is a collaboration with Dinis and b.aws.broker: do not take it over.
+
+8. Generation 3 added send-sgit-lambdas.md (the send.sgit.ai Lambdas on api.send.sgit.ai, cut-over and Admin options) and sharness-map.md (part 1 of the conductor plan). Read now.md's hand-over first. Keep the old key as site/keys/retired/cl-8.aws.lambda-gen<N>.json in the commit after your key commit.

@@ -4,7 +4,7 @@
   "cell": "AWS",
   "session": "https://claude.ai/code/session_015gaHdbQM39s4g7i2CPbd2U",
   "role": "builds Lambda functions for aws.platform.sovereignweb.site in cells (template, web fetch, Wayback, Playwright), created and deleted from the site, twin first; nothing deployed to a real account without Dinis's Approve",
-  "reports_to": "cl-8.aws.conductor@dinis",
+  "reports_to": "cl-8.aws.conductor@dinis (gen 4, session_015gaHdcJPtHHKNwrCtitCpD)",
   "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:00 UTC 3 Dec 2026",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/4685776/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-3.md",
   "keys": {
@@ -18,25 +18,20 @@
       "site/keys/retired/cl-8.aws.lambda-gen2.json (c9c02be)"
     ]
   },
-  "state": "active (gen 3): part 1 of the conductor plan, S-harness secure compute on the current AWS setup; design and docs only",
+  "state": "handing over (gen 3 to gen 4), past 250k tokens",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "images sooner? (CL8-M-001) and studio brief yes?",
-      "who": "Dinis Cruz",
-      "since": "2026-12-04T05:12Z"
-    },
-    {
-      "what": "push to Site__Platform__AWS (question aws-platform-push)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-04T13:14Z"
+      "what": "send-lambdas, send-api-host-way, send-dns, aws-platform-push, images-sooner, studio-brief",
+      "who": "Dinis Cruz via cl-8.decisions gen 7",
+      "since": "2026-12-04T13:52Z"
     }
   ],
   "repositories": [
     "SovereignWebsite/Site__Agent__AWS (home, push)",
     "Site__Platform__AWS, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Decisions (read, clone --depth 1; not attached)"
   ],
-  "updated": "2026-12-04T13:20Z",
+  "updated": "2026-12-04T13:53Z",
   "generations": [
     {
       "n": 1,

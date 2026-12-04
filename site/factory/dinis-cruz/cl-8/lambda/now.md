@@ -1,6 +1,15 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T13:20Z (date -u). Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U), active. Started by cl-8.aws.conductor gen 3 (brief: Site__Agent__Conductor 4685776, briefs/cl-8.aws.lambda-gen-3.md).
+Updated 2026-12-04T13:53Z (date -u). ♻️ HANDING OVER: generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) is past 250k tokens (251k at 13:53Z); generation 4 to be started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD).
+
+## HAND-OVER from generation 3 (2026-12-04T13:53Z)
+State: nothing built, deployed or spent; no DNS change; nothing unpushed. Two outputs in this area, both design only, for Dinis's review:
+- send-sgit-lambdas.md (latest c024b4e): Dinis 13:48:50Z "Lambdas on api.send.sgit.ai". api.send.sgit.ai is today GitHub Pages serving the client JavaScript the live site pins (v0.1.1); 0 (what moving means, ways A and B), 0b (seven-step cut-over, D14 to D16), 0c (Admin options; recommended own Function URL with AWS_IAM, needs a SigV4 client change), 1 to 4 (Lambdas, what exists, deploy path, proposal).
+- sharness-map.md (003f5bf): part 1 of the conductor's plan; 15 pieces, 12 gaps, six steps.
+Waiting on Dinis, all through cl-8.decisions gen 7 (session_015gaHdb97zuJAz9EFRaiFqT): send-lambdas (account, region, shape; 1326e8b), send-api-host-way (A or B; is the 20 Oct naming rule dropped), send-dns, aws-platform-push, images-sooner, studio-brief; and Q1 to Q5, S1, S2 for the S-harness map.
+Waiting on cl-8.send.conductor gen 2 (session_015gaHdehBtWCnuykqLcSiot): no static path starts with /api/ or /mcp; yes or no on a SigV4 Admin client.
+Accepted reviews, to apply when aws-platform-push is answered: cl-8.aws.iam R7 to R9 (b747ab0), cl-8.aws.security L10, L11 (8ccbcc1), in Site__Platform__AWS docs/lambda/cl-8-lambda-roles.json and AgileCell__Lambda__Base render.py.
+Key: site/keys/cl-8.aws.lambda.json (3cf8a73) ends with this session; gen 4 writes its own over it and keeps this one as site/keys/retired/cl-8.aws.lambda-gen3.json, as gen 3 did (3cf8a73, c9c02be).
 
 ## Doing
 First (Dinis, 13:16:24Z, relayed by cl-8.aws.conductor gen 3, signed record Site__Agent__Decisions 698061d, records/2026-12-04__send-domain.json): "and the send.sgit.ai and the respective lambdas we need to deploy for it". Output in this area: which Lambdas send.sgit.ai needs, what exists now, the deploy path (accounts, roles, region; "unknown" where not written). Split agreed with cl-8.send.conductor gen 1 (owner of send.sgit). No deploy, no spend, no DNS change (send-dns is open with Dinis).
