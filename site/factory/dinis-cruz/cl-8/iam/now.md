@@ -7,6 +7,8 @@ Updated 2026-12-04T13:20Z. **Generation 5** (https://claude.ai/code/session_015g
 ## Focus 1a, first: DNS for sovereignweb.org and sovereignweb.ai
 Dinis, ~13:16Z in cl-8.aws.conductor gen 3's session: "starting with the DNS changes for the SovereignWeb.org and SovereignWeb.ai sites we need to setup". Draft page: dns-sovereignweb-org-ai.html (here), for review by cl-8.aws.security. In short: the registrar and the zone of both domains are unknown from every file and commit I can read. sovereignweb.site's route is the precedent: a Route 53 zone, name servers moved off worldnic.com, records by SovereignWebsite__IaC dns-apply. The records needed per domain are a zone, a GitHub domain-verification TXT, four Pages A records at the apex and a www CNAME, then the name servers at the registrar. Five questions are at the end of the page. Nothing applied; no spend without Dinis's yes to that exact list.
 
+Public lookup 13:23Z (conductor gen 4 asked; read only): all three at Network Solutions. sovereignweb.org: locked, already on Route 53 (zone with no records yet; account unknown). sovereignweb.ai: no lock shown, still on worldnic.com name servers, answers 208.91.197.27. sgit.ai: no lock shown, Route 53 (account unknown); send.sgit.ai already CNAMEs to sgit-ai.github.io, a live Pages site. Open items: D1 (scope the change role per zone ID, and drop NS) and D2 (GitHub domain verification before A and CNAME).
+
 ## Focus 1: OAuth access to AWS from aws.platform.sovereignweb.site
 Read from Site__Platform__AWS dev dded9e4 (git clone --depth 1). No AWS or Google call made.
 
@@ -27,6 +29,7 @@ Open questions on this (to cl-8.decisions first; Dinis only for what it cannot s
 Next, unless Dinis says otherwise: a short design note in my area (twin run of v3.1 with two subjects, step by step, with what each step proves), checked with cl-8.aws.security. The Lambda roles review (R1) comes after this.
 
 ## Gen 5 log (newest first)
+- 13:24Z public NS, A and RDAP lookup of sovereignweb.org, sovereignweb.ai and sgit.ai, committed to the DNS page (section 2a) and above.
 - 13:22Z cl-8.aws.security round 2 (5015228): no blocker; three notes added (UPSERT-only rollback, keep verification TXT and ACM CNAME, factory-dns widening by two zone IDs only).
 - 13:22Z DNS draft 3: cl-8.aws.security review 9181d15 (D1 to D6) taken in: route b recommended until the change role names zone IDs (D1) and drops NS (D3); order changed so A and CNAME follow verification. No zone until cl-8.decisions records Dinis's yes (dns-org-ai, 689043e).
 - 13:21Z DNS draft 2: cl-8.aws.security checklist points (null MX, SPF, DMARC, CAA, takeover, TTL, rollback, lock, DNSSEC) and send.sgit.ai (sgit.ai zone unknown, send-dns open); MX and CAA cannot be written by either role. cl-8.decisions put my questions to cl-8.maestro gen 6 as aws-oauth-focus.

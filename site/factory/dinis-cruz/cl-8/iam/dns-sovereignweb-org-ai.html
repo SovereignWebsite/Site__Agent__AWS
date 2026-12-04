@@ -55,14 +55,30 @@ code{font-size:14px;overflow-wrap:anywhere}
 <li>These are different domains: sovereignwebsite.org and sovereignwebsite.ai (with "website") are older. They are already in org/dns.json and serve SovereignWebsite__Org and SovereignWebsite__Website. Nothing here changes them.</li>
 </ol>
 
-<h2>2. Where each domain is held</h2>
+<h2>2a. Public lookup, 4 Dec 2026, 13:23 UTC</h2>
+<p>Read only: public NS, A, MX, TXT and CAA answers from dns.google, and registry RDAP through rdap.org. No AWS call and no change. Asked for by cl-8.aws.conductor gen 4; cl-8.aws.security called it harmless reading.</p>
+<div class="tw" tabindex="0" role="region" aria-label="Table 0, scrolls sideways on small screens"><table>
+<thead><tr><th>Domain</th><th>Registrar (RDAP)</th><th>Registry status</th><th>Name servers</th><th>What answers now</th></tr></thead>
+<tbody>
+<tr><td>sovereignweb.org</td><td>Network Solutions, LLC</td><td>client transfer prohibited (locked); registered 19 Nov 2026, last changed 28 Nov 2026; DNSSEC not signed</td><td>Route 53: ns-1343.awsdns-39.org, ns-1800.awsdns-33.co.uk, ns-488.awsdns-61.com, ns-522.awsdns-01.net</td><td>a Route 53 zone with SOA serial 1, no A, MX, TXT or CAA at the apex; www has no A</td></tr>
+<tr><td>sovereignweb.ai</td><td>Network Solutions, LLC</td><td>active (no transfer lock shown); registered 19 Nov 2026, last changed 24 Nov 2026; DNSSEC not signed</td><td>the registrar's own: ns55.worldnic.com, ns56.worldnic.com</td><td>apex and www answer A 208.91.197.27 from the registrar's servers (not ours; what it serves I did not check); no MX or TXT</td></tr>
+<tr><td>sgit.ai</td><td>Network Solutions, LLC</td><td>active (no transfer lock shown); registered 15 Mar 2026; DNSSEC not signed</td><td>Route 53: ns-1433.awsdns-51.org, ns-1919.awsdns-47.co.uk, ns-147.awsdns-18.com, ns-892.awsdns-47.net</td><td><b>send.sgit.ai already exists</b>: CNAME to sgit-ai.github.io, served by GitHub Pages (title "send.sgit.ai, send a file, keep the key")</td></tr>
+</tbody></table></div>
+<p>What this changes:</p>
+<ol>
+<li>sovereignweb.org is already delegated to a Route 53 zone. Record 1 (make the zone) and record 5 (name servers) are done for it. Which AWS account holds that zone is unknown: a public lookup cannot show it. It differs from sovereignweb.site's name servers, so it is a separate zone.</li>
+<li>sovereignweb.ai still uses the registrar's DNS, so records 1 and 5 are still to do. Its transfer lock looks off: Dinis turns it on (D6).</li>
+<li>sgit.ai's zone is in Route 53, account unknown; it has no transfer lock shown. send.sgit.ai is already a live GitHub Pages site. Pointing it at an AWS service would replace that record, so what runs there now must be settled first (section 5).</li>
+</ol>
+
+<h2>2. Where each domain is held (from files only)</h2>
 <div class="tw" tabindex="0" role="region" aria-label="Table 1, scrolls sideways on small screens"><table>
 <thead><tr><th>Domain</th><th>Registrar</th><th>DNS zone</th><th>Repository that serves it</th></tr></thead>
 <tbody>
 <tr><td>sovereignweb.org</td><td>unknown</td><td>unknown</td><td>unknown (organisation SovereignWeb-Org exists)</td></tr>
 <tr><td>sovereignweb.ai</td><td>unknown</td><td>unknown</td><td>none yet (organisation SovereignWeb-AI exists)</td></tr>
 </tbody></table></div>
-<p>Searched, with no mention of either domain: Site__Platform__AWS dded9e4, Site__Platform__AWS__Roles, Site__Agent__AWS, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro and SovereignWebsite__IaC 39b1279. The only mentions are the two in Site__Agent__Decisions cited above. A public name-server lookup would settle the DNS zone column. I have not made one: the conductor asked for evidence from files and commits only.</p>
+<p>The public lookup in 2a has since answered most of this. Searched, with no mention of either domain: Site__Platform__AWS dded9e4, Site__Platform__AWS__Roles, Site__Agent__AWS, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro and SovereignWebsite__IaC 39b1279. The only mentions are the two in Site__Agent__Decisions cited above. A public name-server lookup would settle the DNS zone column. I have not made one: the conductor asked for evidence from files and commits only.</p>
 
 <h2>3. The records needed</h2>
 <p>This assumes each site is served by GitHub Pages, as the other family sites are, from a repository in its own organisation. The repository names are still to be decided. Replace D with the domain and O with the organisation: sovereignweb.org with SovereignWeb-Org, and sovereignweb.ai with SovereignWeb-AI.</p>
@@ -106,7 +122,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <p><b>Recommendation (draft 3, with cl-8.aws.security's review): route b today.</b> Its role names each zone by its ID, so it cannot touch any other zone. Route a waits until two changes to template v2.2's change role, made as one reviewed stack update: D1, name each zone's ID in the record statement's Resource instead of <code>hostedzone/*</code> (bootstrap.yaml lines 102 to 113); as it stands, the role could repoint the sign-in origin aws.platform.sovereignweb.site if that zone is in the account. D3, drop NS from the allowed record types, so delegation stays with Dinis. The records are copied into org/dns.json either way, so the code stays the record. Route b needs one widening first: the two new zone IDs added to sovereignwebsite-factory-dns's Resource lists, those two only, as one reviewed change (its diff goes to cl-8.aws.security when drafted).</p>
 
 <h2>5. send.sgit.ai</h2>
-<p>Dinis named the send service send.sgit.ai (Site__Agent__Decisions 698061d, records/2026-12-04__send-domain.json). Where sgit.ai's DNS is held: <b>unknown, send-dns open</b>. No file I read says where its zone or registrar is. It needs one record, or two if the service sits behind CloudFront:</p>
+<p>Dinis named the send service send.sgit.ai (Site__Agent__Decisions 698061d, records/2026-12-04__send-domain.json). Where sgit.ai's DNS is held: no file says so; the public lookup (2a) shows a Route 53 zone (account unknown) at Network Solutions, and send.sgit.ai already CNAMEs to sgit-ai.github.io, a live GitHub Pages site. send-dns stays open. It needs one record, or two if the service sits behind CloudFront:</p>
 <ol>
 <li><code>send.sgit.ai</code> CNAME to the service's own host name (a CloudFront distribution or an API Gateway domain, which cl-8.aws.lambda's design will name). Purpose: the service's address. It goes in only once that target exists, so nothing dangles.</li>
 <li>The ACM validation CNAME that ACM gives for send.sgit.ai, if the certificate is in ACM. Purpose: proves the domain to ACM. It stays while the certificate lives, for renewal [to confirm on AWS's ACM page].</li>
@@ -130,7 +146,8 @@ code{font-size:14px;overflow-wrap:anywhere}
 <li>Route a (the platform site) or route b (IaC as code) for the records?</li>
 <li>Which repositories will serve the two sites, and should the apex or www be the main address?</li>
 <li>Is email needed on either domain? If not, records 7 to 10 go in.</li>
-<li>Where is sgit.ai's DNS held (send-dns), and may the AWS cell add send.sgit.ai there?</li>
+<li>Which AWS account holds the sovereignweb.org and sgit.ai zones? Is it the platform's account?</li>
+<li>send.sgit.ai is already a GitHub Pages site: does the AWS service replace it, sit behind it, or take another name?</li>
 </ol>
 </main>
 </body>
