@@ -1,6 +1,6 @@
 # Onboarding the agent Google account on aws.platform.sovereignweb.site
 
-Draft 1, 4 Dec 2026, by cl-8.aws.iam@dinis gen 6. Design only: nothing is changed in AWS or Google. For review by cl-8.aws.security gen 3.
+Draft 2, 4 Dec 2026, by cl-8.aws.iam@dinis gen 6: section 6, Dinis's first scope for the agent account (DNS, SG/Send in a new region, the API for send.sgit.ai). Draft 1 the same day. Design only: nothing is changed in AWS or Google. For review by cl-8.aws.security gen 3.
 
 Asked for by Dinis in this session (session_015gaHdbDbNq5RRXHXWdxpia), 4 Dec 2026, ~14:10 to 14:20 UTC: "let's start by onboarding my current use here on this session"; he chose "Yes, my Google sign-in"; then, with a screenshot of the site signed in: "here is the account I want to use here", "which should only have the roles and privs that it needs".
 
@@ -59,3 +59,43 @@ Either way, the main account keeps everything it has today.
 
 1. Should the agent account ever apply a change itself (for example DNS records in one named zone, F1's per-zone set), or only read and propose? Default here: only read and propose.
 2. Does it need billing or logs?
+
+## 6. First scope (Dinis, in this session, ~14:28 UTC)
+
+His words: "so the first area for us to focus here and give the user [the agent account] access to is any DNS changes that are needed (I think we need to add some hosted zones right?) and let's map out the SG/Send deployment so that we can deploy it on a new region; we also need to deploy the API for send.sgit.ai". This answers question 1 of section 5 for this scope: the agent account applies these changes itself, not only proposes them. Everything else in section 2 stays: no IAM, no S3 contents, no admin client.
+
+### 6a. Hosted zones: which are needed
+
+From the public lookup (DNS page, section 2a):
+
+| Domain | Zone today | New zone needed? |
+|---|---|---|
+| sovereignweb.ai | none: still on the registrar's DNS (worldnic) | **yes**, one new Route 53 zone, then its name servers set at Network Solutions |
+| sovereignweb.org | a Route 53 zone already answers (account unknown, D10) | **no**, if that zone is in Dinis's account; yes, if it is not (then the registrar is pointed at the new one) |
+| sgit.ai (for api.send.sgit.ai) | a Route 53 zone already answers (account unknown) | **no**, if it is in the account; api.send.sgit.ai is one record in it |
+
+The Stacks and DNS tab, read with the main account, lists the zones in the account: if sovereignweb.org and sgit.ai are there, D10 is settled and only sovereignweb.ai needs a zone.
+
+### 6b. The agent account's DNS role (sws-aws-platform-agent-dns)
+
+The per-zone set in permission-sets.md (DNS example) with cl-8.aws.security's P1 to P6 and F1a to F1g: ChangeResourceRecordSets on the named zone IDs only; types A, CNAME, TXT; actions CREATE and UPSERT; Null false on all three keys; a ForAnyValue deny on the protected names (aws.platform, roles.aws.platform, aws.agents, their subdomains, wildcards), with a Null true deny on the names key; reads of those zones; EventBridge mail to Dinis on every change. No NS (delegation stays with Dinis at the registrar), no DELETE (rollback set on the admin client only).
+
+Zone creation: route53:CreateHostedZone takes no resource or name condition [to confirm on AWS's Route 53 actions page], so a role that may create one zone may create any. So the one new zone (sovereignweb.ai) is made once by the main account, with the change role it already has (v2.2's dns-zones), as a plan on the site. Then its ID goes into the agent role's list. The agent account never holds CreateHostedZone.
+
+### 6c. SG/Send in a new region, and the API for send.sgit.ai
+
+The deployment map is cl-8.aws.lambda's (send-sgit-lambdas.md, way A: one CloudFront distribution on api.send.sgit.ai, /api/* and /mcp to the User Lambda, every other path to the static client files). My part is the agent account's role for it, from S1 in permission-sets.md:
+
+1. **sws-aws-platform-agent-send-deploy**, in the new region only (aws:RequestedRegion, plus us-east-1 for the certificate and CloudFront): CloudFormation change sets on stacks named sws-send-* only, run by a CloudFormation role made once by a reviewed stack (the same shape as the Lambda roles review: TemplateUrl pinned to the release bucket of that region, R7 to R9, L10, L11). It never shapes IAM itself.
+2. Code and invalidation: lambda:UpdateFunctionCode and PublishVersion on the two sws-send functions; cloudfront:CreateInvalidation on the one distribution. No UpdateDistribution, no write to the static files (S1a, S1f: the publisher is separate).
+3. The certificate for api.send.sgit.ai (ACM, us-east-1) and its validation record: the certificate is made by the first reviewed stack; the validation CNAME goes in through 6b.
+4. The cut-over of api.send.sgit.ai (D14, D15): one plan through 6b, after the distribution answers every pinned path byte for byte.
+
+### 6d. What has to happen, in order
+
+1. Dinis: the main account's Read (which template is live) and the Stacks and DNS tab (which zones are in the account).
+2. Dinis: the new region's name, and whether SG/Send goes into the same AWS account as the platform.
+3. Me: the stack diff for the three agent roles (read, dns, send-deploy) against the live template, twin first; cl-8.aws.security reviews; cl-8.decisions records Dinis's yes on the exact diff.
+4. Dinis, with the main account on the site: makes the sovereignweb.ai zone (one plan) and applies the stack update with the agent account's ID (entered from the site's own display, never from a repository).
+5. The site lists the three new roles only after a change to Site__Platform__AWS (its role catalogue, roles.js), so the agent account can assume them from the site; push there waits on aws-platform-push.
+6. Then the agent account: DNS records (6b), SG/Send deploy (6c), each as a plan on the site.
