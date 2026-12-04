@@ -36,3 +36,10 @@ Read line by line. Facts from cl-8.aws.iam (Dinis ~15:40Z, its session): v2.2 is
 - **G9, Low: the rule checks one stack.** AgentIsNotTheOwner cannot see v2.2's stack: say in the steps that AgentSub is never added to sws-aws-platform-read's trust.
 
 Verdict: G1 to G3 to fold in before the diff goes to Dinis; G4 to G6 with them. The agent's writes still wait on A3.
+
+## Round 4 (2026-12-04T15:53Z, date -u): draft 2 and agent-alarm-eu-west-2.yaml (Site__Agent__AWS d6c14fb); lambda's template contract (b7f7d19)
+G1 to G9 are in, checked line by line; G2 (no free origin, CORS, code, image, layer or domain parameter; Stage and bounded sizes only) is in cl-8.aws.lambda's 5b. One point left, the [to confirm] in G3:
+
+- **G3b, High until checked: the Lambda event names.** CloudTrail records Lambda's API calls under versioned names (UpdateFunctionCode20150331v2, PublishVersion20150331 [to confirm on Lambda's CloudTrail page]). An exact match on "UpdateFunctionCode" would then never fire, in both rules. Use EventBridge prefix matching ({"prefix": "UpdateFunctionCode"}, {"prefix": "PublishVersion"}), which holds either way; and in the twin or the first real deploy, check one mail arrives for each event name.
+
+Verdict: with G3b in, agent-access.yaml and the eu-west-2 alarm are ready for Dinis through cl-8.decisions. Writes still wait on A3.
