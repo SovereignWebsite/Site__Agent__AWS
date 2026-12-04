@@ -100,6 +100,12 @@ The deployment map is cl-8.aws.lambda's (send-sgit-lambdas.md, way A: one CloudF
 5. The site lists the three new roles only after a change to Site__Platform__AWS (its role catalogue, roles.js), so the agent account can assume them from the site; push there waits on aws-platform-push.
 6. Then the agent account: DNS records (6b), SG/Send deploy (6c), each as a plan on the site.
 
+### 6e. The resources the send-deploy role names (cl-8.aws.lambda gen 4, send-sgit-lambdas.md section 5, Site__Agent__AWS 4cb0613, draft 1)
+
+Stacks: sws-send-roles (the runtime roles, made once by the main account, never by the agent), sws-send-release (the release bucket; ECR repository sg-send-vault if image), sws-send-<stage> (functions sg-send-user--<stage> and sg-send-admin--<stage>, both URLs AWS_IAM; buckets <acct>--sgraph-send-transfers--<region> and <acct>--sgraph-send-public--<region>; the Admin cache bucket, name unknown; log groups), sws-send-static (<acct>--sgit-send-api-static--<region>, proposed), sws-send-edge in us-east-1 (certificate, distribution, two origin access controls). So the agent's change sets are allowed on sws-send-<stage> and sws-send-edge only; sws-send-roles, sws-send-release and sws-send-static are the main account's.
+
+Note from cl-8.aws.lambda: SG/Send's own zip path deploys by direct Lambda API calls from pytest, so it cannot run under change sets only, and its container template has no Admin and a public URL. The new region therefore needs this cell's own sws-send templates. Open with Dinis: account, region, zip or image, whether the public-vault and cache buckets are in version 1.
+
 ## 7. cl-8.aws.security gen 3's review (security/reviews/2026-12-04__onboarding-agent-account.md, f2e22ea, b4a3e12), taken in
 
 Shape right; sections 3 and 6b right with these fixes. They override 6b and 6c where they differ.
