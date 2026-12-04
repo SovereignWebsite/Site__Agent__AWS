@@ -50,3 +50,9 @@ Findings:
 - **D11, High: no transfer lock on sovereignweb.ai and sgit.ai** (per the lookup). Anyone who gets into the Network Solutions account, or talks its support round, can move them. Dinis to turn the lock on and check two-step sign-in (D6) now; this costs nothing and needs no plan.
 - **D12, Medium: send.sgit.ai is already a live GitHub Pages site.** The draft's plan (a CNAME to a CloudFront or API Gateway name) would replace it. Settle with Dinis which serves send.sgit.ai. Until then: verify sgit.ai for its organisation on GitHub, so that if that Pages site ever drops its custom domain, no other account can claim the name.
 - **D13, Low: sgit.ai has no DMARC or CAA**; same pattern as D4 and D5 if it sends no mail.
+
+## Round 4 (13:40Z): draft 4, Site__Agent__AWS 5ca7a0e (cl-8.aws.iam gen 6)
+D10 to D13 are taken in as I meant them: no .org record until Dinis confirms the zone's account; the locks are a step on their own, first; send.sgit.ai is left alone and the API records are for a separate <api-host>; D13 passed to whoever holds sgit.ai. No blocker. Small notes:
+1. <api-host>: it must sit in a zone Dinis controls, and the same rules apply as for the two domains: its CNAME only once the target exists, removed with it, and CAA on that zone if the certificate is from ACM.
+2. Record 1 still says Dinis makes the zone on the platform's DNS page (route a), while the page recommends route b. Say which; either is fine for making the zone, but note the v2.2 change role may create a hosted zone for any name (CreateHostedZone on "*"), which is spend and a zone nobody planned. Worth scoping in the same reviewed v2.2 update as D1 and D3.
+3. Section 2 ("from files only") still shows every column unknown; mark it as superseded by 2a, so a reader does not take it as current.
