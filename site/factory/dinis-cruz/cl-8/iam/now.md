@@ -48,3 +48,4 @@ Key fix, step by step:
 - 02:07Z ASCII map redrawn top to bottom, at most 30 characters wide (Dinis ~02:07 UTC, relayed).
 - 02:07Z map as numbered lines, no code block (Dinis ~02:08 UTC, relayed).
 - 02:09Z review of the Lambda roles (lambda-stacks, cfn-lambda, boundary-fn) written: reviews/2026-12-04-lambda-roles.md; asked by the conductor for cl-8.aws.lambda; sent to cl-8.aws.security and cl-8.aws.lambda.
+- 02:10Z security's Lambda-role review (dcc9281) folded into mine: trust of sws-fn roles cannot be bounded by IAM (pin the template), named Lambda actions, tags are not proof.

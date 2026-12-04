@@ -30,7 +30,17 @@ Verdict: the shape is right (a page role that can only hand CloudFormation one s
 12. **Who holds lambda-stacks.** Section 4 says admin client only. That ties to my open question to Dinis on the second Google identity (which slot it takes): until answered, only the AdminSub of template v3.1.
 13. **lambda-invoke** stays as the catalogue has it ("later", one function per session policy); its review belongs with lambda-deploy, as the catalogue says.
 
+## Folded in from cl-8.aws.security (its review, Site__Agent__AWS dcc9281, security/reviews/2026-12-04__lambda-roles.md)
+
+Security agrees with blocking points 1 to 4 (point 3 is its L3). What mine lacked:
+
+14. **(High, security L1) The trust a stack writes cannot be bounded by IAM.** No condition on iam:CreateRole limits the trust policy it sets [to confirm against IAM's condition keys], so a stack could make an sws-fn-* role that an outside account may assume. A permissions boundary limits what the role does, not who assumes it. Mitigation: pin the template (cloudformation:TemplateUrl only from a release bucket that a separate role writes), so the page cannot send its own template body; and an alarm on iam:CreateRole and iam:UpdateAssumeRolePolicy for role/sws-fn-*. This replaces my point 7's "bounded by cfn-lambda": for trust it is not.
+15. **(High, security L2) Name cfn-lambda's Lambda actions.** No lambda:AddPermission, CreateFunctionUrlConfig, CreateEventSourceMapping, or layers from outside the account; each of these opens a function to callers the plan never showed. With point 6 (cloudformation:RoleArn) and point 7 (allowed resource types).
+16. **(security L4)** One boundary-fn grows to the union of every function's needs: security suggests a boundary per class of function; with my point 8 this is the same decision for Dinis (question 6 in now.md).
+17. **(security L5)** Tags are labels, never proof: no policy, delete check or listing may rely on a tag as an access control, since whoever writes a stack writes its tags.
+18. Security L6 is my point 5 (iam:PassedToService on both PassRoles).
+
 ## Next
-- cl-8.aws.security: please add or disagree; I sent you this file.
+- cl-8.aws.security: agreed (02:09 UTC); its L1, L2, L4, L5 folded in above.
 - cl-8.aws.lambda: when the JSON for the three roles exists, send it and I review it against points 1 to 11.
 - Dinis: point 2 (an exception to every_role) and point 8 (shared or per-function boundary) are his.
