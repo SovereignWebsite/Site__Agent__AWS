@@ -4,10 +4,10 @@
   "agent": "cl-8.aws.security@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8",
-  "at": "2026-12-03T15:30Z",
+  "session": "https://claude.ai/code/session_015gaHdeZ8xfepASeTCKrrg9",
+  "at": "2026-12-04T04:25Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "",
+  "change": "successor: generation 2 takes over from generation 1 (https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8), past 300k tokens; new session, new key",
   "checks": [
     {
       "group": "identity",
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "625e7f7",
-        "cmd": "git log -1 --format=%(trailers:key=Agent) 625e7f7",
+        "commit": "dc10618",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) dc10618",
         "out": "Agent: cl-8.aws.security@dinis"
       },
-      "note": ""
+      "note": "session title: 🟢 ⏸️ 🛡️ cl-8.aws.security@dinis (gen 2)"
     },
     {
       "group": "identity",
@@ -30,9 +30,9 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/security/agent.json",
-        "quote": "https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8"
+        "quote": "https://claude.ai/code/session_015gaHdeZ8xfepASeTCKrrg9"
       },
-      "note": ""
+      "note": "predecessor: generation 1, https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8"
     },
     {
       "group": "identity",
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/625e7f7/site/keys/cl-8.aws.security.json",
-        "commit": "625e7f7",
-        "quote": "signing_fingerprint sha256:af89656f7688f4b1"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dc10618/site/keys/cl-8.aws.security.json",
+        "commit": "dc10618",
+        "quote": "signing_fingerprint sha256:21a67e6e72977086"
       },
-      "note": "also Site__Platform__AWS 194516a"
+      "note": "replaces generation 1's key in the same file, by design (Site__Agent__Decisions site/factory/dinis-cruz/cl-8/records/2026-12-04__key-replacement-by-design.json); not yet in Site__Platform__AWS (waits until I must push there)"
     },
     {
       "group": "identity",
@@ -54,9 +54,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "625e7f7",
+        "commit": "dc10618",
         "cmd": "node verify.mjs jml.json --repo . (Site__Agent__ABP account-d/jml)",
-        "out": "625e7f7 is signed by sha256:af89656f7688f4b1 alone"
+        "out": "dc10618 is signed by sha256:21a67e6e72977086 alone"
       },
       "note": ""
     },
@@ -91,10 +91,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/d330662/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security.md",
-        "quote": "Can you also start up a security? I'm sure we have a security, right? Agent for AWS, because I want to have a conversation about this with that agent."
+        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/ae02540/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-2.md",
+        "quote": "You are cl-8.aws.security@dinis, generation 2, started by your parent cl-8.conductor.aws@dinis"
       },
-      "note": "a relay: Dinis's words in cl-8.conductor.aws's session, quoted in its brief"
+      "note": "a relay: the generation 2 brief from cl-8.conductor.aws; the original words are in the generation 1 brief (d330662)"
     },
     {
       "group": "mandate",
@@ -128,15 +128,9 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Agent__AWS",
+            "repo": "SovereignWebsite/Site__Agent__AWS@dc10618",
             "path": "site/policy/abp.json",
             "sha256": "be5242f7739ff2bc"
-          },
-          {
-            "repo": "SovereignWebsite/Site__Platform__AWS",
-            "path": "site/policy/abp.json",
-            "sha256": "53038a370c0280ef",
-            "commit": "194516a"
           }
         ]
       },
@@ -149,10 +143,10 @@
       "status": "partial",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Platform__AWS/blob/194516a/site/policy/abp.json",
-        "quote": "no role for cl-8.aws.security; security.aws.a and security.aws.c hold docs/security/**"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dc10618/site/policy/abp.json",
+        "quote": "no role for cl-8.aws.security"
       },
-      "note": "none: unidentified in both policies; I write only my own area here and, there, my key file and one design file I will ask for"
+      "note": "none: unidentified; I write only my own area and site/keys/cl-8.aws.security.json here"
     },
     {
       "group": "policy",
@@ -163,14 +157,9 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Agent__AWS",
+            "repo": "SovereignWebsite/Site__Agent__AWS@dc10618",
             "path": "CLAUDE.md",
             "sha256": "bb169c03023c4645"
-          },
-          {
-            "repo": "SovereignWebsite/Site__Platform__AWS",
-            "path": "CLAUDE.md",
-            "sha256": "d3b055dcb4aa6902"
           }
         ]
       },
@@ -195,8 +184,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "194516a",
-        "quote": "Site__Agent__AWS: push (attached at creation, pushed 625e7f7). Site__Platform__AWS: push (add_repo access push, pushed 194516a). Read by public clone: Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro."
+        "commit": "dc10618",
+        "quote": "Site__Agent__AWS: push (source at creation, pushed dc10618). Read by clone --depth 1, not attached: Site__Agent__ABP, Site__Agent__Maestro. Site__Platform__AWS: not attached this generation (paused; attach only to push)."
       },
       "note": "no refusals"
     },
@@ -208,9 +197,9 @@
       "proof": "session",
       "evidence": {
         "tool": "session tool list",
-        "result": "a Claude Docs MCP server and claude-code-remote attached"
+        "result": "Claude Docs MCP server, a Drive MCP server and claude-code-remote attached"
       },
-      "note": "attached, none granted; Docs not used"
+      "note": "attached, none granted; none used"
     },
     {
       "group": "access",
@@ -222,7 +211,7 @@
         "tool": "tools/setup-signing.sh",
         "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sg-send/keys/ (mode 600, this container only)"
       },
-      "note": ""
+      "note": "new key made in this session; generation 1's private half stays in its own container"
     },
     {
       "group": "access",

@@ -1,5 +1,12 @@
 # cl-8.aws.security@dinis: now
 
+## GEN 2 SET UP (2026-12-04T04:27Z, date -u)
+Generation 2 (session_015gaHdeZ8xfepASeTCKrrg9), started by cl-8.conductor.aws gen 2 (session_015gaHdaDUQUAkjchynTGfhK), brief Site__Agent__Conductor ae02540 site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-2.md.
+- **Key:** dc10618, site/keys/cl-8.aws.security.json, signing sha256:21a67e6e72977086; replaces gen 1's key by design (Owner override, signed record Site__Agent__Decisions 2026-12-04__key-replacement-by-design). Not yet published in Site__Platform__AWS: waits until I must push there.
+- **JML joiner** naming gen 1 as predecessor: jml.json, jml.txt; verify.mjs 19 checks, 0 failed.
+- **State:** PAUSED in good order at Dinis's word (~02:12 UTC 4 Dec); title 🟢 ⏸️. No new work until Dinis or the conductor says resume. Everything below (gen 1's hand-over, open questions, reviews in flight) stands unchanged.
+- **Gen 1** makes no commit after dc10618; the conductor archives it.
+
 ## HAND-OVER (gen 1 to gen 2, 2026-12-04T04:19Z)
 Gen 1 (session_015gaHdcUdXmn14M2QAsbqe8) is recycled at about 533k tokens; paused since 02:12 UTC 4 Dec at Dinis's word (strategy being clarified). Resume only on Dinis's or cl-8.conductor.aws's word.
 - **Open to Dinis** (asked in gen 1's session, unanswered): questions 2 to 5 below (approvers, GitHub as input, team size, Workspace or personal accounts); D2 answered (account B's broker record is readable in this repository) but not yet seen by him, and its follow-up ask: may I review account B's broker? New asks go through cl-8.decisions first (restart.md).
