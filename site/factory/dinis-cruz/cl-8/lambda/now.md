@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T13:53Z (date -u). ♻️ HANDING OVER: generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) is past 250k tokens (251k at 13:53Z); generation 4 to be started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD).
+Updated 2026-12-04T13:53Z (date -u). ♻️ HANDING OVER: generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) is past 250k tokens (251k at 13:53Z); generation 4 started by cl-8.aws.conductor gen 4: session_015gaHdbJjwWv9QB11EuHFS8 (brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md). Gen 3's key marked superseded at 13:55Z.
 
 ## HAND-OVER from generation 3 (2026-12-04T13:53Z)
 State: nothing built, deployed or spent; no DNS change; nothing unpushed. Two outputs in this area, both design only, for Dinis's review:
