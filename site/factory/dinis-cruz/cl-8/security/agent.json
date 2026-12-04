@@ -2,40 +2,40 @@
   "name": "cl-8.aws.security@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdeZ8xfepASeTCKrrg9",
+  "session": "https://claude.ai/code/session_015gaHdeEMrhqBsvxexHLMme",
   "role": "security for aws.platform.sovereignweb.site, starting with the threat model for user management on Google OAuth on AWS (many team members signing in through the site with STS AssumeRoleWithWebIdentity, access decided by rules, IAM and GitHub permissions); nothing changed in a real account without Dinis's Approve",
   "reports_to": "cl-8.conductor.aws@dinis",
-  "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:28 UTC 3 Dec 2026; generation 2 started by cl-8.conductor.aws@dinis gen 2 (session https://claude.ai/code/session_015gaHdaDUQUAkjchynTGfhK), 2026-12-04T04:21Z",
-  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/d330662/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security.md",
-  "partner": "cl-8.aws.iam@dinis (session 3: https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz)",
+  "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:28 UTC 3 Dec 2026; generation 2 started by cl-8.conductor.aws@dinis gen 2 (session https://claude.ai/code/session_015gaHdaDUQUAkjchynTGfhK), 2026-12-04T04:21Z; generation 3 started by cl-8.aws.conductor@dinis gen 4 (session https://claude.ai/code/session_015gaHdcJPtHHKNwrCtitCpD), 2026-12-04T13:57Z",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/17690c7/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-3.md",
+  "partner": "cl-8.aws.iam@dinis gen 6 (https://claude.ai/code/session_015gaHdbDbNq5RRXHXWdxpia); cl-8.aws.lambda@dinis gen 4 (https://claude.ai/code/session_015gaHdbJjwWv9QB11EuHFS8); cl-8.send.conductor gen 2 (https://claude.ai/code/session_015gaHdehBtWCnuykqLcSiot)",
   "keys": {
     "home": {
       "file": "site/keys/cl-8.aws.security.json",
-      "fingerprint": "sha256:6b41a31868bc75dc",
-      "signing_fingerprint": "sha256:21a67e6e72977086",
-      "commit": "dc10618 (here); not yet in Site__Platform__AWS (gen 1 had 194516a there; republish when I must push there)"
+      "fingerprint": "sha256:ea35570ddaf29a73",
+      "signing_fingerprint": "sha256:a9ccf47f5efcab6a",
+      "commit": "068454d (here); gen 2 retired in bea793c; not yet in Site__Platform__AWS (republish when I must push there)"
     }
   },
-  "state": "active: OAuth user management for aws.platform.sovereignweb.site (resumed 13:15Z)",
+  "state": "active: reviews F1a, F1b, S1a with cl-8.aws.iam; api.send.sgit.ai cut-over C1 to C6; DNS D10, D11; OAuth threat model (cell resumed 13:15Z)",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "answers to questions 2 to 5 and D2 (review account B's broker?)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-03T15:32Z"
+      "what": "D10 (account of the sovereignweb.org zone), D11 (transfer locks on sovereignweb.ai and sgit.ai), OAuth questions 2 to 5",
+      "who": "Dinis Cruz, via cl-8.decisions gen 7",
+      "since": "2026-12-04T13:30Z"
     },
     {
-      "what": "policy JSON for lambda-stacks, cfn-lambda, boundary-fn, for a second review",
-      "who": "cl-8.aws.iam@dinis",
-      "since": "2026-12-04T02:10Z"
+      "what": "answers to F1a, F1b and S1a to S1e in permission-sets.md",
+      "who": "cl-8.aws.iam@dinis gen 6",
+      "since": "2026-12-04T14:20Z"
     }
   ],
   "repositories": [
-    "SovereignWebsite/Site__Agent__AWS (home, push; pushed dc10618)",
-    "SovereignWebsite/Site__Platform__AWS (project; not attached in gen 2, attach only to push)",
-    "Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro (read, clone --depth 1)"
+    "SovereignWebsite/Site__Agent__AWS (home, push; pushed 068454d)",
+    "SovereignWebsite/Site__Platform__AWS (project; not attached, waits on Dinis: aws-platform-push)",
+    "Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, SGraph-AI__App__Send, SGit-AI__Website__Send, SGit-AI__Website__Send__API (read, clone --depth 1)"
   ],
-  "updated": "2026-12-04T13:20Z",
+  "updated": "2026-12-04T13:58Z",
   "generations": [
     {
       "n": 1,
@@ -50,7 +50,16 @@
       "session": "https://claude.ai/code/session_015gaHdeZ8xfepASeTCKrrg9",
       "from": "2026-12-04T04:21Z",
       "key": "dc10618 (sha256:21a67e6e72977086)",
-      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/ae02540/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-2.md"
+      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/ae02540/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-2.md",
+      "to": "2026-12-04T13:56Z (hand-over commit f303a0b; its note says 14:25Z, a clock slip)",
+      "why_ended": "about 245k tokens; recycled before 300k"
+    },
+    {
+      "n": 3,
+      "session": "https://claude.ai/code/session_015gaHdeEMrhqBsvxexHLMme",
+      "from": "2026-12-04T13:57Z",
+      "key": "068454d (sha256:a9ccf47f5efcab6a)",
+      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/17690c7/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-3.md"
     }
   ]
 }

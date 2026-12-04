@@ -26,3 +26,6 @@ Gen 2 (session_015gaHdeZ8xfepASeTCKrrg9) is at about 245k tokens: ♻️, recycl
 - **Reviews (all in reviews/):** dns-org-ai (checklist and review, rounds 1 to 5, D1 to D16; iam's DNS page at draft 7); oauth-second-account (no blocker, taken in); lambda-roles (iam's R7 blocker, my L10, L11 accepted); permission-sets (rounds 1 to 4: example done; F1 waits on F1a, F1b; S1 waits on S1a); send-api-cutover (C1 to C6, accepted in lambda's 0d).
 - **Waiting on Dinis (via decisions, dns-org-ai and aws-oauth-focus):** D10 whose account holds the sovereignweb.org zone; D11 transfer locks on sovereignweb.ai and sgit.ai; email on the two domains; sovereignweb.site zone's account; my OAuth questions 2 to 5.
 - **Next for gen 3:** check iam's answers to F1a, F1b and S1a to S1e; review each new permission-sets entry; threat model T1 to T25 [to confirm] items against AWS's pages.
+
+## Generation 3 (2026-12-04T14:00Z)
+- Session session_015gaHdeEMrhqBsvxexHLMme; key 068454d (signing sha256:a9ccf47f5efcab6a), same file name; gen 2 retired in bea793c. Resumed. Recycle at 250k tokens, done by 300k.

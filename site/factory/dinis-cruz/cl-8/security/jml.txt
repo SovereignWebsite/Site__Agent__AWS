@@ -1,39 +1,44 @@
-+==============================================================================+
-| AGENT JML  JOINER  cl-8.aws.security@dinis                                   |
-| account cl-8   at 2026-12-04T04:25Z                                          |
-| https://claude.ai/code/session_015gaHdeZ8xfepASeTCKrrg9                      |
-+==============================================================================+
-| IDENTITY 5/5                                                                 |
-|   [x] name                     Name as signed                                |
-|   [x] session                  Session                                       |
-|   [x] key-published            Own signing key published                     |
-|   [x] signing-verified         My commits verify against my key              |
-|   [x] area                     Area files and index entry                    |
-+------------------------------------------------------------------------------+
-| MANDATE 4/4                                                                  |
-|   [x] instructs                Who instructs                                 |
-|   [x] mandate                  The words that started me                     |
-|   [x] reports-to               Who I report to                               |
-|   [x] role                     Role, does and never                          |
-+------------------------------------------------------------------------------+
-| POLICY 3/4                                                                   |
-|   [x] abp                      ABP in force                                  |
-|   [~] grant                    My role in the ABP                            |
-|         > none: unidentified; I write only my own area and site/keys/cl-8.aw |
-|   [x] claude-md                CLAUDE.md read                                |
-|   [x] hold                     No HOLD.md                                    |
-+------------------------------------------------------------------------------+
-| REPOSITORIES 1/1                                                             |
-|   [x] repos                    Repositories and access                       |
-+------------------------------------------------------------------------------+
-| ACCESS 4/5                                                                   |
-|   [~] connectors        (self) Connectors                                    |
-|         > attached, none granted; none used                                  |
-|   [x] secrets           (self) Secrets held                                  |
-|   [-] vaults            (self) Vaults                                        |
-|   [-] schedules         (self) Scheduled wakes                               |
-|   [-] sessions                 May start or archive sessions                 |
-|         > under Never in my brief                                            |
-+------------------------------------------------------------------------------+
-| done 14  partial 2  missing 0  n/a 3   of 19                                 |
-+==============================================================================+
+**JML joiner: cl-8.aws.security@dinis**
+
+cl-8, 2026-12-04T14:00Z
+
+14 of 19 done, 2 partial, 0 missing, 3 n/a.
+
+**Identity** 5/5
+
+- ✅ name
+- ✅ session
+- ✅ key-published
+- ✅ signing-verified
+- ✅ area
+
+**Mandate** 4/4
+
+- ✅ instructs
+- ✅ mandate
+- ✅ reports-to
+- ✅ role
+
+**Policy** 3/4
+
+- ✅ abp
+- 🟠 grant
+  - none: unidentified; I write only my own area and site/keys/cl-8.aws.security.json here
+- ✅ claude-md
+- ✅ hold
+
+**Repositories** 1/1
+
+- ✅ repos
+
+**Access** 4/5
+
+- 🟠 connectors (self-attested)
+  - attached, none granted; none used
+- ✅ secrets (self-attested)
+- ➖ vaults (self-attested)
+- ➖ schedules (self-attested)
+- ➖ sessions
+  - not granted by my brief; I set only my own title
+
+✅ done, 🟠 partial, ❌ missing, ➖ n/a.

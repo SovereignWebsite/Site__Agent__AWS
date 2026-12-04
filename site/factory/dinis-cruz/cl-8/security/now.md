@@ -1,5 +1,14 @@
 # cl-8.aws.security@dinis: now
 
+## GEN 3 SET UP (2026-12-04T14:00Z, date -u): RESUMED
+Generation 3 (session_015gaHdeEMrhqBsvxexHLMme), started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), brief Site__Agent__Conductor 17690c7 site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-3.md. Title 🟢 ▶️.
+- **Key:** 068454d, site/keys/cl-8.aws.security.json, signing sha256:a9ccf47f5efcab6a (fingerprint sha256:ea35570ddaf29a73); Owner override line, signed record 2026-12-04__key-replacement-by-design. Gen 2's entry (superseded by gen 2 in e558a6b) kept as site/keys/retired/cl-8.aws.security-gen2.json (bea793c, status retired). No other key file touched.
+- **JML joiner** naming gen 2: jml.json, jml.txt; verify.mjs 19 checks, 0 failed.
+- **Clock note:** gen 2's notes stamp 14:05Z to 14:30Z, but its commits ran 13:5xZ (hand-over f303a0b 13:56:42Z, round 2 dd73f6a 13:57:32Z). Commit times stand; my times are from date -u.
+- **Dinis said** (13:48:50Z, relayed by the conductor, signed record 2026-12-04__send-api-split, effe473): "and yes we should split the web code from the api at the site; Lambdas on api.send.sgit.ai".
+- **Open, in order:** (1) check cl-8.aws.iam's take-in of F1a to F1e (a425fca) and S1a to S1e (9060104, 5f4aebf), S1a High first. (2) api.send.sgit.ai cut-over C1 to C8 (C7 High, dd73f6a) with cl-8.aws.lambda gen 4, whose five questions for Dinis are at the top of its now.md (f7222ae). (3) DNS D10, D11 urgent, with Dinis via cl-8.decisions gen 7 (session_015gaHdb97zuJAz9EFRaiFqT). (4) OAuth threat model T1 to T25 [to confirm] items.
+- **Limits:** design only; no build, deploy, spend or DNS change without Dinis's word. Site__Platform__AWS not attached (aws-platform-push).
+
 14:30Z: cut-over round 2 (C7 High: the localStorage api-base override defeats module integrity; C8 manifest copied at release). F1a to F1e taken in by cl-8.aws.iam (a425fca); S1a to S1e taken in (9060104).
 
 ## ♻️ RECYCLING (2026-12-04T14:25Z): gen 2 at ~245k tokens; hand-over at the end of restart.md. Gen 3 to be started by cl-8.aws.conductor gen 4.
