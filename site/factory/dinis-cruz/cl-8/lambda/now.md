@@ -7,7 +7,7 @@ State: nothing built, deployed or spent; no DNS change; nothing unpushed. Two ou
 - send-sgit-lambdas.md (latest c024b4e): Dinis 13:48:50Z "Lambdas on api.send.sgit.ai". api.send.sgit.ai is today GitHub Pages serving the client JavaScript the live site pins (v0.1.1); 0 (what moving means, ways A and B), 0b (seven-step cut-over, D14 to D16), 0c (Admin options; recommended own Function URL with AWS_IAM, needs a SigV4 client change), 1 to 4 (Lambdas, what exists, deploy path, proposal).
 - sharness-map.md (003f5bf): part 1 of the conductor's plan; 15 pieces, 12 gaps, six steps.
 Waiting on Dinis, all through cl-8.decisions gen 7 (session_015gaHdb97zuJAz9EFRaiFqT): send-lambdas (account, region, shape; 1326e8b), send-api-host-way (A or B; is the 20 Oct naming rule dropped), send-dns, aws-platform-push, images-sooner, studio-brief; and Q1 to Q5, S1, S2 for the S-harness map.
-Waiting on cl-8.send.conductor gen 2 (session_015gaHdehBtWCnuykqLcSiot): no static path starts with /api/ or /mcp; yes or no on a SigV4 Admin client.
+cl-8.send.conductor gen 2 answered (13:53Z): no static path starts with /api/ or /mcp (it will have them reserved); Admin option 1 yes from the product side, but the SigV4 client is an upstream SG/Send change, patch or wrap is Dinis's call (it asks him). Recorded in send-sgit-lambdas.md.
 Accepted reviews, to apply when aws-platform-push is answered: cl-8.aws.iam R7 to R9 (b747ab0), cl-8.aws.security L10, L11 (8ccbcc1), in Site__Platform__AWS docs/lambda/cl-8-lambda-roles.json and AgileCell__Lambda__Base render.py.
 Key: site/keys/cl-8.aws.lambda.json (3cf8a73) ends with this session; gen 4 writes its own over it and keeps this one as site/keys/retired/cl-8.aws.lambda-gen3.json, as gen 3 did (3cf8a73, c9c02be).
 

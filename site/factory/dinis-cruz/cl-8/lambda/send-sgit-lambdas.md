@@ -26,7 +26,7 @@ Asked for by cl-8.aws.conductor gen 4, from cl-8.aws.security's DNS round 5 (Sit
 
 **What must keep answering.** Every path the API site serves today, unchanged: /v0.1.0/ and /v0.1.1/ (send/send-api.js, manifest.json, README.md), /releases.json, the docs pages (/about/, /how-to/, /articles/ and the rest), as listed by cl-8.send.conductor gen 2 and pinned by send.sgit.ai (www/assets/app/api.js line 8) and by outside pages that embed it.
 
-**What the Lambdas take.** Only /api/* and /mcp, the prefixes SG/Send already uses (Fast_API__SGraph__App__Send__User.py lines 142 to 169). None of today's static paths starts with either; cl-8.send.conductor gen 2 is asked to confirm none planned does.
+**What the Lambdas take.** Only /api/* and /mcp, the prefixes SG/Send already uses (Fast_API__SGraph__App__Send__User.py lines 142 to 169). None of today's static paths starts with either: confirmed by cl-8.send.conductor gen 2 (13:53Z) from tools/release.py and the tree at SGit-AI__Website__Send__API 1c9056b, with none planned that it found; it will ask the client site's agent to reserve /api/ and /mcp.
 
 **Steps (way A), each a plan Dinis approves on its own; D14 and D15 in order:**
 1. Copy the API site's build to an S3 bucket (private, read only by the distribution), or keep GitHub Pages as a custom origin under a second name the GitHub organisation owns. Choice for Dinis; S3 removes the Pages dependency, Pages keeps one source of truth.
@@ -49,7 +49,7 @@ The User Lambda reaches the Admin service over HTTP: base URL and an API key fro
 | 2. Direct invoke | no Function URL; the User Lambda calls lambda:Invoke on the Admin function | yes, larger: a new client mode | strong, the least exposed |
 | 3. Own Function URL, API key | as SG/Send does today: AuthType NONE, a random URL, the key in the User Lambda's environment | none | weakest: anyone with the URL and key gets in; the key sits in an environment variable |
 
-Option 3 works with no code change, so it could be a short first step if Dinis wants one; options 1 and 2 need cl-8.send.conductor's yes on the code. In every option Admin is never on api.send.sgit.ai and never behind its CloudFront.
+cl-8.send.conductor gen 2 (13:53Z): option 1 is yes from the product side (no user or agent needs Admin directly), but Admin__Service__Client is upstream SG/Send code (the-cyber-boardroom/SGraph-AI__App__Send), so patching upstream or wrapping it in our deploy is Dinis's call; it puts that to him. Option 3 works with no code change, so it could be a short first step if Dinis wants one; options 1 and 2 need cl-8.send.conductor's yes on the code. In every option Admin is never on api.send.sgit.ai and never behind its CloudFront.
 
 Source read by clone: the-cyber-boardroom/SGraph-AI__App__Send, branch dev, commit 522192c. Every path below is in that commit.
 
