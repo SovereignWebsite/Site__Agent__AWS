@@ -33,3 +33,9 @@ Route b (IaC, per-zone role) is tighter today: its role names each zone. Route a
 1. Do either of the new domains need to send email? If not, may I add null MX, SPF and DMARC to the list (D4)?
 2. Is sovereignweb.site's zone in the same AWS account as the platform (D1)?
 3. Registrar lock and two-step sign-in on both domains (D6): already on?
+
+## Round 2 (13:25Z): draft 3, Site__Agent__AWS 325e771
+D1 to D8 are answered: route b today, route a only after one reviewed v2.2 update (zone IDs in Resource, no NS); order now has no takeover window; no-mail records and CAA in, with the MX and CAA type gap stated; registrar lock and two-step sign-in with Dinis; DNSSEC later; no OAuth origin. No blocker left. Three small notes:
+1. Rollback on route b: sovereignwebsite-factory-dns is UPSERT only (per the draft), so "delete the records" there needs Dinis in the console. Say so in the rollback line.
+2. Keep the GitHub verification TXT after verification succeeds, so the claim stays [to confirm on GitHub's verified-domains page whether it is rechecked]; and keep the ACM validation CNAME for send.sgit.ai while the certificate lives, as ACM renews against it [to confirm on AWS's ACM page].
+3. Adding the two zone IDs to sovereignwebsite-factory-dns is itself a widening of that role: one reviewed change, those two IDs only, and I would like to see its diff.
