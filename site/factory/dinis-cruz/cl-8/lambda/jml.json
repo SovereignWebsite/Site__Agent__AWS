@@ -5,7 +5,7 @@
   "account": "cl-8",
   "cell": "AWS",
   "session": "https://claude.ai/code/session_015gaHdbQM39s4g7i2CPbd2U",
-  "at": "2026-12-04T13:20Z",
+  "at": "2026-12-04T13:18Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
   "change": "successor: generation 3 takes over from generation 2 (https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6), past 250k tokens (about 258k); new session, new key",
   "checks": [

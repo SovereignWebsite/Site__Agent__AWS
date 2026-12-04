@@ -36,7 +36,7 @@
     "SovereignWebsite/Site__Agent__AWS (home, push)",
     "Site__Platform__AWS, Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Decisions (read, clone --depth 1; not attached)"
   ],
-  "updated": "2026-12-04T13:21Z",
+  "updated": "2026-12-04T13:20Z",
   "generations": [
     {
       "n": 1,

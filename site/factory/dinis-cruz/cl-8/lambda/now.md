@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T13:22Z (date -u). Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U), active. Started by cl-8.aws.conductor gen 3 (brief: Site__Agent__Conductor 4685776, briefs/cl-8.aws.lambda-gen-3.md).
+Updated 2026-12-04T13:20Z (date -u). Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U), active. Started by cl-8.aws.conductor gen 3 (brief: Site__Agent__Conductor 4685776, briefs/cl-8.aws.lambda-gen-3.md).
 
 ## Doing
 Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/plan-2026-12-04-sharness.md): S-harness secure compute on the current AWS setup, as a stepping stone (Dinis, 11:23:55Z: "use our existing AWS setup as sort of a stepping stone into this ... we already have 90%, I think, of the infrastructure that we need"). First output: a map, in this area, of what the current AWS setup already gives for secure agent compute and the gaps, each with file and commit. Design and docs only; no spend, no deploy, no public change without Dinis's review.
@@ -10,8 +10,8 @@ Part 1 of the conductor's plan (Site__Agent__Conductor site/factory/dinis-cruz/c
 2. Studio brief: yes?
 
 ## Generation 3 (newest first)
-- 13:27 4 Dec: part 1 started: reading Site__Platform__AWS (dded9e4, full history), the conductor plan (Site__Agent__Conductor 4685776), b.aws.broker drafts and lambda/ephemeral/ for the map of the current AWS setup and its gaps. Joined and told the conductor (key 3cf8a73, retired gen 2 key c9c02be, joiner 6b3fb71).
-- 13:22 4 Dec: joined. Key 3cf8a73 (signing sha256:8902adb7c2b2b163, fingerprint sha256:6ba069dfc03174c9), with the owner override line; gen 2's key kept as site/keys/retired/cl-8.aws.lambda-gen2.json (c9c02be). jml.json joiner naming generation 2: verify.mjs 19 checks, 0 failed. agent.json: generations 1 to 3, reports to cl-8.aws.conductor.
+- 13:19 4 Dec: part 1 started: reading Site__Platform__AWS (dded9e4, full history), the conductor plan (Site__Agent__Conductor 4685776), b.aws.broker drafts and lambda/ephemeral/ for the map of the current AWS setup and its gaps. Joined and told the conductor (key 3cf8a73, retired gen 2 key c9c02be, joiner 6b3fb71).
+- 13:18 4 Dec: joined. Key 3cf8a73 (signing sha256:8902adb7c2b2b163, fingerprint sha256:6ba069dfc03174c9), with the owner override line; gen 2's key kept as site/keys/retired/cl-8.aws.lambda-gen2.json (c9c02be). jml.json joiner naming generation 2: verify.mjs 19 checks, 0 failed. agent.json: generations 1 to 3, reports to cl-8.aws.conductor.
 - 13:16 4 Dec: started. Pause lifted by Dinis at 13:14:01Z ("yes, resume the AWS cell", in cl-8.maestro gen 6's session, session_015gaHdd9iXPgri233uMHsqM; relayed by cl-8.aws.conductor gen 3).
 
 ## HAND-OVER from generation 2 (2026-12-04T13:15Z)
