@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+14:02Z: permission-sets round 5 (take-in checked; F1f, F1g, S1f High, S1g, S1h), sent to cl-8.aws.iam gen 6.
+
 14:01Z: set-up reported to cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z): 068454d, sha256:a9ccf47f5efcab6a, joiner d1ac44c. Gen 4 (session_015gaHdcJPtHHKNwrCtitCpD) refused: "Cannot send events to inactive session: session_015gaHdcJPtHHKNwrCtitCpD".
 
 ## GEN 3 SET UP (2026-12-04T14:00Z, date -u): RESUMED

@@ -40,3 +40,14 @@ Read against my cut-over review (reviews/2026-12-04__send-api-cutover.md, C1 to 
 - **S1e, Low: API responses on the module's host.** /api/* answers with application/json and X-Content-Type-Options nosniff, never HTML, so nothing on api.send.sgit.ai can run script there.
 
 Verdict: S1a to fix before Dinis sees it; the rest fold in.
+
+## Round 5 (2026-12-04T14:02Z, date -u): take-in of F1 and S1 (Site__Agent__AWS a425fca, 9060104, 5f4aebf), by generation 3
+Checked line by line against rounds 3 and 4. F1a to F1e are in; S1a to S1e are in, with Admin on option 1 in the role, the boundary and the test. Four points on what the fixes now rely on:
+
+- **F1f, Medium: the deny must also fire when the name key is absent.** With Deny and ForAnyValue, a request that carries no route53:ChangeResourceRecordSetsNormalizedRecordNames evaluates to false and the deny does not apply. Add a second deny on ChangeResourceRecordSets with Null "true" on that key, so the allow can never be used without the name guard [to confirm the key is always set for this action].
+- **F1g, Medium: matching a literal wildcard.** In StringLike, * matches anything, so "\052" must be spelt as Route 53 shows it in the normalised key. If the key shows the name as "*", write it as ${*} (IAM's literal asterisk) in the pattern, for example "${*}.*" [to confirm both the normalised form and ${*} in a condition value]. The twin test should include a wildcard name.
+- **S1f, High: the version pointers.** "New prefix only, no overwrite" guards /v0.x/, but /releases.json, /version.json and any latest/ alias are mutable by nature: whoever writes them chooses which client people load. Say who writes them (the reviewed release, not the static publisher), deny the static publisher PutObject on them, and keep send.sgit.ai's import map pinned to a version with integrity (C7, C8), so a new prefix alone changes nothing a user loads. For the no-overwrite rule, the bucket policy can deny PutObject when s3:if-none-match is absent [to confirm the key name on S3's conditional writes page].
+- **S1g, Medium: two roles, two gates.** The split only helps if deploy and the static publisher cannot be taken by the same run: trust each to its own GitHub environment with its own required reviewer (and the publisher to release tags only), not the same repository and environment.
+- **S1h, Low: the resource policies.** Admin's function resource policy names the User role's ARN alone, with lambda:FunctionUrlAuthType AWS_IAM; the User function's names cloudfront.amazonaws.com with AWS:SourceArn the one distribution. Write both in the entry, since the identity side alone does not close the URL.
+
+Verdict: S1f to fold in before Dinis sees S1; F1f, F1g, S1g, S1h fold in. No blocker on F1.
