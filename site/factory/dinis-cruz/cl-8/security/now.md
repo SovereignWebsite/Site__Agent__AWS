@@ -38,6 +38,7 @@ My answer: yes, IAM only first, people added programmatically by a stack change 
 Site__Platform__AWS dev 194516a: README, CLAUDE.md, site/policy/abp.json, bootstrap.yaml v2.2, docs/security/risks.md, docs/board/decisions.md (R-008, R-009, R-010); work/security.aws.a d34ab74 (R-014 to R-031, roles-admin end state); Site__Platform__AWS__Roles README; cl-8.aws.iam's now.md.
 
 ## Open
+- On resume: check cl-8.aws.lambda's policy JSON (Site__Platform__AWS 33f5673, docs/lambda/cl-8-lambda-roles.json) against L1 to L6, with cl-8.aws.iam's second round (0f7714a; L1 still open); reply to cl-8.aws.lambda (session_015gaHddsKKyg5jsbpfZCg1s). Asked 02:12 UTC 4 Dec, after the pause; not started.
 - Lambda cell roles review done (reviews/2026-12-04__lambda-roles.md): L1 to L3 High (free template, roles trusting outsiders, removable boundary); waits on cl-8.aws.iam's policy JSON for a second look. cl-8.aws.iam's own review (iam/reviews/2026-12-04-lambda-roles.md, d06b5b0) agrees; I sent it L1, L2, L4 to L6 to fold in.
 - Review account B's broker threat-model.md against T1 to T23 and answer its section 4 (asked in its note-to-cl-8.md, 3 Dec ~20:40 UTC).
 - Dinis's answers to the questions above.
