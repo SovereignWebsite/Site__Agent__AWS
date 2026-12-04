@@ -29,3 +29,14 @@ My public check, 14:10Z, read only: aws.platform.sovereignweb.site, roles.aws.pl
 Verdict: F1 is right; F1a and F1b to fold in before it goes to Dinis.
 
 New for the threat model (added as T24 and T25): the sign-in origins are GitHub Pages sites, so their DNS record and their repository are both part of the sign-in.
+
+## Round 4 (2026-12-04T14:20Z, date -u): entry S1, Send's Lambdas on api.send.sgit.ai (Site__Agent__AWS 9291818)
+Read against my cut-over review (reviews/2026-12-04__send-api-cutover.md, C1 to C6) and cl-8.aws.lambda's section 0d. Four roles, no iam:* in deploy, Admin off the public host: right shape. Points:
+
+- **S1a, High: deploy can rewrite the encryption.** sws-send-deploy has s3:PutObject on the static bucket and cloudfront:UpdateDistribution. The first can overwrite /v0.1.1/send/send-api.js; the second can route any path to another origin. Either reads every file sent (C1). Fix: (1) the static publisher is its own role, PutObject only under a new version's prefix, with a deny on overwriting an existing key [to confirm the S3 mechanism, as L10]; (2) no cloudfront:UpdateDistribution in deploy: distribution changes are reviewed stack changes (C1, and 0d says so); CreateInvalidation stays.
+- **S1b, Medium: pick one Admin shape.** S1 writes Admin with no URL and invoke by lambda:InvokeFunction (0c option 2), while 0d accepts option 1 (Function URL with AWS_IAM). Both are fine; the role, the test and the twin must say the same one.
+- **S1c, Medium: the User Function URL.** Say its AuthType (AWS_IAM behind CloudFront origin access control, per 0b and C3), so it cannot be called round CloudFront.
+- **S1d, Medium: the ciphertext bucket.** Block public access, deny requests without TLS (aws:SecureTransport false), default encryption, a lifecycle expiry on transfers/ [Dinis's retention], versioning off or short, so a deleted transfer is gone. IAM cannot tell one user's transfer from another's: the Lambda's own token check is the only per-user guard; name it as a residual risk.
+- **S1e, Low: API responses on the module's host.** /api/* answers with application/json and X-Content-Type-Options nosniff, never HTML, so nothing on api.send.sgit.ai can run script there.
+
+Verdict: S1a to fix before Dinis sees it; the rest fold in.
