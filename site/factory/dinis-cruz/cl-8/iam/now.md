@@ -24,7 +24,7 @@ add_repo access push, 15:47 UTC, word for word: "Permission for this action was 
 ## Dinis's asks in this session (asked, answered, seen)
 | # | Dinis asked | Asked | Answered | Seen by Dinis |
 |---|---|---|---|---|
-| 1 | "go with option b, ask the conductor" (fix my key) | 2026-12-03 ~18:56Z | done 18:59Z: eee27d4 (conductor), df697e1, 54c9114; Signers and Pages green | not yet (📬 in my title) |
+| 1 | "go with option b, ask the conductor" (fix my key) | 2026-12-03 ~18:56Z | done 18:59Z: eee27d4 (conductor), df697e1, 54c9114; Signers and Pages green | not yet (no 📬: a reply to an instruction, not a question) |
 
 ```
   option b, key fix
@@ -44,3 +44,4 @@ add_repo access push, 15:47 UTC, word for word: "Permission for this action was 
 - 18:56Z Dinis chose option b for the key. 18:57Z the conductor removed the retired site/keys/cl-8.aws.iam.json (eee27d4); I added my session 3 key there alone (df697e1; signers.mjs locally: signed by a published agent key).
 - 18:57Z removed cl-8.aws.iam-3.json; agent.json, jml.json, jml.txt and restart.md point at site/keys/cl-8.aws.iam.json.
 - 02:01Z titles v4 (relayed by the conductor): 📬 set for the unseen key-fix answer; asks table added.
+- 02:06Z 📬 narrowed (Dinis ~02:05 UTC, relayed): only for unseen answers to his questions; cleared, as the key fix replied to an instruction.
