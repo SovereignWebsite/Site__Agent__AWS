@@ -277,7 +277,7 @@ Resources:
       EventPattern:
         detail-type: ["AWS API Call via CloudTrail"]
         detail:
-          eventName: [ChangeResourceRecordSets, CreateChangeSet, ExecuteChangeSet, CreateInvalidation, UpdateFunctionCode, PublishVersion]
+          eventName: [ChangeResourceRecordSets, CreateChangeSet, ExecuteChangeSet, CreateInvalidation, {"prefix": "UpdateFunctionCode"}, {"prefix": "PublishVersion"}]
           userIdentity:
             sessionContext:
               sessionIssuer:

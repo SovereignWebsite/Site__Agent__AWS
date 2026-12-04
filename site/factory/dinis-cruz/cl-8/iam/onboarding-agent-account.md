@@ -135,3 +135,4 @@ Shape right; sections 3 and 6b right with these fixes. They override 6b and 6c w
 7. **G7, open:** any older release in the bucket can be run again. To design with cl-8.aws.lambda: the release bucket keeps only the current and previous version under templates/, or the template carries its version and the change set is checked against a pointer only the release workflow writes.
 8. **G8:** MaxSessionDuration cannot go below 3600; the site asks for 900 seconds with DurationSeconds.
 9. **G9:** AgentSub is never added to sws-aws-platform-read.
+10. **G3b (round 4, cdf4bfa):** CloudTrail names Lambda calls with a version suffix (UpdateFunctionCode20150331v2, PublishVersion20150331 [to confirm]), so both rules match them by prefix. Check one mail per event in the twin or at the first deploy. With this, security holds agent-access.yaml and agent-alarm-eu-west-2.yaml ready for Dinis via cl-8.decisions; writes wait on A3.

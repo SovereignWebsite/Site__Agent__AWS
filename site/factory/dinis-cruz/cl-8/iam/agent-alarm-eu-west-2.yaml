@@ -33,7 +33,7 @@ Resources:
       EventPattern:
         detail-type: ["AWS API Call via CloudTrail"]
         detail:
-          eventName: [CreateChangeSet, ExecuteChangeSet, DeleteChangeSet, UpdateFunctionCode, PublishVersion]
+          eventName: [CreateChangeSet, ExecuteChangeSet, DeleteChangeSet, {"prefix": "UpdateFunctionCode"}, {"prefix": "PublishVersion"}]
           userIdentity:
             sessionContext:
               sessionIssuer:
