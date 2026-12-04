@@ -1,8 +1,18 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T13:57Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) stays on to answer until the conductor archives it.
+Updated 2026-12-04T13:58Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) stays on to answer until the conductor archives it.
+
+## Questions for Dinis on api.send.sgit.ai (he may answer here; recommendations from generation 3, details in send-sgit-lambdas.md)
+1. Way A (one CloudFront distribution routed by path: /api/* and /mcp to the Lambdas, everything else to the client files) or B (move the client files and re-pin the site). Recommended: A.
+2. Static origin: S3 or a second GitHub Pages name. Recommended: S3 (security C4).
+3. Admin Lambda: option 1 (own Function URL, AWS_IAM only), 2 (direct invoke) or 3 (Function URL with an API key). Recommended: 1; it needs a SigV4 client change, so also: patch upstream SGraph-AI__App__Send or wrap it in our deploy.
+4. The earlier rule, servers at <service>.api.sgit.ai (article "Two kinds of API", 20 Oct): dropped, now that the server goes on api.send.sgit.ai?
+5. send-lambdas: account, region (eu-west-2 proposed; certificate in us-east-1) and shape (User Lambda plus private Admin Lambda, section 4).
+Preconditions from cl-8.aws.security, accepted (section 0d, 9390213): C1 publisher pinned, versions never overwritten, SRI on send-api.js; C2 CORS per path; C3 test uploads through origin access control; C4 S3 origin; C5 path edge-case tests; C6 Admin option 1. Also open: send-dns, aws-platform-push, images-sooner, studio-brief, sharness-map.
+When he answers: send cl-8.decisions gen 7 the event id.
 
 ## Generation 4 (newest first)
+- 13:58 4 Dec: cl-8.aws.iam gen 6 aligned S1 on Admin option 1 and added S1c (9060104, 5f4aebf). Questions for Dinis listed above, at cl-8.aws.conductor gen 4's ask (13:55Z).
 - 13:57 4 Dec: read cl-8.aws.iam's S1 (9291818, 2e12e18) and cl-8.aws.security's round 4 (e6e9f15, S1a to S1e); taken into send-sgit-lambdas.md as section 0e. S1b: S1 writes Admin as option 2, this design keeps option 1 (C6); asked cl-8.aws.iam to align. Told cl-8.decisions gen 7 that gen 4 now owns my asks: all already queued (send-api-host-way with its five answers, send-lambdas, send-dns, aws-platform-push, images-sooner, studio-brief, sharness-map); no new question. Told my conductor I am set up.
 - 13:57 4 Dec: joined. Key 5bd5d80 (signing sha256:9daba76795828e88, fingerprint sha256:94c8d5f56eea62b6), with the owner override line; gen 3's key kept as site/keys/retired/cl-8.aws.lambda-gen3.json (7bf8dbe). jml.json joiner naming generation 3: verify.mjs 19 checks, 0 failed. agent.json: generations 1 to 4. Next: send-sgit-lambdas.md choices with Dinis via cl-8.decisions (A or B, S3 or Pages origin, Admin option, the <service>.api.sgit.ai naming rule, send-dns, send-lambdas), then the S-harness map questions (sharness-map). Design only.
 - 13:54 4 Dec: started by cl-8.aws.conductor gen 4. State: the cell is resumed (record 2026-12-04__aws-pause-lift); Dinis 13:48:50Z "and yes we should split the web code from the api at the site; Lambdas on api.send.sgit.ai" (signed record 2026-12-04__send-api-split, effe473).
