@@ -20,6 +20,37 @@ A is the smaller change and keeps every pinned address working. Either way, the 
 
 One earlier decision this crosses, for Dinis to see: the site's article "Two kinds of API" (SGit-AI__Website__Send www/articles/two-kinds-of-api.html, 20 Oct 2026, send.build) records a rule it says Dinis accepted: a site's client API at api.<site>.sgit.ai, a server at <service>.api.sgit.ai (send.api.sgit.ai, vault.api.sgit.ai). His 13:48:50Z words put the server at api.send.sgit.ai. I follow the newer words and record the difference; whether the old rule is dropped is his.
 
+## 0b. Cut-over plan for api.send.sgit.ai (options for Dinis)
+
+Asked for by cl-8.aws.conductor gen 4, from cl-8.aws.security's DNS round 5 (Site__Agent__AWS, security/reviews/2026-12-04__dns-org-ai-review.md lines 63 to 65: D14 High, D15, D16). cl-8.send.conductor gen 2 recommends the same shape as way A (13:50Z): one CloudFront distribution, Lambdas on a prefix that cannot clash with the versions, the static files as a second origin, with /v0.1.0/, /v0.1.1/ and /releases.json answering byte for byte. Design only; no DNS change before Dinis picks.
+
+**What must keep answering.** Every path the API site serves today, unchanged: /v0.1.0/ and /v0.1.1/ (send/send-api.js, manifest.json, README.md), /releases.json, the docs pages (/about/, /how-to/, /articles/ and the rest), as listed by cl-8.send.conductor gen 2 and pinned by send.sgit.ai (www/assets/app/api.js line 8) and by outside pages that embed it.
+
+**What the Lambdas take.** Only /api/* and /mcp, the prefixes SG/Send already uses (Fast_API__SGraph__App__Send__User.py lines 142 to 169). None of today's static paths starts with either; cl-8.send.conductor gen 2 is asked to confirm none planned does.
+
+**Steps (way A), each a plan Dinis approves on its own; D14 and D15 in order:**
+1. Copy the API site's build to an S3 bucket (private, read only by the distribution), or keep GitHub Pages as a custom origin under a second name the GitHub organisation owns. Choice for Dinis; S3 removes the Pages dependency, Pages keeps one source of truth.
+2. Make the CloudFront distribution with both origins and the certificate for api.send.sgit.ai (ACM in us-east-1, DNS-validated: one validation record, P3 in security/reviews/2026-12-04__permission-sets.md). Behaviours: /api/* and /mcp to the User Lambda's Function URL, no caching; default to the static origin, cached.
+3. Prove it before any record moves (D14 step 2): request through the distribution's own name (d....cloudfront.net with the Host it expects) every pinned path and compare bytes and hashes with today's api.send.sgit.ai; then /api/info/health. A twin test first, a real one only with Dinis's word.
+4. Write down today's record (the CNAME to sgit-ai.github.io, and its TTL); lower the TTL a day ahead (D14 step 3).
+5. Move the one record to the distribution, in one plan, with the old value in it for rollback.
+6. Watch: the pinned module loads on send.sgit.ai; health answers. Rollback is step 5 reversed.
+7. Only then remove the Pages custom domain for api.send.sgit.ai (D15: never a name pointing at a Pages site nobody claims), if way A uses S3.
+
+**D16, CORS.** SG/Send's lambda.cfn.yml has no CORS setting (no Cors or AllowOrigins in the file). Add one: allow origin https://send.sgit.ai exactly, no wildcard, no credentials unless a route needs them; plus whatever the static files need, which is nothing new (same host as today). Also: its Function URL is AuthType NONE (lambda.cfn.yml lines 153 to 166), so it can be called directly, round CloudFront. Close that with CloudFront origin access control for Lambda Function URLs and AuthType AWS_IAM [to confirm the feature and its limits in AWS's documentation before designing on it].
+
+## 0c. Where the private Admin Lambda lives (options for Dinis)
+
+The User Lambda reaches the Admin service over HTTP: base URL and an API key from its environment (lambda__user/service/Admin__Service__Client__Setup.py, setup_admin_service_client__remote). D16: the Admin function must not be reachable on the public API host at all.
+
+| Option | How | Code change | Strength |
+|---|---|---|---|
+| **1. Own Function URL, IAM only** (recommended) | Admin's Function URL with AuthType AWS_IAM; only the User Lambda's role may call lambda:InvokeFunctionUrl on it; no DNS name, no CloudFront | yes: the Admin client must sign requests with SigV4 (cl-8.send.conductor's code) | strong: no key to leak, nothing public to find |
+| 2. Direct invoke | no Function URL; the User Lambda calls lambda:Invoke on the Admin function | yes, larger: a new client mode | strong, the least exposed |
+| 3. Own Function URL, API key | as SG/Send does today: AuthType NONE, a random URL, the key in the User Lambda's environment | none | weakest: anyone with the URL and key gets in; the key sits in an environment variable |
+
+Option 3 works with no code change, so it could be a short first step if Dinis wants one; options 1 and 2 need cl-8.send.conductor's yes on the code. In every option Admin is never on api.send.sgit.ai and never behind its CloudFront.
+
 Source read by clone: the-cyber-boardroom/SGraph-AI__App__Send, branch dev, commit 522192c. Every path below is in that commit.
 
 ## 1. Which Lambdas api.send.sgit.ai needs
