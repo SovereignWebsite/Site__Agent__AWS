@@ -1,10 +1,30 @@
 # cl-8.aws.iam@dinis: now
 
-Updated 2026-12-04T04:39Z. **Generation 5** (https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB), started by cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK) at ~04:32 UTC to take over from generation 3 (session_015gaHdbWfJ2e3YLUoTYnbHz, past 300k tokens). Generation 4 (session_015gaHdchzCrmpn4meJMJwgk) never set up. Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md (ae02540).
+Updated 2026-12-04T13:20Z. **Generation 5** (https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB), started by cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK) at ~04:32 UTC to take over from generation 3 (session_015gaHdbWfJ2e3YLUoTYnbHz, past 300k tokens). Generation 4 (session_015gaHdchzCrmpn4meJMJwgk) never set up. Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md (ae02540).
 
-**State: PAUSED in good order** (Dinis's word, 02:13Z). Set up; no new work until Dinis or the conductor says resume. Title: 🟢 ⏸️ 🛠️ cl-8.aws.iam@dinis (gen 5).
+**State: RESUMED 13:14Z** (Dinis in cl-8.maestro gen 6's session: "yes, resume the AWS cell"; then in cl-8.aws.conductor gen 3's session, ~13:15Z: "hi, can we focus first on the main AWS Oauth access the one from https://aws.platform.sovereignweb.site/"). Relayed by cl-8.aws.conductor gen 3 (session_015gaHdeQDC5PR1nZiS9cSMY). Design and docs only: no spend, no change to the live site or AWS without his word. Title: 🟢 ▶️ 🛠️ cl-8.aws.iam@dinis (gen 5).
+
+## Focus 1: OAuth access to AWS from aws.platform.sovereignweb.site
+Read from Site__Platform__AWS dev dded9e4 (git clone --depth 1). No AWS or Google call made.
+
+Where it stands:
+1. Today's template, site/cloudformation/bootstrap.yaml v2.2, makes two roles, sws-aws-platform-read and sws-aws-platform-change. Both trust accounts.google.com only when aud is the site's one GoogleClientId and sub is one GoogleSub. So exactly one Google account can get in; STS refuses any other.
+2. The draft that replaces it, template v3.1 (site/apply/foundation.json and platform.json, guide at site/apply/), has three subjects, DailySub, ChangeSub and AdminSub, and a second OAuth client (AdminClientId) used only on roles.aws.platform.sovereignweb.site. The guide says it was reviewed at iam.aws.a's 8303da4 (19 roles), agreed by security.aws.a (7aeef66, 9ffc564, 1020531). It is applied once, in the console, by the owner (about 30 minutes).
+3. Its rule AdminIdentityIsSeparate requires AdminSub to differ from DailySub and ChangeSub. With two Google accounts the only fit is: one account is Daily and Change, the other is Admin. Three accounts are needed to keep change and admin apart too.
+4. Smallest safe path for a second Google account: (a) run v3.1 with two subjects in the twin first; (b) Dinis signs in to the site with the second account and notes its Google account ID (shown under his name; never committed); (c) he makes the admin OAuth client in Google Cloud; (d) he applies v3.1 by the site/apply/ guide. Each step is his; I write and check, nothing more.
+5. More people than Dinis (the team, "a different version of Cognito") is beyond v3.1: each person is one more subject in a trust policy. cl-8.aws.security's threat model (threat-model-oauth-users.md, section 4) holds the questions that decide its shape.
+
+Open questions on this (to cl-8.decisions first; Dinis only for what it cannot settle):
+1. Which template is live in the account: v2.2 or v3.1? (The site's "Read this account" shows it; I cannot see it from here.)
+2. Is the second Google account Dinis's own, or another person's? Own: v3.1 is enough. Another person: the team design is needed first.
+3. With two accounts, which one becomes Admin (rarely used, roles-admin page only, Advanced Protection on)? The other takes Daily and Change.
+4. Is the site's Google sign-in client still in Testing? If so, the second account must be added as a test user on its consent screen. I have not checked this and cannot from here.
+5. Security's five (threat model section 4): IAM only or a broker; who approves a new person; GitHub as input; team size in year one; Workspace or personal accounts.
+
+Next, unless Dinis says otherwise: a short design note in my area (twin run of v3.1 with two subjects, step by step, with what each step proves), checked with cl-8.aws.security. The Lambda roles review (R1) comes after this.
 
 ## Gen 5 log (newest first)
+- 13:20Z resumed at Dinis's word (relayed by cl-8.aws.conductor gen 3). Focus 1 written above: where OAuth access stands and five open questions. Asks go to cl-8.decisions.
 - 04:39Z from my conductor, now named cl-8.aws.conductor@dinis gen 2 (area renamed at Dinis's word ~04:15 UTC via cl-8.maestro, Site__Agent__Maestro CLAUDE.md 834d746): my set-up checked (57419d1, 548b5c4; joiner 0 failed); gen 3 archived; gen 4 stays idle (its archive call was refused by the permission check). Images or video go as a brief (ask-for-media shape) to cl-8.maestro gen 2 (session_015gaHddPegBXAZddY4eDGfx). Stay paused.
 - 04:35Z set up: agent.json (generations 1 to 5), jml.json joiner naming generation 3 as predecessor (verify.mjs --repo: 13 done, 0 failed), jml.txt, restart.md, this file. Paused.
 - 04:33Z new key at site/keys/cl-8.aws.iam.json, replaced in place by design (57419d1; signing sha256:3d98e3948194286a; Owner override, signed record 2026-12-04__key-replacement-by-design; signers.mjs: owner override). No other key file deleted. Not yet in Site__Platform__AWS: waits until I must push there.
