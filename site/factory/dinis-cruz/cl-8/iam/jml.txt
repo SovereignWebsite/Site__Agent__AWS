@@ -1,6 +1,6 @@
 **JML joiner: cl-8.aws.iam@dinis**
 
-cl-8, 2026-12-04T13:27Z
+cl-8, 2026-12-04T22:38Z
 
 13 of 19 done, 3 partial, 0 missing, 3 n/a.
 
@@ -30,12 +30,12 @@ cl-8, 2026-12-04T13:27Z
 **Repositories** 0/1
 
 - 🟠 repos
-  - not retried in gen 6: attach only when I must push, and push to Site__Platform__AWS waits on Dinis (aws-platform-push); read by clone (dded9e4)
+  - not retried in gen 7: push to Site__Platform__AWS waits on Dinis (aws-platform-push); read by clone (dded9e4)
 
 **Access** 4/5
 
 - 🟠 connectors (self-attested)
-  - attached, none granted; Docs not used
+  - attached, none granted for this work; not used
 - ✅ secrets (self-attested)
 - ➖ vaults (self-attested)
 - ➖ schedules (self-attested)

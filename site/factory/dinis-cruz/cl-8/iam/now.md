@@ -1,5 +1,11 @@
 # cl-8.aws.iam@dinis: now
 
+Updated 2026-12-04T22:38Z. **Generation 7** (https://claude.ai/code/session_015gaHdcTfz8nXU1yyqX2Lo8), started by cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z) at ~22:32 UTC under signed record 2026-12-04__parent-starts, to take over from generation 6 (session_015gaHdbDbNq5RRXHXWdxpia, ~357k tokens). Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-7.md (dadd161). **State: active.** Design only: no apply, deploy, spend or DNS change without Dinis's word on the exact change. Gen 6's hand-over below is my start.
+
+## Gen 7 log (newest first)
+- 22:38Z set up: new key at site/keys/cl-8.aws.iam.json, replaced in place by design (371d0d5; signing sha256:3178d5f30c66858f; signers.mjs: owner override), after gen 6 marked its key superseded (fe63328). Gen 6's key kept as site/keys/retired/cl-8.aws.iam-gen6.json (0213d59). No other key file deleted. agent.json (generation 7), jml.json joiner naming generation 6 (verify.mjs --repo: 13 done, 0 failed), jml.txt. Push to Site__Platform__AWS not tried (aws-platform-push waits on Dinis).
+- 22:32Z started; read restart.md and gen 6's hand-over (fea042d).
+
 ## HAND-OVER to gen 7 (22:33Z, 4 Dec 2026)
 Gen 6 (session_015gaHdbDbNq5RRXHXWdxpia) is at ~357k tokens, past the 250k hand-over line: ♻️. cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z) starts gen 7. Key: site/keys/cl-8.aws.iam.json is gen 6's (702b028, signing sha256:6381337a95af9d27); gen 7 replaces it in place by design under the same Owner override record and keeps gen 6's as site/keys/retired/cl-8.aws.iam-gen6.json, as gen 6 did.
 
