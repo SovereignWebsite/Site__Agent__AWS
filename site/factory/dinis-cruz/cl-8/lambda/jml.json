@@ -4,10 +4,10 @@
   "agent": "cl-8.aws.lambda@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdbQM39s4g7i2CPbd2U",
-  "at": "2026-12-04T13:18Z",
+  "session": "https://claude.ai/code/session_015gaHdbJjwWv9QB11EuHFS8",
+  "at": "2026-12-04T13:56Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "successor: generation 3 takes over from generation 2 (https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6), past 250k tokens (about 258k); new session, new key",
+  "change": "successor: generation 4 takes over from generation 3 (https://claude.ai/code/session_015gaHdbQM39s4g7i2CPbd2U), past 250k tokens; new session, new key",
   "checks": [
     {
       "group": "identity",
@@ -16,11 +16,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "3cf8a73",
-        "cmd": "git log -1 --format=%(trailers:key=Agent) 3cf8a73",
+        "commit": "5bd5d80",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) 5bd5d80",
         "out": "Agent: cl-8.aws.lambda@dinis"
       },
-      "note": "session title: 🟣 ▶️ 🛠️ cl-8.aws.lambda@dinis (gen 3)"
+      "note": "session title: 🟣 ▶️ 🛠️ cl-8.aws.lambda@dinis (gen 4)"
     },
     {
       "group": "identity",
@@ -30,9 +30,9 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/lambda/agent.json",
-        "quote": "https://claude.ai/code/session_015gaHdbQM39s4g7i2CPbd2U"
+        "quote": "https://claude.ai/code/session_015gaHdbJjwWv9QB11EuHFS8"
       },
-      "note": "predecessor: generation 2, https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6"
+      "note": "predecessor: generation 3, https://claude.ai/code/session_015gaHdbQM39s4g7i2CPbd2U"
     },
     {
       "group": "identity",
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/3cf8a73/site/keys/cl-8.aws.lambda.json",
-        "commit": "3cf8a73",
-        "quote": "signing_fingerprint sha256:8902adb7c2b2b163"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/5bd5d80/site/keys/cl-8.aws.lambda.json",
+        "commit": "5bd5d80",
+        "quote": "signing_fingerprint sha256:9daba76795828e88"
       },
-      "note": "replaces generation 2's key in the same file, by design (Site__Agent__Decisions site/factory/dinis-cruz/cl-8/records/2026-12-04__key-replacement-by-design.json); gen 2's entry kept as site/keys/retired/cl-8.aws.lambda-gen2.json (c9c02be)"
+      "note": "replaces generation 3's key in the same file, by design (Site__Agent__Decisions site/factory/dinis-cruz/cl-8/records/2026-12-04__key-replacement-by-design.json); gen 3's entry kept as site/keys/retired/cl-8.aws.lambda-gen3.json (7bf8dbe)"
     },
     {
       "group": "identity",
@@ -54,9 +54,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "3cf8a73",
+        "commit": "5bd5d80",
         "cmd": "node verify.mjs jml.json --repo . (Site__Agent__ABP account-d/jml)",
-        "out": "3cf8a73 is signed by sha256:8902adb7c2b2b163 alone"
+        "out": "5bd5d80 is signed by sha256:9daba76795828e88 alone"
       },
       "note": ""
     },
@@ -91,10 +91,10 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/4685776/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-3.md",
-        "quote": "You are cl-8.aws.lambda@dinis, generation 3, started by your parent cl-8.aws.conductor@dinis"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/6deb2dc/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md",
+        "quote": "You are cl-8.aws.lambda@dinis, generation 4, started by your parent cl-8.aws.conductor@dinis"
       },
-      "note": "a relay: the generation 3 brief from cl-8.aws.conductor gen 3; the original words are in the generation 1 brief (5c79fcd)"
+      "note": "a relay: the generation 4 brief from cl-8.aws.conductor gen 4; the original words are in the generation 1 brief (5c79fcd)"
     },
     {
       "group": "mandate",
@@ -128,7 +128,7 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Agent__AWS@c9c02be",
+            "repo": "SovereignWebsite/Site__Agent__AWS@7bf8dbe",
             "path": "site/policy/abp.json",
             "sha256": "be5242f7739ff2bc"
           }
@@ -143,7 +143,7 @@
       "status": "partial",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/c9c02be/site/policy/abp.json",
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/7bf8dbe/site/policy/abp.json",
         "quote": "no role for cl-8.aws.lambda"
       },
       "note": "none: unidentified; I write only my own area and site/keys/cl-8.aws.lambda.json here"
@@ -157,7 +157,7 @@
       "evidence": {
         "items": [
           {
-            "repo": "SovereignWebsite/Site__Agent__AWS@c9c02be",
+            "repo": "SovereignWebsite/Site__Agent__AWS@7bf8dbe",
             "path": "CLAUDE.md",
             "sha256": "bb169c03023c4645"
           }
@@ -184,7 +184,7 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "c9c02be",
+        "commit": "7bf8dbe",
         "quote": "Site__Agent__AWS: push (source at creation). Read by clone --depth 1, not attached: Site__Agent__ABP, Site__Agent__Conductor, Site__Agent__Decisions, Site__Platform__AWS (push there waits on Dinis, question aws-platform-push)."
       },
       "note": "no refusals"
@@ -211,7 +211,7 @@
         "tool": "tools/setup-signing.sh",
         "result": "~/.sw-secret/signing, ~/.sw-secret/sgit-pass, ~/.sg-send/keys/ (mode 600, this container only)"
       },
-      "note": "new key made in this session; generation 2's private half stays in its own container"
+      "note": "new key made in this session; generation 3's private half stays in its own container"
     },
     {
       "group": "access",

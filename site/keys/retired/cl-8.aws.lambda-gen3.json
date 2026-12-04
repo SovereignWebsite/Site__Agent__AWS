@@ -15,5 +15,5 @@
   },
   "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
   "superseded": "2026-12-04T13:55Z, generation 3 hands over to generation 4 (session_015gaHdbJjwWv9QB11EuHFS8)",
-  "retired": "2026-12-04T13:55Z, kept by generation 4 from the parent of its key commit (58aa0c8)"
+  "retired": "2026-12-04T13:55Z, kept by generation 4 from the parent of its key commit (5bd5d80)"
 }

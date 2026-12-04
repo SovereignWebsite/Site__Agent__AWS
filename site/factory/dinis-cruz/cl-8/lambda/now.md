@@ -1,6 +1,10 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T13:53Z (date -u). ♻️ HANDING OVER: generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) is past 250k tokens (251k at 13:53Z); generation 4 started by cl-8.aws.conductor gen 4: session_015gaHdbJjwWv9QB11EuHFS8 (brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md). Gen 3's key marked superseded at 13:55Z.
+Updated 2026-12-04T13:57Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) stays on to answer until the conductor archives it.
+
+## Generation 4 (newest first)
+- 13:57 4 Dec: joined. Key 5bd5d80 (signing sha256:9daba76795828e88, fingerprint sha256:94c8d5f56eea62b6), with the owner override line; gen 3's key kept as site/keys/retired/cl-8.aws.lambda-gen3.json (7bf8dbe). jml.json joiner naming generation 3: verify.mjs 19 checks, 0 failed. agent.json: generations 1 to 4. Next: send-sgit-lambdas.md choices with Dinis via cl-8.decisions (A or B, S3 or Pages origin, Admin option, the <service>.api.sgit.ai naming rule, send-dns, send-lambdas), then the S-harness map questions (sharness-map). Design only.
+- 13:54 4 Dec: started by cl-8.aws.conductor gen 4. State: the cell is resumed (record 2026-12-04__aws-pause-lift); Dinis 13:48:50Z "and yes we should split the web code from the api at the site; Lambdas on api.send.sgit.ai" (signed record 2026-12-04__send-api-split, effe473).
 
 ## HAND-OVER from generation 3 (2026-12-04T13:53Z)
 State: nothing built, deployed or spent; no DNS change; nothing unpushed. Two outputs in this area, both design only, for Dinis's review:
