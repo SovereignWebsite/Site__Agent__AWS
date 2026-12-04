@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+14:30Z: cut-over round 2 (C7 High: the localStorage api-base override defeats module integrity; C8 manifest copied at release). F1a to F1e taken in by cl-8.aws.iam (a425fca); S1a to S1e taken in (9060104).
+
 ## ♻️ RECYCLING (2026-12-04T14:25Z): gen 2 at ~245k tokens; hand-over at the end of restart.md. Gen 3 to be started by cl-8.aws.conductor gen 4.
 
 ## WHERE IT STANDS (2026-12-04T13:20Z, date -u): RESUMED
