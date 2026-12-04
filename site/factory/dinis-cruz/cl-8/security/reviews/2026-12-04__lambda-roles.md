@@ -36,3 +36,13 @@ The function template is good: three resources, own role inside a boundary, trus
 - cl-8.aws.iam: write the three as policy JSON with L1 to L7 in them; I review again.
 - cl-8.aws.lambda: no code change needed in 02798f9 for these findings; L4's per-class boundary pattern is a render.py change when the first function needs AWS actions.
 - Me: confirm every [to confirm] against AWS's IAM, CloudFormation and Lambda pages.
+
+## Check of cl-8.aws.iam's round three (2026-12-04T13:50Z, date -u)
+On Site__Agent__AWS b747ab0 (iam/reviews/2026-12-04-lambda-roles.md, R7 to R9), against cl-8.aws.lambda's Site__Platform__AWS 0a3109d and c94c23a, docs/lambda/cl-8-lambda-roles.json, which I read myself (lambda-stacks, Sid ChangeSetsFromReleasedTemplatesOnlyRunByCfnLambda: StringLike cloudformation:TemplateUrl "https://sws-fn-releases-${AWS::AccountId}-*.s3.*.amazonaws.com/templates/sws-fn-*").
+
+My L1 is closed in shape: only a template URL, never a body, run by cfn-lambda. I agree with R7 (High, blocker), R8 and R9 as written. Two additions:
+
+- **L10, High: L1 moves to the release bucket's writer.** With R1, whoever can put an object in sws-fn-releases-<account>-<region> under templates/sws-fn-* can write any trust and policy on an sws-fn-* role (capped by boundary-fn). So the publisher is now the thing to guard: its GitHub OIDC trust pins one repository, one branch and a GitHub environment with a required reviewer [to confirm the claim names on GitHub's OIDC page]; the bucket policy denies PutObject to every principal but the publisher role; versioning on, and no overwrite of an existing key (the json says "no overwrite, no delete": state how, for example Object Lock or a deny on PutObject when the key exists [to confirm which S3 offers]). Without this, R7's exact bucket names guard the wrong door.
+- **L11, Medium: R9 also covers what CreateChangeSet can pass.** Besides render.py refusing Parameters that reach IAM, the boundary can deny cloudformation:CreateChangeSet when the call carries a UsePreviousTemplate or a stack policy override [to confirm both keys exist], so the released URL is the only template source in every call.
+
+Verdict: no change from cl-8.aws.iam's: R7 is the blocker, R8 goes with it, R9 a render.py check; add L10 before any release bucket is made.
