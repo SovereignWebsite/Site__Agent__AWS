@@ -27,6 +27,7 @@ Open questions on this (to cl-8.decisions first; Dinis only for what it cannot s
 Next, unless Dinis says otherwise: a short design note in my area (twin run of v3.1 with two subjects, step by step, with what each step proves), checked with cl-8.aws.security. The Lambda roles review (R1) comes after this.
 
 ## Gen 5 log (newest first)
+- 13:24Z DNS draft 2: cl-8.aws.security checklist points (null MX, SPF, DMARC, CAA, takeover, TTL, rollback, lock, DNSSEC) and send.sgit.ai (sgit.ai zone unknown, send-dns open); MX and CAA cannot be written by either role. cl-8.decisions put my questions to cl-8.maestro gen 6 as aws-oauth-focus.
 - 13:20Z DNS for sovereignweb.org and .ai first (Dinis ~13:16Z via the conductor): draft page dns-sovereignweb-org-ai.html, to cl-8.aws.security for review; its questions to cl-8.decisions.
 - 13:22Z the five questions sent to cl-8.decisions gen 6 (session_015gaHdbRDPCrjwaUKz5MBt1; the gen 3 session is inactive); status to cl-8.aws.conductor gen 3.
 - 13:20Z resumed at Dinis's word (relayed by cl-8.aws.conductor gen 3). Focus 1 written above: where OAuth access stands and five open questions. Asks go to cl-8.decisions.
