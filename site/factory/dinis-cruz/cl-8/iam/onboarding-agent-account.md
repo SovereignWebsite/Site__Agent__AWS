@@ -137,3 +137,22 @@ Shape right; sections 3 and 6b right with these fixes. They override 6b and 6c w
 9. **G9:** AgentSub is never added to sws-aws-platform-read.
 10. **G3b (round 4, cdf4bfa):** CloudTrail names Lambda calls with a version suffix (UpdateFunctionCode20150331v2, PublishVersion20150331 [to confirm]), so both rules match them by prefix. Check one mail per event in the twin or at the first deploy. With this, security holds agent-access.yaml and agent-alarm-eu-west-2.yaml ready for Dinis via cl-8.decisions; writes wait on A3.
 11. **G7, settled by cl-8.aws.lambda (ac418d8, 5b):** templates/ holds only the current and previous release, keys templates/sws-send-<stack>/<version>.yml, never overwritten; older ones move to archive/, outside the pin. And a deny on any TemplateUrl with a query string or fragment (a ?versionId= could reach an older version of the same key [to confirm]) or under archive/.
+
+## 9. First zone: factory.sovereignweb.site (Dinis, in this session, ~16:00 UTC)
+
+His words: "yes zip for SG/Send is what we are using on the main one; but lets start with allowing my current account to set up this zone factory.sovereignweb.site". So send-packaging is zip (code signing applies, A2), and the first zone is factory.sovereignweb.site.
+
+Public lookup, dns.google, ~16:00 UTC: factory.sovereignweb.site does not exist (NXDOMAIN), answered by the sovereignweb.site zone (SOA ns-707.awsdns-24.net). Nothing to move or break.
+
+A subdomain zone takes two things: the zone itself, and an NS record for factory.sovereignweb.site in the parent zone sovereignweb.site, pointing at the new zone's four name servers.
+
+Why the agent account does not make these two itself:
+1. route53:CreateHostedZone takes no zone name in IAM [to confirm on AWS's Route 53 actions page], so a role that may make factory.sovereignweb.site may make any zone.
+2. The NS record goes in sovereignweb.site, the zone that holds the sign-in origin aws.platform.sovereignweb.site. A role that may write NS there could delegate any name in it, the sign-in origin included (D1, D3, F1's G1).
+
+So, smallest path:
+1. **Dinis, with the main account, on the site (Stacks and DNS tab), possible today under v2.2:** one plan to create the public zone factory.sovereignweb.site (the change role's dns-zones allows CreateHostedZone), then one plan to add, in sovereignweb.site, NS factory.sovereignweb.site with the four name servers the new zone lists (the change role allows NS). Route 53 charges a small monthly fee per zone: this is spend.
+2. **The agent account then writes inside factory.sovereignweb.site only:** its zone ARN is the one entry in agent-access.yaml's AgentZoneArns. A and CNAME, CREATE and UPSERT, the underscore and protected-name denies as before. It never holds CreateHostedZone or NS anywhere.
+3. **Note for the Factory:** the IaC requests include a site labelled "factory" (requests/2026-11-20__factory). If a request ever plans a CNAME factory.sovereignweb.site in the parent zone, Route 53 refuses it beside the NS delegation. cl-8.factory to know.
+
+What still stands between this and the agent account writing: the agent-access stack (Dinis, console, after cl-8.decisions records his yes), the site listing the agent roles (aws-platform-push), and A3.
