@@ -50,3 +50,4 @@ Key fix, step by step:
 - 02:09Z review of the Lambda roles (lambda-stacks, cfn-lambda, boundary-fn) written: reviews/2026-12-04-lambda-roles.md; asked by the conductor for cl-8.aws.lambda; sent to cl-8.aws.security and cl-8.aws.lambda.
 - 02:10Z security's Lambda-role review (dcc9281) folded into mine: trust of sws-fn roles cannot be bounded by IAM (pin the template), named Lambda actions, tags are not proof.
 - 02:10Z add_repo push for Site__Platform__AWS refused a third time (word for word in the refusal section); told the conductor.
+- 02:11Z the conductor instructed the push attach again (Dinis ~02:12 UTC in its session); my 02:11 attempt already followed his words and was refused, so I did not repeat it; the conductor takes it to cl-8.decisions. Account suffixes .a/.b/.c retired: agents are named by account (cl-N).
