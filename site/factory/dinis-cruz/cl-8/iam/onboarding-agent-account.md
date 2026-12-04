@@ -123,3 +123,15 @@ Shape right; sections 3 and 6b right with these fixes. They override 6b and 6c w
 5. **A5:** AgentSub is its own parameter, must differ from DailySub, ChangeSub and AdminSub (a template rule), and is never trusted on the admin client.
 6. **A6:** a revoke step (remove AgentSub from the stack; the site's "Forget this device" and Google sign-out for the account), and the EventBridge alarm also on ExecuteChangeSet and UpdateFunctionCode, not only DNS changes.
 7. **A7:** NS and SOA are denied in the new sovereignweb.ai zone as in every other.
+
+## 8. cl-8.aws.security gen 3 on agent-access.yaml draft 1 (round 3, f2efc84), taken in as draft 2
+
+1. **G1 (High):** the DNS deny now covers every underscore name ("_*" and "*._*"): a CNAME _<hash>.<name> to acm-validations.aws would validate a certificate in another AWS account.
+2. **G2 (High), for cl-8.aws.lambda's templates:** TemplateUrl pins the template, not its parameters. The sws-send-* templates take no parameter for origins, CORS, code location or domain names (or only AllowedValues), with a twin test that a change set cannot widen them.
+3. **G3 (High):** agent-alarm-eu-west-2.yaml (new, draft 1) mails every CreateChangeSet, ExecuteChangeSet, DeleteChangeSet, UpdateFunctionCode and PublishVersion by the deploy role in eu-west-2; made before send-deploy is first used. The us-east-1 rule lists UpdateFunctionCode and PublishVersion too.
+4. **G4:** both topic policies allow sns:Publish only with aws:SourceArn of their own rule.
+5. **G5:** no Lambda read for the agent (ListFunctions and GetFunctionConfiguration return environment variables); GetFunctionConfiguration dropped from send-deploy too.
+6. **G6:** the sovereignweb.site apex is in the DNS deny.
+7. **G7, open:** any older release in the bucket can be run again. To design with cl-8.aws.lambda: the release bucket keeps only the current and previous version under templates/, or the template carries its version and the change set is checked against a pointer only the release workflow writes.
+8. **G8:** MaxSessionDuration cannot go below 3600; the site asks for 900 seconds with DurationSeconds.
+9. **G9:** AgentSub is never added to sws-aws-platform-read.

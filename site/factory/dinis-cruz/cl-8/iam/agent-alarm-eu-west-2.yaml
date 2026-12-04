@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  DRAFT 1, design only, not applied. sws-aws-platform-agent-alarm in eu-west-2: mails the owner on every
+  SG/Send change the agent's deploy role makes in eu-west-2 (cl-8.aws.security G3, f2efc84). Made by the owner
+  in the console in eu-west-2, before sws-aws-platform-agent-send-deploy is first used. By cl-8.aws.iam@dinis gen 6.
+
+Parameters:
+  AlarmEmail:
+    Type: String
+    Description: Where each agent change is mailed (an inbox the agent account cannot read; A6)
+    AllowedPattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+
+Rules:
+  InEuWest2:
+    Assertions:
+      - Assert: { "Fn::Equals": [ { "Ref": "AWS::Region" }, "eu-west-2" ] }
+        AssertDescription: make this stack in eu-west-2, where the SG/Send stacks and functions are
+
+Resources:
+  Topic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: sws-aws-platform-agent-changes
+      Subscription:
+        - Protocol: email
+          Endpoint: { "Ref": "AlarmEmail" }
+
+  Rule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: sws-aws-platform-agent-changes
+      Description: Mail the owner on every change the agent's deploy role makes in eu-west-2
+      EventPattern:
+        detail-type: ["AWS API Call via CloudTrail"]
+        detail:
+          eventName: [CreateChangeSet, ExecuteChangeSet, DeleteChangeSet, UpdateFunctionCode, PublishVersion]
+          userIdentity:
+            sessionContext:
+              sessionIssuer:
+                userName: [sws-aws-platform-agent-send-deploy]
+      Targets:
+        - Id: mail
+          Arn: { "Ref": "Topic" }
+
+  TopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [ { "Ref": "Topic" } ]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: events.amazonaws.com }
+            Action: sns:Publish
+            Resource: { "Ref": "Topic" }
+            Condition:
+              ArnEquals: { "aws:SourceArn": { "Fn::GetAtt": [Rule, Arn] } }

@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  DRAFT 1, design only, not applied. sws-aws-platform-agent: the agent Google account's access on
+  DRAFT 2 (cl-8.aws.security G1 to G9, f2efc84), design only, not applied. Sessions are asked for with DurationSeconds 900; MaxSessionDuration cannot go below 3600 (G8). AgentSub is never added to sws-aws-platform-read (G9). sws-aws-platform-agent: the agent Google account's access on
   aws.platform.sovereignweb.site, beside template v2.2 (which is live, Dinis 4 Dec 2026). Three roles, each
   trusting only the agent account on the site's everyday client: agent-read (reads, no S3 contents, no IAM),
   agent-dns (A and CNAME in named zones), agent-send-deploy (SG/Send change sets in eu-west-2 and us-east-1).
@@ -59,7 +59,7 @@ Resources:
     Type: AWS::IAM::Role
     Properties:
       RoleName: sws-aws-platform-agent-read
-      Description: The agent account's reads; no S3 contents, no IAM, no billing, no logs, no code download
+      Description: The agent account's reads; no S3 contents, no IAM, no billing, no logs, no Lambda (its reads return environment variables, G5)
       MaxSessionDuration: 3600
       AssumeRolePolicyDocument:
         Version: "2012-10-17"
@@ -79,10 +79,6 @@ Resources:
               - Sid: Dns
                 Effect: Allow
                 Action: [route53:ListHostedZones, route53:GetHostedZone, route53:ListResourceRecordSets, route53:GetChange]
-                Resource: "*"
-              - Sid: FunctionsListOnly
-                Effect: Allow
-                Action: [lambda:ListFunctions]
                 Resource: "*"
               - Sid: EdgeAndCertificates
                 Effect: Allow
@@ -149,9 +145,9 @@ Resources:
                       - "*.roles.aws.platform.sovereignweb.site"
                       - aws.agents.sovereignweb.site
                       - "*.aws.agents.sovereignweb.site"
-                      - "_acme-challenge.*"
-                      - "_github-pages-challenge-*"
-                      - "_dmarc.*"
+                      - "_*"
+                      - "*._*"
+                      - sovereignweb.site
                       - "*${*}*"
                       - "*\\052*"
               - Sid: NeverWithoutNames
@@ -220,7 +216,7 @@ Resources:
                   StringEquals: { "iam:PassedToService": cloudformation.amazonaws.com }
               - Sid: CodeOfTheTwoFunctions
                 Effect: Allow
-                Action: [lambda:UpdateFunctionCode, lambda:PublishVersion, lambda:GetFunctionConfiguration]
+                Action: [lambda:UpdateFunctionCode, lambda:PublishVersion]
                 Resource: { "Ref": "SendFunctionArns" }
               - Sid: InvalidateTheOneDistribution
                 Effect: Allow
@@ -270,16 +266,18 @@ Resources:
             Principal: { Service: events.amazonaws.com }
             Action: sns:Publish
             Resource: { "Ref": "AgentChangeTopic" }
+            Condition:
+              ArnEquals: { "aws:SourceArn": { "Fn::GetAtt": [AgentChangeRule, Arn] } }
 
   AgentChangeRule:
     Type: AWS::Events::Rule
     Properties:
       Name: sws-aws-platform-agent-changes
-      Description: Mail the owner on every change an agent role makes that CloudTrail sees in us-east-1 (A6); eu-west-2 needs its own rule
+      Description: Mail the owner on every change an agent role makes in us-east-1 (A6); agent-alarm-eu-west-2.yaml covers eu-west-2 and is made before send-deploy is used (G3)
       EventPattern:
         detail-type: ["AWS API Call via CloudTrail"]
         detail:
-          eventName: [ChangeResourceRecordSets, ExecuteChangeSet, CreateChangeSet, CreateInvalidation]
+          eventName: [ChangeResourceRecordSets, CreateChangeSet, ExecuteChangeSet, CreateInvalidation, UpdateFunctionCode, PublishVersion]
           userIdentity:
             sessionContext:
               sessionIssuer:
