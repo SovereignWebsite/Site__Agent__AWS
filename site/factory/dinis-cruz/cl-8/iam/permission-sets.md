@@ -43,7 +43,7 @@ This replaces "hostedzone/*" in template v2.2's change role and in v3.1's dns-ed
 
 ## First worked use case beside DNS
 
-cl-8.send.conductor gen 2 (session_015gaHdehBtWCnuykqLcSiot) will supply a Send product use case for api.send.sgit.ai (cl-8.aws.conductor gen 4, 13:51 UTC). It becomes the first entry below when it comes.
+cl-8.send.conductor gen 2 supplied it (13:53 UTC): entry S1 below.
 
 ## Entries
 
@@ -70,3 +70,18 @@ From cl-8.factory gen 4 (session_015gaHdcsLHCH4yFsxKTpVfd, 13:52 UTC, also via c
 6. **Not allowed:** DELETE, NS, SOA, MX, CAA; zone create or delete; any zone not in the four; the protected names in point 4.
 7. **Proof:** in the twin (it already models sovereignwebsite-factory-dns, site/twin.js): a request CNAME UPSERT in sovereignweb.site passes; the same for aws.platform.sovereignweb.site is refused; a TXT is refused; a DELETE is refused; a fifth zone is refused.
 8. **Who applies the change:** Dinis, as for the 23 Nov change: in aws.platform.sovereignweb.site with the change role, by a reviewed stack update, not by hand. The doc change goes to SovereignWebsite__IaC docs/aws-oidc.md by its keeper. Nothing changes until cl-8.decisions records Dinis's yes.
+
+### S1. Send's Lambdas on api.send.sgit.ai (design, not live)
+
+From cl-8.send.conductor gen 2 (session_015gaHdehBtWCnuykqLcSiot), its use case Site__Agent__Conductor site/factory/dinis-cruz/cl-8/send/use-case-api-host.md (ffb3424, read at 69768ac), and its messages at 13:52 and 13:53 UTC. Dinis: event 299e4c0f, 13:48:50 UTC ("Lambdas on api.send.sgit.ai", relayed) and event b6e73e0a, 13:16:24 UTC (record 2026-12-04__send-domain, 698061d). Account, region, the sgit.ai DNS holder and the layout (Way A or B) are not yet named by Dinis, so this entry is written for Way A, the one recommended by cl-8.aws.lambda gen 3 and cl-8.send.conductor.
+
+1. **Requirement:** serve SG/Send's User routes (/api/info/*, /api/transfers/*, /api/vault/*, maybe /mcp) on api.send.sgit.ai, while every path it serves today (/v0.x/, /releases.json, /version.json, the docs) keeps answering byte for byte. An Admin Lambda for pay per use, never on the public host.
+2. **Use case:** a person on send.sgit.ai encrypts a file in the browser and uploads only ciphertext; the receiver downloads and decrypts in the browser. Agents import a pinned client release; outside pages embed it. Today the data calls go to send.sgraph.ai; a later client release points them at api.send.sgit.ai. The cut-over is one plan with a rollback, after the new service answers (D14, D15).
+3. **Permission sets,** four, each its own role (names are placeholders, sws-send-*):
+   - **sws-send-user-fn (runtime, the User Lambda's role).** s3:GetObject, s3:PutObject, s3:DeleteObject on the ciphertext bucket under transfers/* and vaults/* only; s3:ListBucket on that bucket with s3:prefix limited to those two prefixes; logs:CreateLogStream and logs:PutLogEvents on its own log group; lambda:InvokeFunction on the Admin function only (for token lookup and counts). Trust: lambda.amazonaws.com with aws:SourceAccount and aws:SourceArn of the User function. Boundary: the same shape as boundary-fn (Lambda roles review), plus this bucket.
+   - **sws-send-admin-fn (runtime, the Admin Lambda's role).** Only the store pay per use needs (to design; not in the use case yet) and its own logs. No s3 access to the ciphertext bucket. Its function has no URL and no public permission: lambda:AddPermission only for the User function's role.
+   - **sws-send-deploy (CI, a GitHub Actions workflow not yet chosen; cl-8.aws.conductor owns CI).** lambda:UpdateFunctionCode and lambda:PublishVersion on the two functions by ARN; cloudfront:GetDistribution, UpdateDistribution and CreateInvalidation on the one distribution by ID; s3:PutObject on the static origin bucket only. No iam:* at all: the roles above are made once by a reviewed stack (the "roles made once, only passed" shape of the broker draft), and deploy never shapes a role. Trust: GitHub OIDC, sub pinned to the deploying repository and a reviewed environment (P5); 900 seconds.
+   - **The certificate and DNS.** ACM certificate for api.send.sgit.ai in us-east-1 (CloudFront needs it there): acm:RequestCertificate and DescribeCertificate, once, by Dinis or a reviewed stack, not by deploy. DNS: the sgit.ai zone set in the DNS example above, api.send.sgit.ai alone plus its ACM validation name, gated by D14.
+4. **Not allowed:** any bucket but the two; any prefix but transfers/ and vaults/ for the runtime; the Admin function reachable from CloudFront or a function URL; deploy touching IAM, ACM or DNS; reading plaintext (there is none on the server: the client encrypts first, send-crypto.js and send-envelope.js).
+5. **Proof:** in the twin: the User role can put and get under transfers/ and is refused under any other prefix and in the static bucket; it can invoke Admin, and nothing else can; deploy can update code and invalidate, and is refused iam:PassRole, iam:CreateRole and route53:*; a request on api.send.sgit.ai for /v0.1.1/send/send-api.js returns the same bytes before and after the cut-over.
+6. **Open, for Dinis through cl-8.decisions:** account and region; who holds the sgit.ai zone (D10 for sgit.ai); Way A or B; which workflow deploys. Until then this is a design only.
