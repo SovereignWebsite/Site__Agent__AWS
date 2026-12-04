@@ -13,21 +13,30 @@ Ready for Dinis's conversation on user management on Google OAuth on AWS. First 
 
 Answer D1 as a map:
 ```
- Google sign-in ──> page ──> STS AssumeRoleWithWebIdentity ──> IAM trust check ──> 1 h keys
-                                                                   |
- NOW (IAM only)                                                    v
-   teammate signs in once ─> admin PROPOSES change set ─> 2nd identity APPLIES ─> trust lists sub
-   limits: adding = admin power (split propose/apply); trust size ~ few dozen subs [to confirm]
+NOW: IAM only
+ teammate signs in once
+   |
+ admin proposes
+ (change set)
+   |
+ 2nd identity applies
+   |
+ trust lists their ID
+ (few dozen per role)
 
- LATER (broker = our Cognito)
-   page ─> broker (Lambda, own stack + boundary) ─> checks token + rules ─> sts:AssumeRole(SourceIdentity)
-   builds: cl-8.aws.lambda | IAM: cl-8.aws.iam | review: cl-8.aws.security | lands: aws.a | Approve: Dinis
+LATER: broker
+ page
+   |
+ broker Lambda
+ (checks token, rules)
+   |
+ AssumeRole as person
 
- ALTERNATIVES
-   Cognito identity pools ......... AWS runs it; role rules on claims [to confirm for Google]
-   IAM Identity Center + Workspace  needs Google Workspace
-   IAM SAML + Workspace ........... needs Google Workspace
-   GitHub OIDC .................... automation only, not people
+OTHER OPTIONS
+ - Cognito id pools
+ - Identity Center
+   (needs Workspace)
+ - SAML (Workspace)
 ```
 
 ## Questions to Dinis (asked in my session, 2026-12-03 ~15:32 UTC; no answer yet)
