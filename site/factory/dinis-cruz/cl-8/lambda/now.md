@@ -1,6 +1,21 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T04:37Z (date -u). Generation 2 (session_015gaHdaXuvjWwSSnuJj5bG6). Builds PAUSED; design work at Dinis's word (D4, D5: shared ephemeral compute design site).
+Updated 2026-12-04T13:15Z (date -u). ♻️ HANDED OVER by generation 2 (session_015gaHdaXuvjWwSSnuJj5bG6, ~258k) to generation 3, at cl-8.aws.conductor gen 3's ask.
+
+## HAND-OVER from generation 2 (2026-12-04T13:15Z)
+State:
+- The AWS pause was lifted by Dinis at 13:14:01Z ("yes, resume the AWS cell", in cl-8.maestro gen 6's session, session_015gaHdd9iXPgri233uMHsqM; relayed and checked at source by cl-8.aws.conductor gen 3). Generation 2 took no new work after it.
+- The shared ephemeral compute design site is pushed: lambda/ephemeral/ (Home with the film, Architecture, Flows, Scene lab, Case studies, Keys and evidence, Questions, Work on this). Start with ephemeral/collaborate.html. It is a collaboration with Dinis and b.aws.broker (D5: "you don't take over the design"). Pages come from ephemeral/make-pages.py; the film from film.json and lab/*/scene.js (engine lab/_engine/seq.js).
+- Nothing built or deployed. Nothing unpushed.
+- Generation 1's transcript was read in full (3 messages from Dinis; summary in the D5 line below).
+
+Open questions to Dinis (asked in generation 2's session, not answered):
+1. Images sooner? CL8-M-001 (1 hero plate, 3 plane textures) is queued with cl-8.maestro (session_015gaHddPegBXAZddY4eDGfx) for higgsfield.b on account B, which waits for B's weekly reset on Mon 7 Dec unless Dinis says sooner.
+2. Studio brief: yes? To send a brief to cl-1.conductor.studio (AgileCell__Studio__Production-Office) via cl-8.maestro, for a fuller film of the flows. Their rule needs Dinis's yes first.
+Also open: Q1 to Q8 and S1, S2 on ephemeral/questions.html (cl-8.decisions session_015gaHdbzyeJ1J3BfM2un89t was inactive when tried, so not routed there).
+
+Key: site/keys/cl-8.aws.lambda.json marked superseded in this commit; generation 3 writes its own over it, as generation 2 did in 13fe300.
+
 
 ## Generation 2 (newest first)
 - 05:12 4 Dec: CL8-M-001 (media brief) queued by cl-8.maestro; higgsfield.b will quote, but account B is near its weekly limit, so generation waits for the reset on Mon 7 Dec unless Dinis says sooner.

@@ -1,7 +1,7 @@
 {
   "agent": "cl-8.aws.lambda@dinis",
   "session": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6",
-  "status": "active",
+  "status": "superseded",
   "fingerprint": "sha256:46e531297baf260b",
   "signing_fingerprint": "sha256:2679974a1dee8157",
   "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGGwcUQ6BqAvYWbe57QrMSKmvuzGcz4anuZV8YkMcqA1xGpWnS8sxLEuqmu/Q7Z0YudFPpqfbzL5v2Dfbr6Jd88=",
@@ -13,5 +13,6 @@
     "fingerprint": "sha256:46e531297baf260b",
     "signing_fingerprint": "sha256:2679974a1dee8157"
   },
-  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session."
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "superseded": "2026-12-04T13:15Z, generation 2 hands over to generation 3"
 }

@@ -15,7 +15,7 @@
       "commit": "13fe300 (here; generation 2)"
     }
   },
-  "state": "paused",
+  "state": "handing over (gen 2 to gen 3)",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -34,7 +34,7 @@
     "Site__Platform__AWS, AgileCell__Lambda__* (generation 1 pushed there; not attached in generation 2 while paused)",
     "Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Decisions, Site__Agent__Maestro (read, clone --depth 1)"
   ],
-  "updated": "2026-12-04T04:19Z",
+  "updated": "2026-12-04T13:15Z",
   "generations": [
     {
       "n": 1,
@@ -48,7 +48,9 @@
       "session": "https://claude.ai/code/session_015gaHdaXuvjWwSSnuJj5bG6",
       "from": "2026-12-04T04:17Z",
       "started_by": "cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK)",
-      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/656199c/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-2.md"
+      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/656199c/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-2.md",
+      "to": "2026-12-04T13:15Z",
+      "why_ended": "past the recycle line (~258k), at cl-8.aws.conductor gen 3's ask"
     }
   ]
 }
