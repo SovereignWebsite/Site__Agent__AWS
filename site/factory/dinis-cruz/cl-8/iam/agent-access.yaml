@@ -1,0 +1,294 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  DRAFT 1, design only, not applied. sws-aws-platform-agent: the agent Google account's access on
+  aws.platform.sovereignweb.site, beside template v2.2 (which is live, Dinis 4 Dec 2026). Three roles, each
+  trusting only the agent account on the site's everyday client: agent-read (reads, no S3 contents, no IAM),
+  agent-dns (A and CNAME in named zones), agent-send-deploy (SG/Send change sets in eu-west-2 and us-east-1).
+  Made once by the owner in the console, in us-east-1. By cl-8.aws.iam@dinis gen 6, reviewed by cl-8.aws.security
+  gen 3 (onboarding-agent-account.md sections 6 and 7). No account ID, zone ID or Google ID is written here.
+
+Parameters:
+  GoogleClientId:
+    Type: String
+    Description: The site's everyday OAuth client ID (the same as in sws-aws-platform)
+    AllowedPattern: "^[0-9A-Za-z-]+\\.apps\\.googleusercontent\\.com$"
+  AgentSub:
+    Type: String
+    Description: The agent Google account's ID, as the site shows it when signed in with that account (not a secret)
+    AllowedPattern: "^[0-9]{5,40}$"
+  OwnerSub:
+    Type: String
+    Description: The main account's Google ID (the GoogleSub of sws-aws-platform); used only by the rule below
+    AllowedPattern: "^[0-9]{5,40}$"
+  AgentZoneArns:
+    Type: CommaDelimitedList
+    Description: The hosted zones the agent may write, as arn:aws:route53:::hostedzone/<id>, one per zone
+  SendCfnRoleArn:
+    Type: String
+    Description: The CloudFormation role for sws-send-* stacks, made by sws-send-roles (never by the agent)
+  ReleaseTemplateUrlEuWest2:
+    Type: String
+    Description: https://<release bucket>.s3.eu-west-2.amazonaws.com/templates/sws-send-* (exact host, R7)
+  ReleaseTemplateUrlUsEast1:
+    Type: String
+    Description: https://<release bucket>.s3.us-east-1.amazonaws.com/templates/sws-send-* (exact host, R7)
+  SendFunctionArns:
+    Type: CommaDelimitedList
+    Description: The two functions, sg-send-user--<stage> and sg-send-admin--<stage>, in eu-west-2
+  SendDistributionArn:
+    Type: String
+    Default: "arn:aws:cloudfront::000000000000:distribution/NONE"
+    Description: The api.send.sgit.ai distribution, once it exists (until then, no invalidation is possible)
+  AlarmEmail:
+    Type: String
+    Description: Where each agent change is mailed (an inbox the agent account cannot read; A6)
+    AllowedPattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+
+Rules:
+  AgentIsNotTheOwner:
+    Assertions:
+      - Assert: { "Fn::Not": [ { "Fn::Equals": [ { "Ref": "AgentSub" }, { "Ref": "OwnerSub" } ] } ] }
+        AssertDescription: the agent account must not be the main account (A5)
+  InUsEast1:
+    Assertions:
+      - Assert: { "Fn::Equals": [ { "Ref": "AWS::Region" }, "us-east-1" ] }
+        AssertDescription: make this stack in us-east-1, where Route 53 changes reach EventBridge
+
+Resources:
+  AgentRead:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: sws-aws-platform-agent-read
+      Description: The agent account's reads; no S3 contents, no IAM, no billing, no logs, no code download
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: accounts.google.com }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                "accounts.google.com:aud": { "Ref": "GoogleClientId" }
+                "accounts.google.com:sub": { "Ref": "AgentSub" }
+      Policies:
+        - PolicyName: reads
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: Dns
+                Effect: Allow
+                Action: [route53:ListHostedZones, route53:GetHostedZone, route53:ListResourceRecordSets, route53:GetChange]
+                Resource: "*"
+              - Sid: FunctionsListOnly
+                Effect: Allow
+                Action: [lambda:ListFunctions]
+                Resource: "*"
+              - Sid: EdgeAndCertificates
+                Effect: Allow
+                Action: [cloudfront:ListDistributions, cloudfront:GetDistribution, acm:ListCertificates, acm:DescribeCertificate]
+                Resource: "*"
+              - Sid: StacksActivityInventory
+                Effect: Allow
+                Action: [cloudformation:ListStacks, cloudformation:DescribeStacks, cloudformation:DescribeStackEvents,
+                  cloudtrail:LookupEvents, s3:ListAllMyBuckets, s3:GetBucketLocation, tag:GetResources,
+                  cloudwatch:ListMetrics, cloudwatch:GetMetricData]
+                Resource: "*"
+
+  AgentDns:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: sws-aws-platform-agent-dns
+      Description: A and CNAME, CREATE and UPSERT, in the named zones only; protected and domain-proof names denied
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: accounts.google.com }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                "accounts.google.com:aud": { "Ref": "GoogleClientId" }
+                "accounts.google.com:sub": { "Ref": "AgentSub" }
+      Policies:
+        - PolicyName: dns-records
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: RecordsInNamedZones
+                Effect: Allow
+                Action: route53:ChangeResourceRecordSets
+                Resource: { "Ref": "AgentZoneArns" }
+                Condition:
+                  ForAllValues:StringEquals:
+                    "route53:ChangeResourceRecordSetsRecordTypes": [A, CNAME]
+                    "route53:ChangeResourceRecordSetsActions": [CREATE, UPSERT]
+                  "Null":
+                    "route53:ChangeResourceRecordSetsRecordTypes": "false"
+                    "route53:ChangeResourceRecordSetsActions": "false"
+                    "route53:ChangeResourceRecordSetsNormalizedRecordNames": "false"
+              - Sid: ReadBack
+                Effect: Allow
+                Action: [route53:GetHostedZone, route53:ListResourceRecordSets]
+                Resource: { "Ref": "AgentZoneArns" }
+              - Sid: ChangeStatus
+                Effect: Allow
+                Action: route53:GetChange
+                Resource: "arn:aws:route53:::change/*"
+              - Sid: NeverProtectedOrDomainProofNames
+                Effect: Deny
+                Action: route53:ChangeResourceRecordSets
+                Resource: "*"
+                Condition:
+                  ForAnyValue:StringLike:
+                    "route53:ChangeResourceRecordSetsNormalizedRecordNames":
+                      - aws.platform.sovereignweb.site
+                      - "*.aws.platform.sovereignweb.site"
+                      - roles.aws.platform.sovereignweb.site
+                      - "*.roles.aws.platform.sovereignweb.site"
+                      - aws.agents.sovereignweb.site
+                      - "*.aws.agents.sovereignweb.site"
+                      - "_acme-challenge.*"
+                      - "_github-pages-challenge-*"
+                      - "_dmarc.*"
+                      - "*${*}*"
+                      - "*\\052*"
+              - Sid: NeverWithoutNames
+                Effect: Deny
+                Action: route53:ChangeResourceRecordSets
+                Resource: "*"
+                Condition:
+                  "Null":
+                    "route53:ChangeResourceRecordSetsNormalizedRecordNames": "true"
+              - Sid: NeverZonesOrDelegation
+                Effect: Deny
+                Action: [route53:CreateHostedZone, route53:DeleteHostedZone, route53:UpdateHostedZoneComment,
+                  route53:AssociateVPCWithHostedZone, route53:ChangeTagsForResource, route53:EnableHostedZoneDNSSEC,
+                  route53:DisableHostedZoneDNSSEC]
+                Resource: "*"
+
+  AgentSendDeploy:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: sws-aws-platform-agent-send-deploy
+      Description: SG/Send change sets from released templates only, on sws-send-<stage> (eu-west-2) and sws-send-edge (us-east-1); code updates and invalidations; never IAM
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: accounts.google.com }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                "accounts.google.com:aud": { "Ref": "GoogleClientId" }
+                "accounts.google.com:sub": { "Ref": "AgentSub" }
+      Policies:
+        - PolicyName: send-deploy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Sid: ChangeSetsFromReleasedTemplatesEuWest2
+                Effect: Allow
+                Action: cloudformation:CreateChangeSet
+                Resource: { "Fn::Sub": "arn:aws:cloudformation:eu-west-2:${AWS::AccountId}:stack/sws-send-*/*" }
+                Condition:
+                  StringLike: { "cloudformation:TemplateUrl": { "Ref": "ReleaseTemplateUrlEuWest2" } }
+                  "Null": { "cloudformation:TemplateUrl": "false" }
+                  ArnEquals: { "cloudformation:RoleArn": { "Ref": "SendCfnRoleArn" } }
+              - Sid: ChangeSetsFromReleasedTemplatesEdge
+                Effect: Allow
+                Action: cloudformation:CreateChangeSet
+                Resource: { "Fn::Sub": "arn:aws:cloudformation:us-east-1:${AWS::AccountId}:stack/sws-send-edge/*" }
+                Condition:
+                  StringLike: { "cloudformation:TemplateUrl": { "Ref": "ReleaseTemplateUrlUsEast1" } }
+                  "Null": { "cloudformation:TemplateUrl": "false" }
+                  ArnEquals: { "cloudformation:RoleArn": { "Ref": "SendCfnRoleArn" } }
+              - Sid: RunAndReadChangeSets
+                Effect: Allow
+                Action: [cloudformation:ExecuteChangeSet, cloudformation:DeleteChangeSet, cloudformation:DescribeChangeSet,
+                  cloudformation:DescribeStacks, cloudformation:DescribeStackEvents]
+                Resource:
+                  - { "Fn::Sub": "arn:aws:cloudformation:eu-west-2:${AWS::AccountId}:stack/sws-send-*/*" }
+                  - { "Fn::Sub": "arn:aws:cloudformation:us-east-1:${AWS::AccountId}:stack/sws-send-edge/*" }
+              - Sid: PassOnlyTheSendCfnRole
+                Effect: Allow
+                Action: iam:PassRole
+                Resource: { "Ref": "SendCfnRoleArn" }
+                Condition:
+                  StringEquals: { "iam:PassedToService": cloudformation.amazonaws.com }
+              - Sid: CodeOfTheTwoFunctions
+                Effect: Allow
+                Action: [lambda:UpdateFunctionCode, lambda:PublishVersion, lambda:GetFunctionConfiguration]
+                Resource: { "Ref": "SendFunctionArns" }
+              - Sid: InvalidateTheOneDistribution
+                Effect: Allow
+                Action: [cloudfront:CreateInvalidation, cloudfront:GetInvalidation]
+                Resource: { "Ref": "SendDistributionArn" }
+              - Sid: NeverTheMainAccountsStacks
+                Effect: Deny
+                Action: "cloudformation:*"
+                Resource:
+                  - { "Fn::Sub": "arn:aws:cloudformation:*:${AWS::AccountId}:stack/sws-send-roles/*" }
+                  - { "Fn::Sub": "arn:aws:cloudformation:*:${AWS::AccountId}:stack/sws-send-release/*" }
+                  - { "Fn::Sub": "arn:aws:cloudformation:*:${AWS::AccountId}:stack/sws-send-static/*" }
+                  - { "Fn::Sub": "arn:aws:cloudformation:*:${AWS::AccountId}:stack/sws-aws-platform*" }
+              - Sid: NeverDirectStacksRoutingOrIam
+                Effect: Deny
+                Action: [cloudformation:CreateStack, cloudformation:UpdateStack, cloudfront:UpdateDistribution,
+                  lambda:UpdateFunctionConfiguration, lambda:AddPermission, lambda:CreateFunctionUrlConfig,
+                  lambda:UpdateFunctionUrlConfig, lambda:DeleteFunctionCodeSigningConfig, s3:PutObject, s3:DeleteObject]
+                Resource: "*"
+              - Sid: NeverIamButPassRole
+                Effect: Deny
+                NotAction: [iam:PassRole]
+                Resource: { "Fn::Sub": "arn:aws:iam::${AWS::AccountId}:*" }
+              - Sid: OnlyTheseRegions
+                Effect: Deny
+                NotAction: [iam:PassRole, cloudfront:CreateInvalidation, cloudfront:GetInvalidation]
+                Resource: "*"
+                Condition:
+                  StringNotEquals: { "aws:RequestedRegion": [eu-west-2, us-east-1] }
+
+  AgentChangeTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: sws-aws-platform-agent-changes
+      Subscription:
+        - Protocol: email
+          Endpoint: { "Ref": "AlarmEmail" }
+
+  AgentChangeTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics: [ { "Ref": "AgentChangeTopic" } ]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: events.amazonaws.com }
+            Action: sns:Publish
+            Resource: { "Ref": "AgentChangeTopic" }
+
+  AgentChangeRule:
+    Type: AWS::Events::Rule
+    Properties:
+      Name: sws-aws-platform-agent-changes
+      Description: Mail the owner on every change an agent role makes that CloudTrail sees in us-east-1 (A6); eu-west-2 needs its own rule
+      EventPattern:
+        detail-type: ["AWS API Call via CloudTrail"]
+        detail:
+          eventName: [ChangeResourceRecordSets, ExecuteChangeSet, CreateChangeSet, CreateInvalidation]
+          userIdentity:
+            sessionContext:
+              sessionIssuer:
+                userName: [sws-aws-platform-agent-dns, sws-aws-platform-agent-send-deploy]
+      Targets:
+        - Id: mail
+          Arn: { "Ref": "AgentChangeTopic" }
+
+Outputs:
+  AgentReadArn: { Value: { "Fn::GetAtt": [AgentRead, Arn] } }
+  AgentDnsArn: { Value: { "Fn::GetAtt": [AgentDns, Arn] } }
+  AgentSendDeployArn: { Value: { "Fn::GetAtt": [AgentSendDeploy, Arn] } }

@@ -1,5 +1,7 @@
 # Onboarding the agent Google account on aws.platform.sovereignweb.site
 
+**Settled by Dinis, 4 Dec 2026 ~15:40 UTC, in this session:** template **v2.2** is live (the site's Read with the main account shows "Template v2.2 (read and change)", role sws-aws-platform-read); SG/Send goes to **eu-west-2, the same AWS account as the platform**. So section 3 point 1 applies: the agent account does not join sws-aws-platform-read. v2.2's change role cannot create roles (its self-update allows only Update and Put on role/sws-aws-platform-*, no iam:CreateRole), so the agent roles are a separate stack, sws-aws-platform-agent, made once by Dinis in the console in us-east-1: draft 1 is agent-access.yaml (here; cfn-lint 1.61.0 clean).
+
 Draft 3, 4 Dec 2026, by cl-8.aws.iam@dinis gen 6: cl-8.aws.security gen 3's review (f2e22ea, b4a3e12, A1 to A7) in section 7. Draft 2: section 6, Dinis's first scope for the agent account (DNS, SG/Send in a new region, the API for send.sgit.ai). Draft 1 the same day. Design only: nothing is changed in AWS or Google. For review by cl-8.aws.security gen 3.
 
 Asked for by Dinis in this session (session_015gaHdbDbNq5RRXHXWdxpia), 4 Dec 2026, ~15:25 to 15:28 UTC: "let's start by onboarding my current use here on this session"; he chose "Yes, my Google sign-in"; then, with a screenshot of the site signed in: "here is the account I want to use here", "which should only have the roles and privs that it needs".
