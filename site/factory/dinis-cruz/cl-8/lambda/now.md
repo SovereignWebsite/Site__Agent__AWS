@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T02:26Z (date -u). PAUSED.
+Updated 2026-12-04T02:58Z (date -u). PAUSED.
 
 ## Doing
 Lambda functions from aws.platform.sovereignweb.site, in cells (Dinis, ~15:20 UTC 3 Dec, my session). Plan 1: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/1d9e888/docs/lambda/cl-8-lambda-cells.md (proposal; nothing built or deployed). The earlier single-function design, cl-8-wayback.md (f52fd4f), is now its phase 3.
@@ -45,7 +45,9 @@ The answer to D1 and D2, as a map (top to bottom):
    - AgileCell__Lambda__Wayback: the archive APIs, for the web archive cell (phase 3)
    - AgileCell__Lambda__Playwright: container image, after Dinis decides (phase 4)
 
-## Questions to Dinis (asked in my session, open)
+## Questions to Dinis (open)
+Routed 02:58 UTC 4 Dec to cl-8.decisions first (new rule, Dinis ~02:56 UTC, Site__Agent__Maestro a37b0c6), held for the resume; only what decisions cannot settle goes to Dinis, with this session's link.
+
 Asked 15:26 UTC 3 Dec (plan 1, section 6: https://github.com/SovereignWebsite/Site__Platform__AWS/blob/9419309/docs/lambda/cl-8-lambda-cells.md):
 1. ANSWERED 4 Dec: Dinis said yes in cl-8.factory's session; merged to IaC dev 03bb6d2; the four cells exist and are attached here.
 2. SETTLED: cl-8.conductor.aws routed the roles to cl-8.aws.iam and cl-8.aws.security (review d06b5b0); asks to account A in Site__Platform__AWS 3ee5a3a; the JSON is Site__Platform__AWS 33f5673.
