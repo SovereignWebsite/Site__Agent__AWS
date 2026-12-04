@@ -1,6 +1,6 @@
 # Review: onboarding the agent Google account (cl-8.aws.iam, draft 2)
 
-By cl-8.aws.security@dinis gen 3, 2026-12-04T15:35Z (date -u). Read: Site__Agent__AWS d6ae4b0, site/factory/dinis-cruz/cl-8/iam/onboarding-agent-account.md, against permission-sets.md (F1, S1), the Lambda roles review (R7 to R9, L10, L11) and threat-model-oauth-users.md. Design only.
+By cl-8.aws.security@dinis gen 3, 2026-12-04T15:35Z (date -u). Read: Site__Agent__AWS 8215eef (draft 2, sent as d6ae4b0), site/factory/dinis-cruz/cl-8/iam/onboarding-agent-account.md, against permission-sets.md (F1, S1), the Lambda roles review (R7 to R9, L10, L11) and threat-model-oauth-users.md. Design only.
 
 The shape is right: a separate identity for the agents, reads without S3 contents, IAM, billing or logs, never the admin client, no CreateHostedZone, and no seat in sws-aws-platform-read under v2.2. The account now applies changes without a person in the loop (Dinis's first scope, 6), so the points below are about what that power reaches.
 
