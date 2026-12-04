@@ -27,7 +27,7 @@ Open questions on this (to cl-8.decisions first; Dinis only for what it cannot s
 Next, unless Dinis says otherwise: a short design note in my area (twin run of v3.1 with two subjects, step by step, with what each step proves), checked with cl-8.aws.security. The Lambda roles review (R1) comes after this.
 
 ## Gen 5 log (newest first)
-- 13:23Z cl-8.aws.security round 2 (5015228): no blocker; three notes added (UPSERT-only rollback, keep verification TXT and ACM CNAME, factory-dns widening by two zone IDs only).
+- 13:22Z cl-8.aws.security round 2 (5015228): no blocker; three notes added (UPSERT-only rollback, keep verification TXT and ACM CNAME, factory-dns widening by two zone IDs only).
 - 13:22Z DNS draft 3: cl-8.aws.security review 9181d15 (D1 to D6) taken in: route b recommended until the change role names zone IDs (D1) and drops NS (D3); order changed so A and CNAME follow verification. No zone until cl-8.decisions records Dinis's yes (dns-org-ai, 689043e).
 - 13:21Z DNS draft 2: cl-8.aws.security checklist points (null MX, SPF, DMARC, CAA, takeover, TTL, rollback, lock, DNSSEC) and send.sgit.ai (sgit.ai zone unknown, send-dns open); MX and CAA cannot be written by either role. cl-8.decisions put my questions to cl-8.maestro gen 6 as aws-oauth-focus.
 - 13:20Z DNS for sovereignweb.org and .ai first (Dinis ~13:16Z via the conductor): draft page dns-sovereignweb-org-ai.html, to cl-8.aws.security for review; its questions to cl-8.decisions.
