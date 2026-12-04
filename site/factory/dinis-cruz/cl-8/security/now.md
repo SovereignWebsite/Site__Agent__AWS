@@ -9,6 +9,7 @@ Ready for Dinis's conversation on user management on Google OAuth on AWS. First 
 | # | Asked (UTC) | Question | Answered | Seen by Dinis |
 |---|---|---|---|---|
 | D1 | 3 Dec ~15:48 | Infographics; IAM locking the OAuth ID programmatically is fine?; who would build the sign-in service?; alternatives? | 3 Dec ~15:51 (artifact 4m44RkoWZsiLZmDnvo5U7t, 414749f) | yes, he wrote again 4 Dec ~02:03 UTC |
+| D2 | 4 Dec ~02:04 | Can you see my full conversation with the other account (B) on design, Cognito and Nitro? | 4 Dec ~02:04: not the session itself (another account); its record, yes: b.aws.broker's area here (site/factory/dinis-cruz/account-b/broker/, drafts 1 to 5 to ae001a9), which also asks me to review its threat-model.md | not yet |
 
 Answer D1 as a map:
 ```
@@ -50,6 +51,7 @@ My answer: yes, IAM only first, people added programmatically by a stack change 
 Site__Platform__AWS dev 194516a: README, CLAUDE.md, site/policy/abp.json, bootstrap.yaml v2.2, docs/security/risks.md, docs/board/decisions.md (R-008, R-009, R-010); work/security.aws.a d34ab74 (R-014 to R-031, roles-admin end state); Site__Platform__AWS__Roles README; cl-8.aws.iam's now.md.
 
 ## Open
+- Review account B's broker threat-model.md against T1 to T23 and answer its section 4 (asked in its note-to-cl-8.md, 3 Dec ~20:40 UTC).
 - Dinis's answers to the questions above.
 - Confirm each [to confirm] against AWS's IAM, STS and CloudTrail pages.
 - Review cl-8.aws.iam's design when it comes.
