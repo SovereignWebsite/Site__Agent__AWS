@@ -4,10 +4,10 @@
   "agent": "cl-8.aws.iam@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz",
-  "at": "2026-12-03T15:48Z",
+  "session": "https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB",
+  "at": "2026-12-04T04:34Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "",
+  "change": "generation 5 takes over from generation 3 (past 300k tokens); new session key by design (Owner override, signed record 2026-12-04__key-replacement-by-design)",
   "checks": [
     {
       "group": "identity",
@@ -16,8 +16,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "df697e1",
-        "cmd": "git log -1 --format=%(trailers:key=Agent) df697e1",
+        "commit": "57419d1",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) 57419d1",
         "out": "Agent: cl-8.aws.iam@dinis"
       },
       "note": ""
@@ -30,7 +30,7 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/iam/agent.json",
-        "quote": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz"
+        "quote": "https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB"
       },
       "note": ""
     },
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/df697e1/site/keys/cl-8.aws.iam.json",
-        "commit": "df697e1",
-        "quote": "signing_fingerprint sha256:53538a2cf6651621"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/57419d1/site/keys/cl-8.aws.iam.json",
+        "commit": "57419d1",
+        "quote": "signing_fingerprint sha256:3d98e3948194286a"
       },
-      "note": "at the name signers.mjs reads, after the conductor removed the retired file (eee27d4); session 1 key retired in 40f30a3; not in Site__Platform__AWS: push attach refused"
+      "note": "gen 3 key (sha256:53538a2cf6651621) replaced in place by design with an Owner override; not in Site__Platform__AWS: waits until I must push there"
     },
     {
       "group": "identity",
@@ -54,11 +54,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "df697e1",
-        "cmd": "node verify.mjs jml.json --repo . (Site__Agent__ABP account-d/jml); node .github/ci/signers.mjs eee27d4 df697e1",
-        "out": "df697e1 is signed by sha256:53538a2cf6651621 alone; signed by a published agent key"
+        "commit": "57419d1",
+        "cmd": "node .github/ci/signers.mjs 1478fec 57419d1",
+        "out": "57419d1: owner override (Dinis, 2026-12-04T02:13:01Z, key replaced by design); later commits signed by sha256:3d98e3948194286a"
       },
-      "note": ""
+      "note": "the key commit itself passes by Owner override, as the signed record allows"
     },
     {
       "group": "identity",
@@ -94,7 +94,7 @@
         "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
         "quote": "how can I, from that account, configure access to the account that I have here, which I log in, right? So it's a different OAuth account. So I need to start managing users."
       },
-      "note": "a relay: Dinis's words in cl-8.conductor.aws's session, quoted in its brief; session 3 started at his word ~15:44 UTC: \"start again. Let's do another IAM repo and figure out if you can do it from one go.\""
+      "note": "a relay: Dinis's words in cl-8.conductor.aws's session, quoted in its brief; gen 5 started by cl-8.conductor.aws gen 2 (brief Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md, ae02540)"
     },
     {
       "group": "mandate",
@@ -104,7 +104,7 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/iam/agent.json",
-        "quote": "reports_to: cl-8.conductor.aws@dinis"
+        "quote": "reports_to: cl-8.conductor.aws@dinis (gen 2, session_015gaHdaDUQUAkjchynTGfhK)"
       },
       "note": "cell AWS"
     },
@@ -195,10 +195,10 @@
       "status": "partial",
       "proof": "public",
       "evidence": {
-        "commit": "6d17f8c",
-        "quote": "Site__Agent__AWS: push (source of session 3, pushed 6d17f8c). Site__Platform__AWS: add_repo access push refused 15:47 UTC: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\" Read via public clone of dev at 194516a."
+        "commit": "57419d1",
+        "quote": "Site__Agent__AWS: push (source of gen 5, pushed 57419d1). Site__Platform__AWS: read by git clone --depth 1 (signed record clone-by-default); push attach refused three times in gen 3, word for word: \"Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access].\""
       },
-      "note": "push to Site__Platform__AWS refused twice; question in now.md for Dinis"
+      "note": "not retried in gen 5: paused, and attach only when I must push; question with cl-8.decisions"
     },
     {
       "group": "access",
@@ -263,6 +263,8 @@
   ],
   "predecessors": [
     "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
-    "cl-8.aws.iam@dinis session 2, https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE (never attached its home; being archived)"
+    "cl-8.aws.iam@dinis session 2, https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE (archived; never attached its home)",
+    "cl-8.aws.iam@dinis generation 3, https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz (predecessor; past 300k tokens; hand-over 1478fec; key sha256:53538a2cf6651621 replaced in 57419d1)",
+    "cl-8.aws.iam@dinis generation 4, https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk (never set up; restart practice)"
   ]
 }

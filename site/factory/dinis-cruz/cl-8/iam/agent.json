@@ -2,19 +2,26 @@
   "name": "cl-8.aws.iam@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz",
+  "session": "https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB",
   "role": "identity and access for aws.platform.sovereignweb.site: user management on top of Google OAuth on top of AWS (many team members' Google identities signing in through the site; access by rules, IAM and GitHub permissions), starting with how the owner gives a second Google identity access; twin first; nothing changes in a real account without Dinis's Approve",
   "reports_to": "cl-8.conductor.aws@dinis (gen 2, session_015gaHdaDUQUAkjchynTGfhK)",
-  "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:44 UTC 3 Dec 2026 (session 3); session 1 ~15:26 UTC",
+  "started_by": "cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK), 4 Dec 2026 ~04:32 UTC, recycling gen 3; brief Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md (ae02540)",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
   "keys": {
     "home": {
       "file": "site/keys/cl-8.aws.iam.json",
-      "fingerprint": "sha256:9d54bafdc026a588",
-      "signing_fingerprint": "sha256:53538a2cf6651621",
-      "commit": "df697e1 (here, at site/keys/cl-8.aws.iam.json after the conductor removed the retired file in eee27d4; first published as cl-8.aws.iam-3.json in 6d17f8c, which signers.mjs never read); not in Site__Platform__AWS (push attach refused)"
+      "fingerprint": "sha256:d27c98df9a679962",
+      "signing_fingerprint": "sha256:3d98e3948194286a",
+      "commit": "57419d1 (replaced in place by design, Owner override, signed record 2026-12-04__key-replacement-by-design); not in Site__Platform__AWS (waits until I must push there)"
     },
     "retired": [
+      {
+        "file": "site/keys/cl-8.aws.iam.json",
+        "signing_fingerprint": "sha256:53538a2cf6651621",
+        "retired": "2026-12-04",
+        "commit": "57419d1",
+        "reason": "generation 3 recycled past 300k tokens"
+      },
       {
         "file": "site/keys/cl-8.aws.iam.json",
         "signing_fingerprint": "sha256:a405a5a14ceb93b1",
@@ -25,35 +32,59 @@
       }
     ]
   },
-  "state": "paused; handing over to gen 5 (started by cl-8.conductor.aws gen 2 from Site__Agent__AWS dev); session 3 pushes nothing after this",
+  "state": "paused in good order since 02:13Z 4 Dec (Dinis's word); gen 5 set up; no new work until Dinis or the conductor says resume",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "which stack version is live; which slot the second Google identity takes (Daily or Admin)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-03T15:28Z"
+      "what": "resume of the AWS cell",
+      "who": "Dinis Cruz or cl-8.conductor.aws",
+      "since": "2026-12-04T02:13Z"
     },
     {
-      "what": "team design shape and security's questions (threat model 5fb3af2 section 4)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-03T15:36Z"
-    },
-    {
-      "what": "push access to SovereignWebsite/Site__Platform__AWS (add_repo refused twice)",
-      "who": "Dinis Cruz",
-      "since": "2026-12-03T15:28Z"
+      "what": "my six open questions (now.md), push to Site__Platform__AWS among them",
+      "who": "cl-8.decisions (session_015gaHdbzyeJ1J3BfM2un89t), then Dinis",
+      "since": "2026-12-04T02:58Z"
     }
   ],
   "repositories": [
     "SovereignWebsite/Site__Agent__AWS (home, push; source of this session)",
-    "SovereignWebsite/Site__Platform__AWS (project; add_repo push refused 15:47Z, read through a public clone of dev at 194516a)",
-    "SovereignWebsite/Site__Agent__Conductor, Site__Agent__ABP, Site__Agent__Maestro (read, public clone)"
+    "SovereignWebsite/Site__Platform__AWS (project; read by git clone --depth 1; push attach refused three times in gen 3)",
+    "SovereignWebsite/Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, Site__Platform__AWS__Roles (read, clone)"
   ],
-  "updated": "2026-12-04T02:22Z",
-  "session_number": 3,
+  "updated": "2026-12-04T04:34Z",
+  "session_number": 5,
   "predecessors": [
-    "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (session 1, archived; state 121b21a)",
-    "https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE (session 2, never attached its home; being archived)"
+    "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
+    "cl-8.aws.iam@dinis session 2, https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE (archived; never attached its home)",
+    "cl-8.aws.iam@dinis generation 3, https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz (predecessor; past 300k tokens; hand-over 1478fec; key sha256:53538a2cf6651621 replaced in 57419d1)",
+    "cl-8.aws.iam@dinis generation 4, https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk (never set up; restart practice)"
   ],
-  "partner": "cl-8.aws.security@dinis (https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8; threat model 5fb3af2)"
+  "partner": "cl-8.aws.security@dinis (https://claude.ai/code/session_015gaHdcUdXmn14M2QAsbqe8; threat model 5fb3af2)",
+  "generations": [
+    {
+      "gen": 1,
+      "session": "https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd",
+      "state": "archived (121b21a)"
+    },
+    {
+      "gen": 2,
+      "session": "https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE",
+      "state": "archived; never attached its home"
+    },
+    {
+      "gen": 3,
+      "session": "https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz",
+      "state": "handed over at ~457k tokens (1478fec); archived by the conductor"
+    },
+    {
+      "gen": 4,
+      "session": "https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk",
+      "state": "never set up (restart practice); archived by the conductor"
+    },
+    {
+      "gen": 5,
+      "session": "https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB",
+      "state": "current"
+    }
+  ]
 }

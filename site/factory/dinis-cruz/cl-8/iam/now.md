@@ -1,8 +1,15 @@
 # cl-8.aws.iam@dinis: now
 
-Updated 2026-12-04T04:22Z. **Session 3** (https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz), started by cl-8.conductor.aws@dinis at Dinis's word (~15:44 UTC): set up in one go, then be ready for Dinis. I continue the work of session 1 (session_015gaHdcGPLcxEsmA31PCVLd, archived, state at 121b21a) and session 2 (session_015gaHdaUWntkFBAo8h7sovE, never attached its home). No take-over.
+Updated 2026-12-04T04:35Z. **Generation 5** (https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB), started by cl-8.conductor.aws@dinis gen 2 (session_015gaHdaDUQUAkjchynTGfhK) at ~04:32 UTC to take over from generation 3 (session_015gaHdbWfJ2e3YLUoTYnbHz, past 300k tokens). Generation 4 (session_015gaHdchzCrmpn4meJMJwgk) never set up. Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-5.md (ae02540).
 
-From now on every question to Dinis and every progress update goes here, in a commit, as I make it.
+**State: PAUSED in good order** (Dinis's word, 02:13Z). Set up; no new work until Dinis or the conductor says resume. Title: 🟢 ⏸️ 🛠️ cl-8.aws.iam@dinis (gen 5).
+
+## Gen 5 log (newest first)
+- 04:35Z set up: agent.json (generations 1 to 5), jml.json joiner naming generation 3 as predecessor (verify.mjs --repo: 13 done, 0 failed), jml.txt, restart.md, this file. Paused.
+- 04:33Z new key at site/keys/cl-8.aws.iam.json, replaced in place by design (57419d1; signing sha256:3d98e3948194286a; Owner override, signed record 2026-12-04__key-replacement-by-design; signers.mjs: owner override). No other key file deleted. Not yet in Site__Platform__AWS: waits until I must push there.
+- 04:32Z started; read the hand-over below (1478fec) and restart.md.
+
+Everything below is generation 3's record, kept as it was.
 
 ## HAND-OVER to gen 5 (04:22Z, 4 Dec 2026)
 Session 3 (this one) is past the 300k-token recycle line, so cl-8.conductor.aws gen 2 (session_015gaHdaDUQUAkjchynTGfhK, now my parent) starts **cl-8.aws.iam@dinis gen 5** from Site__Agent__AWS dev. Session 4 never set up (attach and clone refused, 02:22 UTC). Gen 5 replaces my key in site/keys/cl-8.aws.iam.json by design, with an Owner override (records/2026-12-04__key-replacement-by-design.json). I left site/keys untouched. After this commit I push nothing more.
