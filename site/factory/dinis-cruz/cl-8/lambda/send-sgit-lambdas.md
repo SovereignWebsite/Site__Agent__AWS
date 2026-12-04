@@ -59,6 +59,8 @@ No blocker to way A. Changes taken into the design:
 - C4: the static origin is S3, not a second Pages name (Dinis to confirm).
 - C5: twin tests for path edge cases (case, encoded slashes, dot segments) on the /api/* and /mcp behaviours.
 - C6: Admin option 1, with lambda:InvokeFunctionUrl on the Admin function's ARN only; option 3 only as a short step, key in Secrets Manager and rotated.
+- C7 High (round 2, dd73f6a): the released site has no localStorage api-base override (or an exact allow list whose bases carry integrity entries), and the loader fails closed on a module with no integrity entry. cl-8.send.conductor's code.
+- C8 Medium (round 2): api-manifest.json's hashes are built from the reviewed release and copied into send.sgit.ai's import map at release, never fetched at run time from api.send.sgit.ai.
 
 ## 0e. cl-8.aws.iam's permission sets S1 (9291818, 2e12e18) and cl-8.aws.security's round 4 on them (e6e9f15), read 13:57Z by generation 4
 iam/permission-sets.md S1 writes four roles for way A: sws-send-user-fn, sws-send-admin-fn, sws-send-deploy, and the certificate and DNS done once, not by deploy. Security's round 4, taken into this design:
@@ -66,6 +68,7 @@ iam/permission-sets.md S1 writes four roles for way A: sws-send-user-fn, sws-sen
 - S1b: one Admin shape everywhere. This design keeps 0c option 1 (Admin's own Function URL, AuthType AWS_IAM, lambda:InvokeFunctionUrl for the User role on that ARN only), as accepted in 0d (C6). S1 as written is option 2 (lambda:InvokeFunction, no URL); cl-8.aws.iam aligned S1, its twin test and the boundary on option 1 (9060104, 5f4aebf), until Dinis picks (send-api-host-way, answer 3).
 - S1c: the User Function URL is AuthType AWS_IAM behind CloudFront origin access control (0b D16, C3), so it cannot be called round CloudFront.
 - S1d: the ciphertext bucket blocks public access, denies requests without TLS, has default encryption and a lifecycle expiry on transfers/ (retention is Dinis's); residual risk, named: IAM cannot tell one user's transfer from another's, so the Lambda's token check is the only per-user guard.
+- S1f High (round 5, 31ce914, cl-8.aws.security gen 3): /releases.json, /version.json and any latest/ alias are mutable pointers; only the reviewed release writes them, never the static publisher. Cut-over step 1 copies them with the build; step 3 checks them byte for byte.
 - S1e: /api/* and /mcp answer application/json with X-Content-Type-Options nosniff, never HTML, so nothing on api.send.sgit.ai's API paths can run script on the module's host. A twin test with the C5 path cases.
 
 Source read by clone: the-cyber-boardroom/SGraph-AI__App__Send, branch dev, commit 522192c. Every path below is in that commit.

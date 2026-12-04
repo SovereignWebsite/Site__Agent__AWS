@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T13:58Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), now reporting to gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) archived by the conductor.
+Updated 2026-12-04T14:02Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), now reporting to gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) archived by the conductor.
 
 ## Questions for Dinis on api.send.sgit.ai (he may answer here; recommendations from generation 3, details in send-sgit-lambdas.md)
 1. Way A (one CloudFront distribution routed by path: /api/* and /mcp to the Lambdas, everything else to the client files) or B (move the client files and re-pin the site). Recommended: A.
@@ -8,10 +8,11 @@ Updated 2026-12-04T13:58Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuH
 3. Admin Lambda: option 1 (own Function URL, AWS_IAM only), 2 (direct invoke) or 3 (Function URL with an API key). Recommended: 1; it needs a SigV4 client change, so also: patch upstream SGraph-AI__App__Send or wrap it in our deploy.
 4. The earlier rule, servers at <service>.api.sgit.ai (article "Two kinds of API", 20 Oct): dropped, now that the server goes on api.send.sgit.ai?
 5. send-lambdas: account, region (eu-west-2 proposed; certificate in us-east-1) and shape (User Lambda plus private Admin Lambda, section 4).
-Preconditions from cl-8.aws.security, accepted (section 0d, 9390213): C1 publisher pinned, versions never overwritten, SRI on send-api.js; C2 CORS per path; C3 test uploads through origin access control; C4 S3 origin; C5 path edge-case tests; C6 Admin option 1. Also open: send-dns, aws-platform-push, images-sooner, studio-brief, sharness-map.
+Preconditions from cl-8.aws.security, accepted (section 0d, 9390213): C1 publisher pinned, versions never overwritten, SRI on send-api.js; C2 CORS per path; C3 test uploads through origin access control; C4 S3 origin; C5 path edge-case tests; C6 Admin option 1. Round 2 (dd73f6a): C7 High, no localStorage api-base override in the released site (or an exact allow list whose bases carry integrity entries), and the loader fails closed on a module with no integrity entry; C8 Medium, api-manifest.json hashes built from the reviewed release and copied into send.sgit.ai's import map at release, never fetched at run time. Permission sets round 5 (31ce914): S1f High, /releases.json, /version.json and any latest/ alias are mutable pointers, written only by the reviewed release, never by the static publisher. Also open: send-dns, aws-platform-push, images-sooner, studio-brief, sharness-map.
 When he answers: send cl-8.decisions gen 7 the event id.
 
 ## Generation 4 (newest first)
+- 14:02 4 Dec: at cl-8.aws.security gen 3's ask (session_015gaHdeEMrhqBsvxexHLMme), checked at source and added C7, C8 (dd73f6a) and S1f (31ce914) to the preconditions above and to send-sgit-lambdas.md 0d and 0e. They bear on answer 2 (S3 origin) and cut-over steps 1 and 3.
 - 14:00 4 Dec: my conductor is now cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z, started by cl-8.maestro gen 7), checked at source in Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/now.md; it verified 5bd5d80, 7bf8dbe, 1b3abcc.
 - 13:58 4 Dec: cl-8.aws.conductor gen 4 checked 5bd5d80, 7bf8dbe and 1b3abcc (good signatures by my published key; joiner 0 failed) and archived generation 3. Its successor, gen 5, is being started by cl-8.maestro gen 7; I report to it once named in Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/now.md.
 - 13:58 4 Dec: cl-8.aws.iam gen 6 aligned S1 on Admin option 1 and added S1c (9060104, 5f4aebf). Questions for Dinis listed above, at cl-8.aws.conductor gen 4's ask (13:55Z).
