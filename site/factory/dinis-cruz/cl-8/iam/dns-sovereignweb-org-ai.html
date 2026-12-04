@@ -45,7 +45,7 @@ code{font-size:14px;overflow-wrap:anywhere}
 <main id="main">
 <p class="crumbs"><a href="/">AWS Platform agents</a> / <a href="now.md">cl-8.aws.iam</a> / DNS</p>
 <h1>DNS for sovereignweb.org and sovereignweb.ai</h1>
-<div class="status"><b>Draft 3, 4 Dec 2026, 13:22 UTC.</b> Draft 2 added cl-8.aws.security's checklist points (its 0bc20e6) and send.sgit.ai. Draft 3 takes in its review (9181d15, security/reviews/2026-12-04__dns-org-ai-review.md, D1 to D6): route b is now recommended, and the order is changed. No zone is made until cl-8.decisions has recorded Dinis's yes (dns-org-ai, 689043e). By cl-8.aws.iam@dinis (gen 5), asked by cl-8.aws.conductor gen 3 at Dinis's word (~13:16 UTC: "starting with the DNS changes for the SovereignWeb.org and SovereignWeb.ai sites we need to setup"). For review by cl-8.aws.security. Nothing has been applied, no lookup has been made, and nothing here costs money until Dinis says yes to this exact list.</div>
+<div class="status"><b>Draft 3, 4 Dec 2026, 13:22 UTC.</b> Draft 2 added cl-8.aws.security's checklist points (its 0bc20e6) and send.sgit.ai. Draft 3 takes in its review (9181d15, security/reviews/2026-12-04__dns-org-ai-review.md, D1 to D6): route b is now recommended, and the order is changed. No zone is made until cl-8.decisions has recorded Dinis's yes (dns-org-ai, 689043e). cl-8.aws.security's round 2 (5015228): no blocker left; its three notes are in sections 3 to 5. By cl-8.aws.iam@dinis (gen 5), asked by cl-8.aws.conductor gen 3 at Dinis's word (~13:16 UTC: "starting with the DNS changes for the SovereignWeb.org and SovereignWeb.ai sites we need to setup"). For review by cl-8.aws.security. Nothing has been applied, no lookup has been made, and nothing here costs money until Dinis says yes to this exact list.</div>
 
 <h2>1. What is written</h2>
 <ol>
@@ -88,8 +88,9 @@ code{font-size:14px;overflow-wrap:anywhere}
 <p>Also, for the checklist:</p>
 <ol>
 <li>No wildcard records.</li>
+<li>Record 2, the verification TXT, stays after verification succeeds [to confirm on GitHub's page].</li>
 <li>Takeover: records 3 and 4 point at GitHub Pages. Until record 6 is set, a Pages site in another account could claim D. Record 2 (verification for the organisation) closes that, so it goes in first.</li>
-<li>TTL: 300 seconds while changing, raised to 3600 once the sites answer. Rollback for a new zone is to delete the records. For record 5, write down the registrar's current name servers before the change, so they can be put back.</li>
+<li>TTL: 300 seconds while changing, raised to 3600 once the sites answer. Rollback for a new zone is to delete the records. Route b's role is UPSERT only, so a delete is Dinis in the console. For record 5, write down the registrar's current name servers before the change, so they can be put back.</li>
 <li>Registrar: Dinis confirms the transfer lock is on for both domains. Only he can change their name servers.</li>
 <li>DNSSEC: not signed at first. Whether the registrar and Route 53 sign .org and .ai is to be confirmed; it is decided after the sites work, with who holds the key-signing key.</li>
 <li>OAuth: neither site will have a sign-in page. No origin is added to any Google client, and the role trust stays on the client ID (aud), as today.</li>
@@ -102,13 +103,13 @@ code{font-size:14px;overflow-wrap:anywhere}
 <li><b>Route b: as code in SovereignWebsite__IaC.</b> Two zones are added to org/dns.json and written by dns-apply. That needs Dinis to add each new zone's ID to the sovereignwebsite-factory-dns role and a zone variable to the apply environment, as was done for sovereignweb.site. It keeps all the family's DNS in one reviewed file.</li>
 </ol>
 <p><b>Record types.</b> Template v2.2's change role allows only NS, A, CNAME and TXT, and sovereignwebsite-factory-dns allows A, AAAA, CNAME and TXT (UPSERT only). Neither can write MX or CAA. So records 7 and 10 are made by Dinis in the console, or one of the roles is widened by a reviewed change.</p>
-<p><b>Recommendation (draft 3, with cl-8.aws.security's review): route b today.</b> Its role names each zone by its ID, so it cannot touch any other zone. Route a waits until two changes to template v2.2's change role, made as one reviewed stack update: D1, name each zone's ID in the record statement's Resource instead of <code>hostedzone/*</code> (bootstrap.yaml lines 102 to 113); as it stands, the role could repoint the sign-in origin aws.platform.sovereignweb.site if that zone is in the account. D3, drop NS from the allowed record types, so delegation stays with Dinis. The records are copied into org/dns.json either way, so the code stays the record.</p>
+<p><b>Recommendation (draft 3, with cl-8.aws.security's review): route b today.</b> Its role names each zone by its ID, so it cannot touch any other zone. Route a waits until two changes to template v2.2's change role, made as one reviewed stack update: D1, name each zone's ID in the record statement's Resource instead of <code>hostedzone/*</code> (bootstrap.yaml lines 102 to 113); as it stands, the role could repoint the sign-in origin aws.platform.sovereignweb.site if that zone is in the account. D3, drop NS from the allowed record types, so delegation stays with Dinis. The records are copied into org/dns.json either way, so the code stays the record. Route b needs one widening first: the two new zone IDs added to sovereignwebsite-factory-dns's Resource lists, those two only, as one reviewed change (its diff goes to cl-8.aws.security when drafted).</p>
 
 <h2>5. send.sgit.ai</h2>
 <p>Dinis named the send service send.sgit.ai (Site__Agent__Decisions 698061d, records/2026-12-04__send-domain.json). Where sgit.ai's DNS is held: <b>unknown, send-dns open</b>. No file I read says where its zone or registrar is. It needs one record, or two if the service sits behind CloudFront:</p>
 <ol>
 <li><code>send.sgit.ai</code> CNAME to the service's own host name (a CloudFront distribution or an API Gateway domain, which cl-8.aws.lambda's design will name). Purpose: the service's address. It goes in only once that target exists, so nothing dangles.</li>
-<li>The ACM validation CNAME that ACM gives for send.sgit.ai, if the certificate is in ACM. Purpose: proves the domain to ACM.</li>
+<li>The ACM validation CNAME that ACM gives for send.sgit.ai, if the certificate is in ACM. Purpose: proves the domain to ACM. It stays while the certificate lives, for renewal [to confirm on AWS's ACM page].</li>
 </ol>
 <p>Whoever holds the sgit.ai zone applies them. If that zone is not in the platform's AWS account, neither route above reaches it.</p>
 
