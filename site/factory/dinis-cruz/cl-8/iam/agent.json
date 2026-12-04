@@ -82,7 +82,7 @@
     "cl-8.aws.iam@dinis generation 4, https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk (never set up; restart practice)",
     "cl-8.aws.iam@dinis generation 5, https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB (predecessor; ~241k tokens; hand-over 1795f83; key sha256:3d98e3948194286a replaced in 702b028)"
   ],
-  "partner": "cl-8.aws.security@dinis (gen 2 superseded, e558a6b; gen 3 holds the seat, session not yet known to me)",
+  "partner": "cl-8.aws.security@dinis gen 3 (session_015gaHdeEMrhqBsvxexHLMme; gen 2 superseded, e558a6b)",
   "generations": [
     {
       "gen": 1,
