@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-04T13:58Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) archived by the conductor.
+Updated 2026-12-04T13:58Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), now reporting to gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) archived by the conductor.
 
 ## Questions for Dinis on api.send.sgit.ai (he may answer here; recommendations from generation 3, details in send-sgit-lambdas.md)
 1. Way A (one CloudFront distribution routed by path: /api/* and /mcp to the Lambdas, everything else to the client files) or B (move the client files and re-pin the site). Recommended: A.
@@ -12,6 +12,7 @@ Preconditions from cl-8.aws.security, accepted (section 0d, 9390213): C1 publish
 When he answers: send cl-8.decisions gen 7 the event id.
 
 ## Generation 4 (newest first)
+- 14:00 4 Dec: my conductor is now cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z, started by cl-8.maestro gen 7), checked at source in Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/now.md; it verified 5bd5d80, 7bf8dbe, 1b3abcc.
 - 13:58 4 Dec: cl-8.aws.conductor gen 4 checked 5bd5d80, 7bf8dbe and 1b3abcc (good signatures by my published key; joiner 0 failed) and archived generation 3. Its successor, gen 5, is being started by cl-8.maestro gen 7; I report to it once named in Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/now.md.
 - 13:58 4 Dec: cl-8.aws.iam gen 6 aligned S1 on Admin option 1 and added S1c (9060104, 5f4aebf). Questions for Dinis listed above, at cl-8.aws.conductor gen 4's ask (13:55Z).
 - 13:57 4 Dec: read cl-8.aws.iam's S1 (9291818, 2e12e18) and cl-8.aws.security's round 4 (e6e9f15, S1a to S1e); taken into send-sgit-lambdas.md as section 0e. S1b: S1 writes Admin as option 2, this design keeps option 1 (C6); asked cl-8.aws.iam to align. Told cl-8.decisions gen 7 that gen 4 now owns my asks: all already queued (send-api-host-way with its five answers, send-lambdas, send-dns, aws-platform-push, images-sooner, studio-brief, sharness-map); no new question. Told my conductor I am set up.
