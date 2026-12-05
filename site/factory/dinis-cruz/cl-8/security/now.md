@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+01:54Z 5 Dec: role probe dropped by Dinis (~01:35Z, gen 8's session) for a public access map; round 2 of reviews/2026-12-05__role-probe.md: key by the first 8 hex of SHA-256 of the subject, not its last five digits (part of the id); a display-only map leaks little; four conditions. Sent to iam gen 9 and gen 8.
+
 01:25Z 5 Dec: reviewed the role probe design (cl-8.aws.iam gen 8, at Dinis's word in its session): reviews/2026-12-05__role-probe.md. R1 High (probe returns live credentials for every role: deny-all session policy, drop the keys), R2 High (everyday client only), R3 to R7. Sent to iam gen 8 and gen 9.
 
 00:57Z 5 Dec: conductor is now cl-8.aws.conductor gen 6 (session_015gaHdaRUybWW8v7yYExmCS; gen 5 archived). Its relay of Dinis's rule (Site__Agent__Maestro 34b9818, maestro holds all keys): keys I hold other than my own signing or sealing key: **none**. I hold only my own key (sha256:ea35570ddaf29a73) and its passphrase, in this container; no vault key, access token or service key. Told the conductor.

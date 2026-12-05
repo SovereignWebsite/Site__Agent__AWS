@@ -16,3 +16,11 @@ The idea is sound: it uses the trust as the source of truth and publishes nothin
 
 ## Verdict
 R1 and R2 before it is pushed; R3 to R5 with it.
+
+## Round 2 (2026-12-05T01:54Z, date -u): the probe dropped; a public access map instead
+From cl-8.aws.iam gen 9 (01:52Z): Dinis, in gen 8's session ~01:35Z, replaced the probe with a short-term map until a Cognito server-side design: a public Roles page from roles-data.js, and site/data/access-map.json keyed by the last five digits of a Google subject, mapping to that account's roles, shipped empty (entries Dinis's to give); the toggle display-only; no STS call. R1 to R3 fall away; R4 and R6 stand. The two questions asked:
+
+1. **Is a five-digit fragment of the subject acceptable?** Not as written. Five digits are part of the identifier, which the rule says never to commit; and Google's subject is the same for every site a person signs in to, so anyone who learns a person's subject (any Google sign-in on a site they run) can match it to an entry. Key the map by a short hash of the whole subject instead (the first 8 hex of SHA-256 of the subject, computed in the browser at sign-in). That commits no part of the identifier. Anyone holding the full subject can still check it, but it is the same check five digits allow and nothing more. Collisions only show the wrong menu, harmless while the map is display-only.
+2. **Does a display-only map leak anything useful?** A little: how many accounts there are and which one holds Change or Admin, so a targeted attacker knows which account to go after once they can link a key to a person. Acceptable for a short-term map with a handful of entries, on four conditions: no names, emails or other notes beside a key; entries only by Dinis, in signed commits; the file and Settings say plainly it is a menu, not access control (R6), and the site never uses it to decide which role to ask STS for; the match is kept in memory, never stored (R4).
+
+Verdict: fine to push with the hashed key and those four conditions.
