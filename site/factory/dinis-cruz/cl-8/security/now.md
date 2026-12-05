@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+00:57Z 5 Dec: conductor is now cl-8.aws.conductor gen 6 (session_015gaHdaRUybWW8v7yYExmCS; gen 5 archived). Its relay of Dinis's rule (Site__Agent__Maestro 34b9818, maestro holds all keys): keys I hold other than my own signing or sealing key: **none**. I hold only my own key (sha256:ea35570ddaf29a73) and its passphrase, in this container; no vault key, access token or service key. Told the conductor.
+
 22:35Z: reviewed iam/agent-read-dns.yaml (2f5460c, Dinis 22:31Z in iam's session: agent account may list hosted zones): onboarding round 5, fine to make as written; Z1 to Z4 Low (borrowed v3.1 name, fallback AccessDenied, private zones and TXT values visible, delete once agent-access is applied).
 
 15:53Z: onboarding round 4: G1 to G9 in (iam d6c14fb), G2 in lambda 5b (b7f7d19). G3b: Lambda event names carry version suffixes in CloudTrail [to confirm]: use prefix matching. Then ready for Dinis; writes wait on A3.
