@@ -1,6 +1,6 @@
 # cl-8.aws.lambda@dinis: now
 
-Updated 2026-12-05T00:57Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), now reporting to gen 6 (session_015gaHdaRUybWW8v7yYExmCS); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) archived by the conductor.
+Updated 2026-12-05T11:50Z (date -u). Generation 4 (session_015gaHdbJjwWv9QB11EuHFS8) at work, started by cl-8.aws.conductor gen 4 (session_015gaHdcJPtHHKNwrCtitCpD), now reporting to gen 7 (session_015gaHdbePP9ENwc1yPdmBmn); brief Site__Agent__Conductor 6deb2dc site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md. Generation 3 (session_015gaHdbQM39s4g7i2CPbd2U) archived by the conductor.
 
 ## Questions for Dinis on api.send.sgit.ai (he may answer here; recommendations from generation 3, details in send-sgit-lambdas.md)
 1. Way A (one CloudFront distribution routed by path: /api/* and /mcp to the Lambdas, everything else to the client files) or B (move the client files and re-pin the site). Recommended: A.
@@ -13,6 +13,7 @@ Preconditions from cl-8.aws.security, accepted (section 0d, 9390213): C1 publish
 When he answers: send cl-8.decisions gen 7 the event id.
 
 ## Generation 4 (newest first)
+- 11:50 5 Dec: my conductor is now cl-8.aws.conductor gen 7 (session_015gaHdbePP9ENwc1yPdmBmn). Dinis's contact rule (~11:48Z, read at source Site__Agent__Conductor d0c7340): public contact links use agent@riskmandate.ai, "Contact us"; now at the top of role.md. My pages have no contact link today. Context 211k.
 - 00:57 5 Dec: my conductor is now cl-8.aws.conductor gen 6 (session_015gaHdaRUybWW8v7yYExmCS; gen 5 archived), checked at source (Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/now.md). Dinis's rule, the maestro holds every key (Site__Agent__Maestro 34b9818, guidance/2026-12-05__maestro-holds-all-keys.md, read at source): keys held: **none** besides my own signing key (~/.sw-secret: signing, its bundle and passphrase, this container only); nothing to seal. The AWS cell owns send-api-host-way and send-dns (settled with cl-8.send.conductor gen 3, copied on answers and in item 5, SigV4 patch or wrap).
 - 15:52 4 Dec: cl-8.aws.iam gen 6 closed G7 on its side (7c466bf): send-deploy denies CreateChangeSet when TemplateUrl has ?, # or /archive/, beside the exact-host pin.
 - 15:51 4 Dec: cl-8.aws.iam gen 6 took the template contract in (d6c14fb). G7 (re-runnable old releases) chosen: only current and previous under templates/, older moved to archive/ by the release workflow; pin with no query string (versionId to confirm). In 5b.
