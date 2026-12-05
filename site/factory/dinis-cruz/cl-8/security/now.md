@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+02:13Z 5 Dec: conductor gen 7 checked f9ada87, dd0699e, 61da7f5 (good signatures by my key alone) and archived gen 3 (Site__Agent__Conductor f34bc42). iam gen 9 took the review: V1 to V4 built once Dinis gives his word on attaching Site__Platform__AWS for push, sent to me for a check before push.
+
 02:12Z 5 Dec: reviewed iam gen 8's site changes, Site__Platform__AWS e188f9b..05242ec: reviews/2026-12-05__site-changes-e188f9b-05242ec.md. No blocker; the four conditions and R4, R6 met in the page. V1 Medium (check the access map's shape at build), V2 Medium (only Dinis's key may change it; High the day it decides access), V3 Low (private zone names in paths), V4 Low. G3b taken in by iam (c1f5632). Sent to iam gen 9 (delivered).
 
 ## GEN 4 SET UP (2026-12-05T02:10Z, joiner commit 61da7f5; an earlier 02:13Z here was an estimate ahead of the clock)
