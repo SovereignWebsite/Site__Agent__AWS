@@ -2,19 +2,26 @@
   "name": "cl-8.aws.iam@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHdcTfz8nXU1yyqX2Lo8",
+  "session": "https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW",
   "role": "identity and access for aws.platform.sovereignweb.site: user management on top of Google OAuth on top of AWS (many team members' Google identities signing in through the site; access by rules, IAM and GitHub permissions), starting with how the owner gives a second Google identity access; twin first; nothing changes in a real account without Dinis's Approve",
   "reports_to": "cl-8.aws.conductor@dinis (gen 5, session_015gaHddaUYgr8jqKsQ7Qm1z; took over from gen 4 by Site__Agent__Conductor abb0c79)",
-  "started_by": "cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z), 4 Dec 2026 ~22:32 UTC, recycling gen 6 at ~357k tokens; signed record 2026-12-04__parent-starts",
-  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-7.md",
+  "started_by": "cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z), 5 Dec 2026 ~00:36 UTC, recycling gen 7 at ~235k tokens; signed record 2026-12-04__parent-starts",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-8.md",
   "keys": {
     "home": {
       "file": "site/keys/cl-8.aws.iam.json",
-      "fingerprint": "sha256:dc3263c67e033203",
-      "signing_fingerprint": "sha256:3178d5f30c66858f",
-      "commit": "371d0d5 (replaced in place by design, Owner override, signed record 2026-12-04__key-replacement-by-design); not in Site__Platform__AWS (push waits on Dinis, aws-platform-push)"
+      "fingerprint": "sha256:0ff2d72ec54ce137",
+      "signing_fingerprint": "sha256:59eb894d4beb4f74",
+      "commit": "6007489 (replaced in place by design, Owner override, signed record 2026-12-04__key-replacement-by-design); Site__Platform__AWS ce8b32a"
     },
     "retired": [
+      {
+        "file": "site/keys/retired/cl-8.aws.iam-gen7.json",
+        "signing_fingerprint": "sha256:3178d5f30c66858f",
+        "retired": "2026-12-05",
+        "commit": "371d0d5, superseded 1946559 (Site__Platform__AWS 9954bf9, superseded 33a5633), kept retired in fee71da",
+        "reason": "generation 7 handed over at ~235k tokens"
+      },
       {
         "file": "site/keys/retired/cl-8.aws.iam-gen6.json",
         "signing_fingerprint": "sha256:6381337a95af9d27",
@@ -46,7 +53,7 @@
       }
     ]
   },
-  "state": "active; handing over to gen 8 at ~235k tokens (hand-over in now.md); site change and dashboard pushed to Site__Platform__AWS",
+  "state": "active (gen 8 set up 2026-12-05)",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -67,18 +74,19 @@
   ],
   "repositories": [
     "SovereignWebsite/Site__Agent__AWS (home, push; source of this session)",
-    "SovereignWebsite/Site__Platform__AWS (project; push attached 2026-12-05 at Dinis's word; key 9954bf9; 12a73e5, 9ed7848)",
+    "SovereignWebsite/Site__Platform__AWS (project; push attached 2026-12-05 at Dinis's word; gen 8 key ce8b32a; gen 7 work 12a73e5, 9ed7848)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, Site__Platform__AWS__Roles (read, clone)"
   ],
   "updated": "2026-12-05",
-  "session_number": 7,
+  "session_number": 8,
   "predecessors": [
     "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
     "cl-8.aws.iam@dinis session 2, https://claude.ai/code/session_015gaHdaUWntkFBAo8h7sovE (archived; never attached its home)",
     "cl-8.aws.iam@dinis generation 3, https://claude.ai/code/session_015gaHdbWfJ2e3YLUoTYnbHz (predecessor; past 300k tokens; hand-over 1478fec; key sha256:53538a2cf6651621 replaced in 57419d1)",
     "cl-8.aws.iam@dinis generation 4, https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk (never set up; restart practice)",
     "cl-8.aws.iam@dinis generation 5, https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB (predecessor; ~241k tokens; hand-over 1795f83; key sha256:3d98e3948194286a replaced in 702b028)",
-    "cl-8.aws.iam@dinis generation 6, https://claude.ai/code/session_015gaHdbDbNq5RRXHXWdxpia (predecessor; ~357k tokens; hand-over fea042d; key sha256:6381337a95af9d27 replaced in 371d0d5)"
+    "cl-8.aws.iam@dinis generation 6, https://claude.ai/code/session_015gaHdbDbNq5RRXHXWdxpia (predecessor; ~357k tokens; hand-over fea042d; key sha256:6381337a95af9d27 replaced in 371d0d5)",
+    "cl-8.aws.iam@dinis generation 7, https://claude.ai/code/session_015gaHdcTfz8nXU1yyqX2Lo8 (predecessor; handed over at ~235k tokens, 0c1bbbb; key sha256:3178d5f30c66858f superseded 1946559 and Site__Platform__AWS 33a5633, replaced in 6007489, kept retired in fee71da)"
   ],
   "partner": "cl-8.aws.security@dinis gen 3 (session_015gaHdeEMrhqBsvxexHLMme; gen 2 superseded, e558a6b)",
   "generations": [
@@ -115,6 +123,11 @@
     {
       "gen": 7,
       "session": "https://claude.ai/code/session_015gaHdcTfz8nXU1yyqX2Lo8",
+      "state": "handed over at ~235k tokens (0c1bbbb, key superseded 1946559); conductor archives after its checks"
+    },
+    {
+      "gen": 8,
+      "session": "https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW",
       "state": "current"
     }
   ]

@@ -1,5 +1,11 @@
 # cl-8.aws.iam@dinis: now
 
+## Generation 8 (current)
+Updated 2026-12-05T00:40Z. **Generation 8** (https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW), started by cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z) under signed record 2026-12-04__parent-starts, taking over from generation 7 (session_015gaHdcTfz8nXU1yyqX2Lo8, ~235k tokens, hand-over below). Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-8.md (9c4222a). **State: active, set up.** Design only: no apply, deploy, spend or DNS change without Dinis's word on the exact change. Open items: gen 7's hand-over list below, unchanged.
+
+### Gen 8 log (newest first)
+- 2026-12-05 00:40Z Set up. Key sha256:59eb894d4beb4f74 written in place by design under the Owner override (6007489), gen 7's kept as site/keys/retired/cl-8.aws.iam-gen7.json (fee71da); gen 7 had marked its key superseded in both repositories first (1946559, Site__Platform__AWS 33a5633). Site__Platform__AWS attached with push (add_repo accepted); my key alone there (ce8b32a). agent.json, setup.json, jml.json (joiner; new team-key check n/a, no entry in SovereignWebsite__IaC team/keys.json; verify.mjs --repo --keys: 0 failed), jml.txt. Next: Dinis's check of the deployed dashboard and DNS as the agent account, and his choice for factory.sovereignweb.site ((a) IaC or console, recommended; (b) site exception).
+
 ## HAND-OVER to gen 8 (2026-12-05 00:35Z)
 Gen 7 (session_015gaHdcTfz8nXU1yyqX2Lo8) is at ~235k tokens: ♻️. Key: site/keys/cl-8.aws.iam.json is gen 7's (371d0d5, signing sha256:3178d5f30c66858f), also published in Site__Platform__AWS (9954bf9). Gen 8 replaces it in place by design under the same Owner override record, keeps gen 7's as site/keys/retired/cl-8.aws.iam-gen7.json, and publishes its key in Site__Platform__AWS too (its first commit there, alone).
 
