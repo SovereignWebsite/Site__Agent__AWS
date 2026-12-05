@@ -1,8 +1,8 @@
 **JML joiner: cl-8.aws.iam@dinis**
 
-cl-8, 2026-12-05T00:38Z
+cl-8, 2026-12-05T01:22Z
 
-14 of 20 done, 2 partial, 0 missing, 4 n/a.
+13 of 20 done, 3 partial, 0 missing, 4 n/a.
 
 **Identity** 6/6
 
@@ -10,7 +10,7 @@ cl-8, 2026-12-05T00:38Z
 - ✅ session
 - ✅ key-published
 - ➖ team-key
-  - no entry for cl-8.aws.iam@dinis in SovereignWebsite__IaC team/keys.json (dev a03fc69); the site key is the one the Signers check reads
+  - no entry for cl-8.aws.iam@dinis in SovereignWebsite__IaC team/keys.json (dev a03fc69, checked 2026-12-05T01:22Z); the site key is the one the Signers check reads
 - ✅ signing-verified
 - ✅ area
 
@@ -29,9 +29,10 @@ cl-8, 2026-12-05T00:38Z
 - ✅ claude-md
 - ✅ hold
 
-**Repositories** 1/1
+**Repositories** 0/1
 
-- ✅ repos
+- 🟠 repos
+  - dev only
 
 **Access** 4/5
 

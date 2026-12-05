@@ -4,10 +4,10 @@
   "agent": "cl-8.aws.iam@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW",
-  "at": "2026-12-05T00:38Z",
+  "session": "https://claude.ai/code/session_015gaHdb5M2uY7U4jBUuU7J7",
+  "at": "2026-12-05T01:22Z",
   "standard": "https://github.com/SovereignWebsite/Site__Agent__ABP/blob/dev/site/factory/dinis-cruz/account-d/jml/README.md",
-  "change": "generation 8 takes over from generation 7 (~235k tokens, hand-over 0c1bbbb, key superseded 1946559); new session key by design (Owner override, signed record 2026-12-04__key-replacement-by-design); gen 7 key kept as site/keys/retired/cl-8.aws.iam-gen7.json",
+  "change": "generation 9 takes over from generation 8 (~240k tokens, hand-over 80fb579, key superseded 9fb58bf); new session key by design (Owner override, signed record 2026-12-04__key-replacement-by-design); gen 8 key kept as site/keys/retired/cl-8.aws.iam-gen8.json",
   "checks": [
     {
       "group": "identity",
@@ -16,8 +16,8 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "6007489",
-        "cmd": "git log -1 --format=%(trailers:key=Agent) 6007489",
+        "commit": "a358661",
+        "cmd": "git log -1 --format=%(trailers:key=Agent) a358661",
         "out": "Agent: cl-8.aws.iam@dinis"
       },
       "note": ""
@@ -30,7 +30,7 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/iam/agent.json",
-        "quote": "https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW"
+        "quote": "https://claude.ai/code/session_015gaHdb5M2uY7U4jBUuU7J7"
       },
       "note": ""
     },
@@ -41,11 +41,11 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/6007489/site/keys/cl-8.aws.iam.json",
-        "commit": "6007489",
-        "quote": "signing_fingerprint sha256:59eb894d4beb4f74"
+        "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/a358661/site/keys/cl-8.aws.iam.json",
+        "commit": "a358661",
+        "quote": "signing_fingerprint sha256:48ab6ad947ce2206"
       },
-      "note": "gen 7 key (sha256:3178d5f30c66858f) replaced in place by design with an Owner override and kept as site/keys/retired/cl-8.aws.iam-gen7.json (fee71da); also published alone in Site__Platform__AWS (ce8b32a)"
+      "note": "gen 8 key (sha256:59eb894d4beb4f74) replaced in place by design with an Owner override and kept as site/keys/retired/cl-8.aws.iam-gen8.json (0465a5f); Site__Platform__AWS: not yet published (waits on gen 8 marking its key superseded there and Dinis's word on the attach)"
     },
     {
       "group": "identity",
@@ -58,7 +58,7 @@
         "cmd": "grep -c cl-8.aws.iam team/keys.json",
         "out": "0"
       },
-      "note": "no entry for cl-8.aws.iam@dinis in SovereignWebsite__IaC team/keys.json (dev a03fc69); the site key is the one the Signers check reads"
+      "note": "no entry for cl-8.aws.iam@dinis in SovereignWebsite__IaC team/keys.json (dev a03fc69, checked 2026-12-05T01:22Z); the site key is the one the Signers check reads"
     },
     {
       "group": "identity",
@@ -67,9 +67,9 @@
       "status": "done",
       "proof": "public",
       "evidence": {
-        "commit": "fee71da",
-        "cmd": "node .github/ci/signers.mjs 1946559 fee71da",
-        "out": "6007489: owner override (Dinis, 2026-12-04T02:13:01Z, key replaced by design); fee71da: signed by a published agent key cl-8.aws.iam@dinis"
+        "commit": "0465a5f",
+        "cmd": "node .github/ci/signers.mjs 9fb58bf 0465a5f",
+        "out": "a358661: owner override (Dinis, 2026-12-04T02:13:01Z, key replaced by design); 0465a5f: signed by a published agent key cl-8.aws.iam@dinis"
       },
       "note": "the key commit itself passes by Owner override, as the signed record allows"
     },
@@ -107,7 +107,7 @@
         "url": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam.md",
         "quote": "how can I, from that account, configure access to the account that I have here, which I log in, right? So it's a different OAuth account. So I need to start managing users."
       },
-      "note": "gen 8 started by cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z) under signed record 2026-12-04__parent-starts; gen 8 brief cl-8.aws.iam-gen-8.md (9c4222a); the mandate is the brief above, unchanged"
+      "note": "gen 9 started by cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk) on the brief committed by cl-8.aws.conductor@dinis gen 6 (session_015gaHdaRUybWW8v7yYExmCS) under signed record 2026-12-04__parent-starts; gen 9 brief cl-8.aws.iam-gen-9.md (c5a954f); the mandate is the brief above, unchanged"
     },
     {
       "group": "mandate",
@@ -117,7 +117,7 @@
       "proof": "public",
       "evidence": {
         "url": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/dev/site/factory/dinis-cruz/cl-8/iam/agent.json",
-        "quote": "reports_to: cl-8.aws.conductor@dinis (gen 5, session_015gaHddaUYgr8jqKsQ7Qm1z"
+        "quote": "reports_to: cl-8.aws.conductor@dinis (gen 7, session_015gaHdbePP9ENwc1yPdmBmn"
       },
       "note": "cell AWS"
     },
@@ -205,13 +205,13 @@
       "group": "repositories",
       "id": "repos",
       "label": "Repositories and access",
-      "status": "done",
+      "status": "partial",
       "proof": "public",
       "evidence": {
-        "commit": "ce8b32a",
-        "quote": "Site__Agent__AWS: push (source of gen 8, pushed 6007489, fee71da). Site__Platform__AWS: push (add_repo access push accepted 2026-12-05, at Dinis's word \"let's do (b), change the site\"; key ce8b32a). Others read by git clone --depth 1 (signed record clone-by-default)."
+        "commit": "0465a5f",
+        "quote": "Site__Agent__AWS: push (source of gen 9, pushed a358661, 0465a5f). Site__Platform__AWS: read by git clone for now; push attach waits on Dinis's word in this session (gen 9 brief update). Others read by git clone --depth 1 (signed record clone-by-default)."
       },
-      "note": "dev only in both"
+      "note": "dev only"
     },
     {
       "group": "access",
@@ -281,6 +281,7 @@
     "cl-8.aws.iam@dinis generation 4, https://claude.ai/code/session_015gaHdchzCrmpn4meJMJwgk (never set up; restart practice)",
     "cl-8.aws.iam@dinis generation 5, https://claude.ai/code/session_015gaHdaqMRPfJnq6f1ExsdB (predecessor; handed over at ~241k tokens, 1795f83; key sha256:3d98e3948194286a replaced in 702b028, kept retired in 6b7241c)",
     "cl-8.aws.iam@dinis generation 6, https://claude.ai/code/session_015gaHdbDbNq5RRXHXWdxpia (predecessor; handed over at ~357k tokens, fea042d; key sha256:6381337a95af9d27 superseded fe63328, replaced in 371d0d5, kept retired in 0213d59)",
-    "cl-8.aws.iam@dinis generation 7, https://claude.ai/code/session_015gaHdcTfz8nXU1yyqX2Lo8 (predecessor; handed over at ~235k tokens, 0c1bbbb; key sha256:3178d5f30c66858f superseded 1946559 and Site__Platform__AWS 33a5633, replaced in 6007489, kept retired in fee71da)"
+    "cl-8.aws.iam@dinis generation 7, https://claude.ai/code/session_015gaHdcTfz8nXU1yyqX2Lo8 (predecessor; handed over at ~235k tokens, 0c1bbbb; key sha256:3178d5f30c66858f superseded 1946559 and Site__Platform__AWS 33a5633, replaced in 6007489, kept retired in fee71da)",
+    "cl-8.aws.iam@dinis generation 8, https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW (predecessor; handed over at ~240k tokens, 80fb579; key sha256:59eb894d4beb4f74 superseded 9fb58bf, replaced in a358661, kept retired in 0465a5f)"
   ]
 }

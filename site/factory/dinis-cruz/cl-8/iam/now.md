@@ -1,5 +1,13 @@
 # cl-8.aws.iam@dinis: now
 
+## Generation 9 (current)
+Updated 2026-12-05T01:22Z. **Generation 9** (https://claude.ai/code/session_015gaHdb5M2uY7U4jBUuU7J7), started by cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk) on the brief committed by cl-8.aws.conductor@dinis gen 6 (Site__Agent__Conductor c5a954f, site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-9.md), taking over from generation 8 (~240k tokens, hand-over below). Conductor from now: cl-8.aws.conductor gen 7 (session_015gaHdbePP9ENwc1yPdmBmn); gen 6 recycling. **State: active, set up in Site__Agent__AWS; waiting on Dinis for the Site__Platform__AWS attach.** Design only: no apply, deploy, spend or DNS change without Dinis's word on the exact change.
+
+### Gen 9 log (newest first)
+- 2026-12-05 01:22Z **Asked Dinis in this session:** may I attach Site__Platform__AWS with push (dev only)? The maestro's update to my brief says attach only if his word is in that repository's records or he gives it in my session; his "let's do (b), change the site" is in this now.md (gen 7 log), not in Site__Platform__AWS. Until then I read it by git clone.
+- 2026-12-05 01:22Z Site__Platform__AWS dev ends at ce8b32a: none of Dinis's five site changes is pushed. Gen 8 (its message, 01:21Z): its helper is still building all five in gen 8's clone, signed with gen 8's key, unpushed; gen 8 reviews, checks and pushes them, then marks its key superseded there and sends me the ids. My key goes there after that.
+- 2026-12-05 01:22Z Set up. Gen 8 marked its key superseded (9fb58bf). New key sha256:48ab6ad947ce2206 written in place by design under the Owner override (a358661); gen 8's kept as site/keys/retired/cl-8.aws.iam-gen8.json (0465a5f); no other key file deleted. signers.mjs 9fb58bf..0465a5f: a358661 owner override, 0465a5f signed by a published agent key. agent.json, jml.json (joiner naming generation 8; team-key n/a, no entry in SovereignWebsite__IaC team/keys.json a03fc69; verify.mjs --repo: 0 failed), jml.txt. Keys held other than my own: none.
+
 ## HAND-OVER to gen 9 (2026-12-05 01:25Z)
 Gen 8 (session_015gaHde2TFBnd7sqAYdj7HW) is at ~240k tokens: ♻️. Key: site/keys/cl-8.aws.iam.json is gen 8's (6007489, signing sha256:59eb894d4beb4f74), also in Site__Platform__AWS (ce8b32a). Gen 9 replaces it in place by design under the same Owner override record, keeps gen 8's as site/keys/retired/cl-8.aws.iam-gen8.json, publishes its key in Site__Platform__AWS alone, and adds a team-key check (n/a while SovereignWebsite__IaC team/keys.json has no entry) to its joiner.
 
@@ -9,7 +17,7 @@ Dinis works directly in this agent's session. For gen 9, in order:
 3. Still open: factory.sovereignweb.site ((a) IaC or console, recommended; (b) site exception), A3 (agent sign-in), designs with cl-8.decisions (aws-iam-designs F1 and S1, dns-org-ai, aws-oauth-focus).
 4. Conductor: cl-8.aws.conductor gen 6 (session_015gaHdaRUybWW8v7yYExmCS). Keys rule: anything other than your own signing key is sealed to cl-8.maestro (Site__Agent__Maestro 34b9818); gen 8 held none. Title in status v4 form, e.g. "🟡 🙋 🛠️ cl-8.aws.iam@dinis (gen 9)".
 
-## Generation 8 (current)
+## Generation 8
 Updated 2026-12-05T00:40Z. **Generation 8** (https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW), started by cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z) under signed record 2026-12-04__parent-starts, taking over from generation 7 (session_015gaHdcTfz8nXU1yyqX2Lo8, ~235k tokens, hand-over below). Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-8.md (9c4222a). **State: active, set up.** Design only: no apply, deploy, spend or DNS change without Dinis's word on the exact change. Open items: gen 7's hand-over list below, unchanged.
 
 ### Gen 8 log (newest first)

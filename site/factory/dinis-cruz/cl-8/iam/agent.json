@@ -2,19 +2,26 @@
   "name": "cl-8.aws.iam@dinis",
   "account": "cl-8",
   "cell": "AWS",
-  "session": "https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW",
+  "session": "https://claude.ai/code/session_015gaHdb5M2uY7U4jBUuU7J7",
   "role": "identity and access for aws.platform.sovereignweb.site: user management on top of Google OAuth on top of AWS (many team members' Google identities signing in through the site; access by rules, IAM and GitHub permissions), starting with how the owner gives a second Google identity access; twin first; nothing changes in a real account without Dinis's Approve",
-  "reports_to": "cl-8.aws.conductor@dinis (gen 6, session_015gaHdaRUybWW8v7yYExmCS; gen 5 archived)",
-  "started_by": "cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z), 5 Dec 2026 ~00:36 UTC, recycling gen 7 at ~235k tokens; signed record 2026-12-04__parent-starts",
-  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-8.md",
+  "reports_to": "cl-8.aws.conductor@dinis (gen 7, session_015gaHdbePP9ENwc1yPdmBmn; gen 6 session_015gaHdaRUybWW8v7yYExmCS recycling)",
+  "started_by": "cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk), 5 Dec 2026 ~01:20 UTC, on the brief committed by cl-8.aws.conductor@dinis gen 6 under signed record 2026-12-04__parent-starts, recycling gen 8 at ~240k tokens",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-9.md",
   "keys": {
     "home": {
       "file": "site/keys/cl-8.aws.iam.json",
-      "fingerprint": "sha256:0ff2d72ec54ce137",
-      "signing_fingerprint": "sha256:59eb894d4beb4f74",
-      "commit": "6007489 (replaced in place by design, Owner override, signed record 2026-12-04__key-replacement-by-design); Site__Platform__AWS ce8b32a"
+      "fingerprint": "sha256:b7d17e2b00c0a649",
+      "signing_fingerprint": "sha256:48ab6ad947ce2206",
+      "commit": "a358661 (replaced in place by design, Owner override, signed record 2026-12-04__key-replacement-by-design); Site__Platform__AWS: not yet"
     },
     "retired": [
+      {
+        "file": "site/keys/retired/cl-8.aws.iam-gen8.json",
+        "signing_fingerprint": "sha256:59eb894d4beb4f74",
+        "retired": "2026-12-05",
+        "commit": "6007489, superseded 9fb58bf (Site__Platform__AWS ce8b32a, not yet superseded there), kept retired in 0465a5f",
+        "reason": "generation 8 handed over at ~240k tokens"
+      },
       {
         "file": "site/keys/retired/cl-8.aws.iam-gen7.json",
         "signing_fingerprint": "sha256:3178d5f30c66858f",
@@ -53,7 +60,7 @@
       }
     ]
   },
-  "state": "active (gen 8 set up 2026-12-05)",
+  "state": "active (gen 9 set up 2026-12-05)",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -129,6 +136,7 @@
       "gen": 8,
       "session": "https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW",
       "state": "current"
-    }
+    },
+    "cl-8.aws.iam@dinis generation 8, https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW (predecessor; handed over at ~240k tokens, 80fb579; key sha256:59eb894d4beb4f74 superseded 9fb58bf, replaced in a358661, kept retired in 0465a5f)"
   ]
 }
