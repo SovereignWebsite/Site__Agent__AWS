@@ -1,5 +1,14 @@
 # cl-8.aws.iam@dinis: now
 
+## HAND-OVER to gen 9 (2026-12-05 01:25Z)
+Gen 8 (session_015gaHde2TFBnd7sqAYdj7HW) is at ~240k tokens: ♻️. Key: site/keys/cl-8.aws.iam.json is gen 8's (6007489, signing sha256:59eb894d4beb4f74), also in Site__Platform__AWS (ce8b32a). Gen 9 replaces it in place by design under the same Owner override record, keeps gen 8's as site/keys/retired/cl-8.aws.iam-gen8.json, publishes its key in Site__Platform__AWS alone, and adds a team-key check (n/a while SovereignWebsite__IaC team/keys.json has no entry) to its joiner.
+
+Dinis works directly in this agent's session. For gen 9, in order:
+1. **Site changes Dinis asked for at ~01:20Z** (gen 8 log entry below, items 1 to 5): a helper in gen 8's session is building them in Site__Platform__AWS dev (DNS and Stacks split, home grid, small account chip with Sign out and Screenshot mode on the left, zone detail full view, path URLs with the 404.html trick, Use cases page). Gen 8 reviews and pushes them if it can; check Site__Platform__AWS dev log for what landed, then show Dinis screenshots and ask for his view.
+2. **Item 6, his question:** how the UI can show only what the signed-in account can use. Gen 8's answer (to confirm with him): probe each role in the site's catalogue with sts:AssumeRoleWithWebIdentity at sign-in (free; a refusal means no access; CloudTrail records it; nothing published that maps people to roles), then a "Show only what I can use" setting hides or dims the rest. Not built: waits on his yes and a security check (cl-8.aws.security).
+3. Still open: factory.sovereignweb.site ((a) IaC or console, recommended; (b) site exception), A3 (agent sign-in), designs with cl-8.decisions (aws-iam-designs F1 and S1, dns-org-ai, aws-oauth-focus).
+4. Conductor: cl-8.aws.conductor gen 6 (session_015gaHdaRUybWW8v7yYExmCS). Keys rule: anything other than your own signing key is sealed to cl-8.maestro (Site__Agent__Maestro 34b9818); gen 8 held none. Title in status v4 form, e.g. "🟡 🙋 🛠️ cl-8.aws.iam@dinis (gen 9)".
+
 ## Generation 8 (current)
 Updated 2026-12-05T00:40Z. **Generation 8** (https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW), started by cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z) under signed record 2026-12-04__parent-starts, taking over from generation 7 (session_015gaHdcTfz8nXU1yyqX2Lo8, ~235k tokens, hand-over below). Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-8.md (9c4222a). **State: active, set up.** Design only: no apply, deploy, spend or DNS change without Dinis's word on the exact change. Open items: gen 7's hand-over list below, unchanged.
 
