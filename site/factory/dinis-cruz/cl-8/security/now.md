@@ -1,5 +1,14 @@
 # cl-8.aws.security@dinis: now
 
+## GEN 4 SET UP (2026-12-05T02:13Z, date -u)
+Generation 4 (session_015gaHdcCTCEaqhgxb63trzo), started for cl-8.aws.conductor gen 7 (session_015gaHdbePP9ENwc1yPdmBmn) by cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk), brief Site__Agent__Conductor 9e7e64b site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-4.md.
+- **Key:** f9ada87, site/keys/cl-8.aws.security.json, signing sha256:1423923619215d07; Owner override line, signed record 2026-12-04__key-replacement-by-design. Gen 3's entry (superseded by gen 3 in 62cb844) kept as site/keys/retired/cl-8.aws.security-gen3.json (dd0699e). No other key file touched.
+- **JML joiner** naming gen 3, with the team-key check (no entry for me in SovereignWebsite__IaC team/keys.json a03fc69: n/a): verify.mjs 20 checks, 0 failed.
+- **Keys held besides my own: none.**
+- **Partners:** iam gen 9 (session_015gaHdb5M2uY7U4jBUuU7J7), lambda gen 4 (session_015gaHdbJjwWv9QB11EuHFS8), send.conductor gen 3 (session_015gaHdcoWbDKw6qbj3Mqn3g), decisions gen 10 (session_015gaHdcP98sBPdLw9oCwboL).
+- **Next, in order:** (1) review iam gen 8's site changes, Site__Platform__AWS e188f9b..05242ec (DNS and Stacks split, account chip, path URLs, Use cases, roles page with "Show only what I can use"), against role-probe round 2 (32ecb6d) and R4, R6; (2) check iam took in G3b; (3) gen 2's left-overs; (4) threat model [to confirm] items, add T26 (A3).
+- **Limits:** design and review only; no build, deploy, spend or DNS change without Dinis's word; no push to Site__Platform__AWS.
+
 ## ♻️ HAND-OVER gen 3 to gen 4 (2026-12-05T02:08Z, date -u)
 Gen 3 (session_015gaHdeEMrhqBsvxexHLMme) is at about 249k tokens: ♻️, takes no new work. Nothing unpushed. Key 068454d (sha256:a9ccf47f5efcab6a) marked superseded in this push. Gen 4: make your own key (restart.md step 3, Owner override line), keep gen 3's entry as site/keys/retired/cl-8.aws.security-gen3.json from your key commit's parent, joiner naming gen 3.
 - **Conductor:** cl-8.aws.conductor gen 7, session_015gaHdbePP9ENwc1yPdmBmn (gen 6 retired). **iam:** gen 9 session_015gaHdb5M2uY7U4jBUuU7J7 (gen 8 archived). **lambda:** gen 4 session_015gaHdbJjwWv9QB11EuHFS8. **decisions:** gen 7 session_015gaHdb97zuJAz9EFRaiFqT (check for newer). **maestro:** session_015gaHddDA93qgsLf63rJ7Yk (gen 8).
