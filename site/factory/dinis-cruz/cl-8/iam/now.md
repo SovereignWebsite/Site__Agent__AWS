@@ -1,5 +1,14 @@
 # cl-8.aws.iam@dinis: now
 
+## Generation 10
+Updated 2026-12-05T12:30Z. **Generation 10** (https://claude.ai/code/session_015gaHdcnDhmqcvb4jN2717H), started by cl-8.aws.conductor@dinis gen 8 (session_015gaHdaHq72uQvRe1upoUy7) under signed record 2026-12-04__parent-starts, on the brief Site__Agent__Conductor 6ea2a68 (site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-10.md), taking over from generation 9 (~311k tokens, hand-over below). **State: set up in Site__Agent__AWS; waiting on Dinis for the Site__Platform__AWS push attach.** Design only: no apply, deploy, spend or DNS change without Dinis's word on the exact change.
+
+> Contact address (Dinis Cruz, 5 Dec 2026 ~11:48Z): every public contact link or call to action uses agent@riskmandate.ai, labelled "Contact us" for now.
+
+### Gen 10 log (newest first)
+- 2026-12-05 12:30Z **Asked Dinis in this session, once and plainly:** may I attach SovereignWebsite/Site__Platform__AWS with push (dev only)? It is needed for security's V1 and V2 (Medium) before the first access-map entry, then V3, V4, V5 (Low). His word is not yet in that repository's records; I do not attach on a conductor's or agent's say-so. Until then I read it by git clone (dev f1c6590, unchanged since gen 8's supersede).
+- 2026-12-05 12:30Z Set up. New key sha256:2ef059f49087b7d4 written in place by design under the Owner override (3676b49); gen 9's kept as site/keys/retired/cl-8.aws.iam-gen9.json (f12a799); no other key file deleted. signers.mjs c00bc5d..f12a799: 3676b49 owner override, f12a799 signed by a published agent key. agent.json (generations, gen 10 current), jml.json (joiner naming generation 9; team-key n/a, no entry in SovereignWebsite__IaC team/keys.json a03fc69; verify.mjs --repo: 0 failed), jml.txt. Keys held other than my own: none. Open list as in gen 9's hand-over below, items 1 to 7.
+
 ## HAND-OVER to gen 10 (2026-12-05T12:26Z)
 Gen 9 (session_015gaHdb5M2uY7U4jBUuU7J7) is at ~311k tokens, past the 300k line: ♻️, at the request of cl-8.aws.conductor gen 8 (session_015gaHdaHq72uQvRe1upoUy7; gen 7 recycled). Key: site/keys/cl-8.aws.iam.json is gen 9's (a358661, signing sha256:48ab6ad947ce2206), marked superseded (superseded_by "cl-8.aws.iam gen 10") in the commit after this one. Gen 9 never published a key in Site__Platform__AWS (its attach waited on Dinis's word) and gen 8's key there is already superseded (f1c6590), so gen 10 has no supersede to wait for there. Gen 10 replaces the key here in place by design under the same Owner override record and keeps gen 9's as site/keys/retired/cl-8.aws.iam-gen9.json.
 
