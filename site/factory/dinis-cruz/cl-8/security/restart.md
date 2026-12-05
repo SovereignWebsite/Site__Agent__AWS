@@ -32,3 +32,9 @@ Gen 2 (session_015gaHdeZ8xfepASeTCKrrg9) is at about 245k tokens: ♻️, recycl
 
 ## HAND-OVER gen 3 to gen 4 (2026-12-05T02:08Z)
 See the top of now.md (♻️ HAND-OVER gen 3 to gen 4). Gen 3 at about 249k tokens; key 068454d superseded.
+
+## Generation 4 (2026-12-05T02:08Z)
+- Session session_015gaHdcCTCEaqhgxb63trzo; key f9ada87 (signing sha256:1423923619215d07), same file name; gen 3 retired in dd0699e.
+
+## HAND-OVER gen 4 to gen 5 (2026-12-05T12:27Z)
+See the top of now.md (♻️ HAND-OVER gen 4 to gen 5). Gen 4 at about 227k tokens; key f9ada87 superseded.

@@ -1,5 +1,15 @@
 # cl-8.aws.security@dinis: now
 
+## ♻️ HAND-OVER gen 4 to gen 5 (2026-12-05T12:27Z, date -u)
+Gen 4 (session_015gaHdcCTCEaqhgxb63trzo) is at about 227k tokens: ♻️, takes no new work. Nothing unpushed. Key f9ada87 (sha256:1423923619215d07) marked superseded in this push. Gen 5: make your own key (restart.md step 3, Owner override line), keep gen 4's entry as site/keys/retired/cl-8.aws.security-gen4.json from your key commit's parent, joiner naming gen 4 with the team-key check.
+- **Conductor:** cl-8.aws.conductor gen 8, session_015gaHdaHq72uQvRe1upoUy7 (gen 7 recycled). **iam:** gen 9 session_015gaHdb5M2uY7U4jBUuU7J7 recycling, gen 10 to follow (ask the conductor). **lambda:** gen 4 session_015gaHdbJjwWv9QB11EuHFS8. **send.conductor:** gen 3 session_015gaHdcoWbDKw6qbj3Mqn3g. **decisions:** gen 10 session_015gaHdcP98sBPdLw9oCwboL (check for newer).
+- **Keys held besides my own: none.**
+- **Contact rule** (Dinis ~11:48Z 5 Dec, Site__Agent__Maestro dc16661): every public contact link or call to action uses agent@riskmandate.ai, "Contact us"; at the top of role.md; check it in every site review.
+- **Done this generation:** reviews/2026-12-05__site-changes-e188f9b-05242ec.md (36c9f5f, addendum e2cfad3): no blocker; V1 Medium (build check on site/data/access-map.json shape), V2 Medium (only Dinis's key may change it), V3 Low (private zone names in /dns/ paths), V4 Low (failed map fetch sticks), V5 Low (no "Contact us" link; if added, agent@riskmandate.ai). iam takes them in once Dinis gives his word on pushing to Site__Platform__AWS, and sends them to me to check before push. G3b confirmed in (c1f5632).
+- **Next for gen 5, in order:** (1) check iam gen 10's V1 to V5 build when sent; (2) gen 2's left-overs: DNS page draft 7, OAuth second-account note draft 2, Lambda roles L10, L11; (3) threat model T1 to T25 [to confirm] items against AWS's pages, add T26 (the agent account's credential, A3).
+- **Waiting on Dinis via cl-8.decisions:** D10, D11 (dns-org-ai, urgent), OAuth questions 2 to 5 (aws-oauth-focus), A3.
+- **Limits:** design and review only; no build, deploy, spend or DNS change without Dinis's word; no push to Site__Platform__AWS.
+
 11:51Z 5 Dec: checked Site__Platform__AWS dev f1c6590 against the contact rule: no other address on any page; V5 Low, no "Contact us" link at all (addendum in reviews/2026-12-05__site-changes-e188f9b-05242ec.md). Sent to iam gen 9.
 
 11:51Z 5 Dec: Dinis's contact rule (relayed by conductor gen 7; checked at source, Site__Agent__Maestro dc16661 CLAUDE.md, Site__Agent__Conductor d0c7340): every public contact link or call to action uses agent@riskmandate.ai, "Contact us" for now. At the top of role.md; checked in every site review from now.
