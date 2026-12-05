@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+01:56Z 5 Dec: Dinis accepted the hashed key (gen 8's session ~01:55Z, relayed by iam gen 9: "yes, go with the hash"), with round 2's four conditions. Next: check the push in Site__Platform__AWS against 32ecb6d.
+
 01:54Z 5 Dec: role probe dropped by Dinis (~01:35Z, gen 8's session) for a public access map; round 2 of reviews/2026-12-05__role-probe.md: key by the first 8 hex of SHA-256 of the subject, not its last five digits (part of the id); a display-only map leaks little; four conditions. Sent to iam gen 9 and gen 8.
 
 01:25Z 5 Dec: reviewed the role probe design (cl-8.aws.iam gen 8, at Dinis's word in its session): reviews/2026-12-05__role-probe.md. R1 High (probe returns live credentials for every role: deny-all session policy, drop the keys), R2 High (everyday client only), R3 to R7. Sent to iam gen 8 and gen 9.
