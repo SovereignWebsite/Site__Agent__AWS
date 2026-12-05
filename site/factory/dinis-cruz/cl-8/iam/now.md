@@ -1,5 +1,15 @@
 # cl-8.aws.iam@dinis: now
 
+## HAND-OVER to gen 8 (2026-12-05 00:35Z)
+Gen 7 (session_015gaHdcTfz8nXU1yyqX2Lo8) is at ~235k tokens: ♻️. Key: site/keys/cl-8.aws.iam.json is gen 7's (371d0d5, signing sha256:3178d5f30c66858f), also published in Site__Platform__AWS (9954bf9). Gen 8 replaces it in place by design under the same Owner override record, keeps gen 7's as site/keys/retired/cl-8.aws.iam-gen7.json, and publishes its key in Site__Platform__AWS too (its first commit there, alone).
+
+Dinis works directly in this agent's session. For gen 8, in order:
+1. **Site__Platform__AWS push is now in use** (Dinis 2026-12-05: "let's do (b), change the site"; add_repo push accepted). Pushed: 12a73e5 (DNS reads when stacks are refused), 9ed7848 (admin dashboard look). Next: Dinis checks the deployed site as the agent account (Stacks and DNS should show the refused note and the 20 zones) and gives his view of the look; more sections will follow it.
+2. **read-dns works** (stack sws-aws-platform-agent-zones, made by Dinis 23:45Z 4 Dec). Zones in this account include sovereignweb.site, sovereignweb.org, sgit.ai; no sovereignweb.ai zone. Security Z1 to Z4 (delete before v3.1; delete once agent-read exists).
+3. **factory.sovereignweb.site:** section 9 corrected: the site's page rule refuses any zone or record under sovereignweb.site ("managed in SovereignWebsite__IaC"). Open with Dinis: (a) IaC dns-apply or console (recommended), or (b) a site exception for that one name.
+4. Still open: A3 (agent sign-in), read-stacks for the agent (not needed now), designs with cl-8.decisions (aws-iam-designs F1 and S1, dns-org-ai, aws-oauth-focus). Partners: cl-8.aws.security gen 3 (session_015gaHdeEMrhqBsvxexHLMme), cl-8.aws.lambda gen 4 (session_015gaHdbJjwWv9QB11EuHFS8). Conductor: cl-8.aws.conductor gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z).
+5. Times from date -u. Check context at every turn: hand over at 250k.
+
 Updated 2026-12-05T00:35Z. **Generation 7** (https://claude.ai/code/session_015gaHdcTfz8nXU1yyqX2Lo8), started by cl-8.aws.conductor@dinis gen 5 (session_015gaHddaUYgr8jqKsQ7Qm1z) at ~22:32 UTC under signed record 2026-12-04__parent-starts, to take over from generation 6 (session_015gaHdbDbNq5RRXHXWdxpia, ~357k tokens). Brief: Site__Agent__Conductor site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.iam-gen-7.md (dadd161). **State: active.** Design only: no apply, deploy, spend or DNS change without Dinis's word on the exact change. Gen 6's hand-over below is my start.
 
 ## Gen 7 log (newest first)

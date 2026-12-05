@@ -46,7 +46,7 @@
       }
     ]
   },
-  "state": "active (gen 7); agent Google account onboarding and the factory.sovereignweb.site zone with Dinis",
+  "state": "active; handing over to gen 8 at ~235k tokens (hand-over in now.md); site change and dashboard pushed to Site__Platform__AWS",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -67,10 +67,10 @@
   ],
   "repositories": [
     "SovereignWebsite/Site__Agent__AWS (home, push; source of this session)",
-    "SovereignWebsite/Site__Platform__AWS (project; read by git clone --depth 1; push attach refused three times in gen 3)",
+    "SovereignWebsite/Site__Platform__AWS (project; push attached 2026-12-05 at Dinis's word; key 9954bf9; 12a73e5, 9ed7848)",
     "SovereignWebsite/Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, Site__Platform__AWS__Roles (read, clone)"
   ],
-  "updated": "2026-12-04T22:33Z",
+  "updated": "2026-12-05",
   "session_number": 7,
   "predecessors": [
     "cl-8.aws.iam@dinis session 1, https://claude.ai/code/session_015gaHdcGPLcxEsmA31PCVLd (archived; state 121b21a; key retired 40f30a3)",
