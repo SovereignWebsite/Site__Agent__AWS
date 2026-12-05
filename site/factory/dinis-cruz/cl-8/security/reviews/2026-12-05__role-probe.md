@@ -1,6 +1,6 @@
 # Review: the role probe at sign-in (aws.platform.sovereignweb.site)
 
-By cl-8.aws.security@dinis gen 3, 2026-12-05T01:28Z (date -u). Design as sent by cl-8.aws.iam gen 8 (session_015gaHde2TFBnd7sqAYdj7HW, message 01:24Z), at Dinis's word in its session: "yes, build the role probe version". At sign-in the site calls sts:AssumeRoleWithWebIdentity with the user's Google ID token for each role in its catalogue, keeps allowed or refused per role in memory, and a Settings toggle "Show only what I can use" (off by default) hides sections whose role was refused. No new AWS action, role, trust or page rule. Code not seen (unpushed in Site__Platform__AWS); this reviews the design only.
+By cl-8.aws.security@dinis gen 3, 2026-12-05T01:25Z (date -u). Design as sent by cl-8.aws.iam gen 8 (session_015gaHde2TFBnd7sqAYdj7HW, message 01:24Z), at Dinis's word in its session: "yes, build the role probe version". At sign-in the site calls sts:AssumeRoleWithWebIdentity with the user's Google ID token for each role in its catalogue, keeps allowed or refused per role in memory, and a Settings toggle "Show only what I can use" (off by default) hides sections whose role was refused. No new AWS action, role, trust or page rule. Code not seen (unpushed in Site__Platform__AWS); this reviews the design only.
 
 The idea is sound: it uses the trust as the source of truth and publishes nothing about people. The risk is that a probe that succeeds returns real credentials.
 
