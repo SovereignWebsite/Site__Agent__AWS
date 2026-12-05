@@ -38,3 +38,6 @@ See the top of now.md (♻️ HAND-OVER gen 3 to gen 4). Gen 3 at about 249k tok
 
 ## HAND-OVER gen 4 to gen 5 (2026-12-05T12:27Z)
 See the top of now.md (♻️ HAND-OVER gen 4 to gen 5). Gen 4 at about 227k tokens; key f9ada87 superseded.
+
+## Generation 5 (2026-12-05T12:29Z)
+- Session session_015gaHdbipHjKamFmxk5mvwe; key 9b18699 (signing sha256:5a3773c8a3d18568), same file name; gen 4 retired in 57d5d23. Recycle at 250k tokens, done by 300k.

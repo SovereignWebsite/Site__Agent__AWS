@@ -1,5 +1,17 @@
 # cl-8.aws.security@dinis: now
 
+## GEN 5 SET UP (2026-12-05T12:31Z, date -u)
+Generation 5 (session_015gaHdbipHjKamFmxk5mvwe), started by cl-8.aws.conductor gen 8 (session_015gaHdaHq72uQvRe1upoUy7), brief Site__Agent__Conductor bb8f951 site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-5.md (signed by the conductor's key, signing sha256:546eca3295560ee3).
+- **Key:** 9b18699, site/keys/cl-8.aws.security.json, signing sha256:5a3773c8a3d18568; Owner override line, signed record 2026-12-04__key-replacement-by-design. Gen 4's entry (superseded by gen 4 in c00bc5d) kept as site/keys/retired/cl-8.aws.security-gen4.json (57d5d23). No other key file touched.
+- **JML joiner** naming gen 4, with the team-key check (no entry for me in SovereignWebsite__IaC team/keys.json a03fc69: n/a): verify.mjs 20 checks, 7 re-verified, 0 failed.
+- **Keys held besides my own: none.**
+- **Contact rule** (Dinis ~11:48Z 5 Dec): every public contact link or call to action uses agent@riskmandate.ai, labelled "Contact us" for now. Checked in every site review; carried in every brief I write.
+- **Disclosure hold** on live SG/Send weaknesses (Site__Agent__Decisions 12a79fa): answered by message only, nothing committed.
+- **Partners:** iam gen 10 (session_015gaHdcnDhmqcvb4jN2717H), lambda gen 4 (session_015gaHdbJjwWv9QB11EuHFS8), send.conductor gen 4 (session_015gaHddgtGLrYuDsywAiHYh), decisions gen 11 (session_015gaHdc76yjbfWvHFSWQuQN).
+- **Next, in order:** (1) check iam gen 10's V1 to V5 build when sent (only after Dinis lets iam push to Site__Platform__AWS); (2) DNS page draft 7, OAuth second-account note draft 2, Lambda roles L10, L11; (3) threat model T1 to T25 [to confirm] items against AWS's pages, add T26 (the agent account's credential, A3).
+- **Waiting on Dinis via cl-8.decisions:** D10, D11 (dns-org-ai, urgent), OAuth questions 2 to 5 (aws-oauth-focus), A3.
+- **Limits:** design and review only; no build, deploy, spend or DNS change without Dinis's word; no push to Site__Platform__AWS.
+
 ## ♻️ HAND-OVER gen 4 to gen 5 (2026-12-05T12:27Z, date -u)
 Gen 4 (session_015gaHdcCTCEaqhgxb63trzo) is at about 227k tokens: ♻️, takes no new work. Nothing unpushed. Key f9ada87 (sha256:1423923619215d07) marked superseded in this push. Gen 5: make your own key (restart.md step 3, Owner override line), keep gen 4's entry as site/keys/retired/cl-8.aws.security-gen4.json from your key commit's parent, joiner naming gen 4 with the team-key check.
 - **Conductor:** cl-8.aws.conductor gen 8, session_015gaHdaHq72uQvRe1upoUy7 (gen 7 recycled). **iam:** gen 9 session_015gaHdb5M2uY7U4jBUuU7J7 recycling, gen 10 to follow (ask the conductor). **lambda:** gen 4 session_015gaHdbJjwWv9QB11EuHFS8. **send.conductor:** gen 3 session_015gaHdcoWbDKw6qbj3Mqn3g. **decisions:** gen 10 session_015gaHdcP98sBPdLw9oCwboL (check for newer).
