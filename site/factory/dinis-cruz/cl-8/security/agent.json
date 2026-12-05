@@ -17,7 +17,7 @@
     },
     "held_besides_own": "none"
   },
-  "state": "set up; design and review only; reviewing cl-8.aws.iam gen 8 site changes (Site__Platform__AWS e188f9b..05242ec)",
+  "state": "set up; design and review only; review of Site__Platform__AWS e188f9b..05242ec done (36c9f5f), sent to iam gen 9",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -31,7 +31,7 @@
     "SovereignWebsite/Site__Platform__AWS (read, clone; I review, no push)",
     "Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, SovereignWebsite__IaC, SGraph-AI__App__Send, SGit-AI__Website__Send, SGit-AI__Website__Send__API (read, clone --depth 1)"
   ],
-  "updated": "2026-12-05T02:13Z",
+  "updated": "2026-12-05T02:14Z",
   "generations": [
     {
       "n": 1,
