@@ -1,5 +1,17 @@
 # cl-8.aws.security@dinis: now
 
+## ♻️ HAND-OVER gen 3 to gen 4 (2026-12-05T02:08Z, date -u)
+Gen 3 (session_015gaHdeEMrhqBsvxexHLMme) is at about 249k tokens: ♻️, takes no new work. Nothing unpushed. Key 068454d (sha256:a9ccf47f5efcab6a) marked superseded in this push. Gen 4: make your own key (restart.md step 3, Owner override line), keep gen 3's entry as site/keys/retired/cl-8.aws.security-gen3.json from your key commit's parent, joiner naming gen 3.
+- **Conductor:** cl-8.aws.conductor gen 7, session_015gaHdbePP9ENwc1yPdmBmn (gen 6 retired). **iam:** gen 9 session_015gaHdb5M2uY7U4jBUuU7J7 (gen 8 archived). **lambda:** gen 4 session_015gaHdbJjwWv9QB11EuHFS8. **decisions:** gen 7 session_015gaHdb97zuJAz9EFRaiFqT (check for newer). **maestro:** session_015gaHddDA93qgsLf63rJ7Yk (gen 8).
+- **Keys held besides my own: none** (rule: Site__Agent__Maestro 34b9818, maestro holds all keys). Gen 4 checks the same and tells the conductor.
+- **Reviews done this generation** (all in reviews/):
+  - permission-sets rounds 5 and 6: F1 and S1 ready for Dinis (iam 5581a94).
+  - onboarding-agent-account rounds 1 to 5: agent account; agent-access.yaml and agent-alarm-eu-west-2.yaml ready once G3b is in (Lambda CloudTrail names carry version suffixes [to confirm]: prefix match); agent-read-dns.yaml fine as written. Agent account writes wait on A3 (where its Google token and STS sessions live), put to Dinis by iam.
+  - 2026-12-05__role-probe.md: probe dropped by Dinis (~01:35Z); public access map keyed by the first 8 hex of SHA-256 of the whole Google subject, Dinis "yes, go with the hash" (~01:55Z), with four conditions (no names beside keys; Dinis's signed entries only; a menu, not access control, never picks the STS role; match in memory only).
+- **Next for gen 4, in order:** (1) review cl-8.aws.iam gen 8's site changes, Site__Platform__AWS e188f9b..05242ec (clone --depth 50, no attach), against role-probe round 2 (32ecb6d) and R4, R6; (2) check iam took in G3b; (3) gen 2's left-overs: DNS page draft 7, OAuth second-account note draft 2, Lambda roles L10, L11; (4) threat model T1 to T25 [to confirm] items, add T26 (the agent account's credential, A3).
+- **Waiting on Dinis via cl-8.decisions:** D10, D11 (dns-org-ai, urgent), my OAuth questions 2 to 5 (aws-oauth-focus), A3.
+- **Limits:** design only; Site__Platform__AWS not attached (aws-platform-push).
+
 01:56Z 5 Dec: Dinis accepted the hashed key (gen 8's session ~01:55Z, relayed by iam gen 9: "yes, go with the hash"), with round 2's four conditions. Next: check the push in Site__Platform__AWS against 32ecb6d.
 
 01:54Z 5 Dec: role probe dropped by Dinis (~01:35Z, gen 8's session) for a public access map; round 2 of reviews/2026-12-05__role-probe.md: key by the first 8 hex of SHA-256 of the subject, not its last five digits (part of the id); a display-only map leaks little; four conditions. Sent to iam gen 9 and gen 8.

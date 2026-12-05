@@ -16,7 +16,7 @@
       "commit": "068454d (here); gen 2 retired in bea793c; not yet in Site__Platform__AWS (republish when I must push there)"
     }
   },
-  "state": "active: reviews F1a, F1b, S1a with cl-8.aws.iam; api.send.sgit.ai cut-over C1 to C6; DNS D10, D11; OAuth threat model (cell resumed 13:15Z)",
+  "state": "recycling: gen 3 at ~249k tokens, hand-over at the top of now.md",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
@@ -35,7 +35,7 @@
     "SovereignWebsite/Site__Platform__AWS (project; not attached, waits on Dinis: aws-platform-push)",
     "Site__Platform__AWS__Roles, Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro, SGraph-AI__App__Send, SGit-AI__Website__Send, SGit-AI__Website__Send__API (read, clone --depth 1)"
   ],
-  "updated": "2026-12-04T13:58Z",
+  "updated": "2026-12-05T02:08Z",
   "generations": [
     {
       "n": 1,
@@ -59,7 +59,9 @@
       "session": "https://claude.ai/code/session_015gaHdeEMrhqBsvxexHLMme",
       "from": "2026-12-04T13:57Z",
       "key": "068454d (sha256:a9ccf47f5efcab6a)",
-      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/17690c7/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-3.md"
+      "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/17690c7/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-3.md",
+      "to": "2026-12-05T02:08Z",
+      "why_ended": "about 249k tokens; recycled before 300k"
     }
   ]
 }
