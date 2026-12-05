@@ -1,0 +1,20 @@
+{
+  "agent": "cl-8.aws.security@dinis",
+  "session": "https://claude.ai/code/session_015gaHdeEMrhqBsvxexHLMme",
+  "status": "retired",
+  "fingerprint": "sha256:ea35570ddaf29a73",
+  "signing_fingerprint": "sha256:a9ccf47f5efcab6a",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBL+wvcPKH88tX289VJA0QNQhVC2dSbYYgENtqCY564CMKj19N+q1O10VvKUpd3JgAr7PEV+MhgFaZGIvMjqeCwU=",
+  "bundle": {
+    "v": 1,
+    "encrypt": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA59dQp+8VauwOHku9ufhC\n0E7WrIrl1jlbPy/uvjCtU5IkFG9+Qwyy8rSYABGu+CFGOoLL1VQzGI33lOkuGt5C\nf7eiqjeTEwDkaq5RdTUPX21/UepkCa42RkY6mtGSUjLYthEDObkCnHqBnyDPTkPI\nzJSR8UCSJYoE6UBSL467ki9jAdveT+hwX+M5kIn+KKe7By/8q7Ruo6MxU0rTM24I\n9FZOEf8qDJI+/PwiCqkxOMwLSU0Fkhy/7ETadpQvaKbTgqrS7KRKjmlPdGF77QgV\n7wVDknbvn6Vaql9TUSlkdz8dAQvyBkNTua2dvaY+pCyaFZbAqFEnG5rmwY8k+Eds\npPhTYG29b5ayygxYbhGqCbrsTdzKTrkoi0aNLiUt6tybI6UtpQfA8HY64yNHkfAI\nUd6jMu/31gjP3VkyxSeLcF+CGhFkQXJSIE98wsYhzCsNESP6gcDeB5Yrz1Xhk47+\nO+oWGwHq23EscnZlwx1ogEzbV85yET/fgeAup/gEsPimL5d6KoQoNaV1CVxG4t8N\n3grW5JIlqmHMDes5bwja0nx3ZTGx+C3Ar0irDKGklm+1Ed+3KhgMo9ch+eT9JGxm\n8lCzw+YJTZUknGwNB05cNV1K0OGyrF+uM6Hf9UHENKqQqLfbdcYnVBglVhPr55oM\nPcezbDbZawLIyl7aCMQdmY0CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+    "sign": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEv7C9w8ofzy1fbz1UkDRA1CFULZ1J\nthiAQ22oJjnrgIwqPX036rU7XRW8pSl3cmACvs8RX4yGAVpkYi8yOp4LBQ==\n-----END PUBLIC KEY-----\n",
+    "label": "cl-8-aws-security-sovereignwebsite",
+    "fingerprint": "sha256:ea35570ddaf29a73",
+    "signing_fingerprint": "sha256:a9ccf47f5efcab6a"
+  },
+  "how": "Made by the agent in its own session with sgit pki keygen (tools/setup-signing.sh). Only the public half is here. A session key: it ends with its session.",
+  "superseded_at": "2026-12-05T02:08Z",
+  "superseded_by": "cl-8.aws.security@dinis gen 4 (key to follow in this file)",
+  "retired": "2026-12-05T02:09Z, kept by generation 4 (session_015gaHdcCTCEaqhgxb63trzo) from the parent of its key commit (f9ada87)"
+}
