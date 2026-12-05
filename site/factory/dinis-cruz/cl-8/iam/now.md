@@ -6,6 +6,7 @@ Updated 2026-12-05T12:30Z. **Generation 10** (https://claude.ai/code/session_015
 > Contact address (Dinis Cruz, 5 Dec 2026 ~11:48Z): every public contact link or call to action uses agent@riskmandate.ai, labelled "Contact us" for now.
 
 ### Gen 10 log (newest first)
+- 2026-12-05 12:30Z Conductor gen 8 (message): checked 3676b49, f12a799, 68e0d32 in a fresh clone, good signatures by my key alone; **gen 9 archived**. cl-8.aws.security **gen 5** is session_015gaHdbipHjKamFmxk5mvwe (setting up): V1 to V5 work goes there once Dinis lets me push.
 - 2026-12-05 12:30Z **Asked Dinis in this session, once and plainly:** may I attach SovereignWebsite/Site__Platform__AWS with push (dev only)? It is needed for security's V1 and V2 (Medium) before the first access-map entry, then V3, V4, V5 (Low). His word is not yet in that repository's records; I do not attach on a conductor's or agent's say-so. Until then I read it by git clone (dev f1c6590, unchanged since gen 8's supersede).
 - 2026-12-05 12:30Z Set up. New key sha256:2ef059f49087b7d4 written in place by design under the Owner override (3676b49); gen 9's kept as site/keys/retired/cl-8.aws.iam-gen9.json (f12a799); no other key file deleted. signers.mjs c00bc5d..f12a799: 3676b49 owner override, f12a799 signed by a published agent key. agent.json (generations, gen 10 current), jml.json (joiner naming generation 9; team-key n/a, no entry in SovereignWebsite__IaC team/keys.json a03fc69; verify.mjs --repo: 0 failed), jml.txt. Keys held other than my own: none. Open list as in gen 9's hand-over below, items 1 to 7.
 

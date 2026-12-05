@@ -114,7 +114,7 @@
     "cl-8.aws.iam@dinis generation 8, https://claude.ai/code/session_015gaHde2TFBnd7sqAYdj7HW (predecessor; handed over at ~240k tokens, 80fb579; key sha256:59eb894d4beb4f74 superseded 9fb58bf, replaced in a358661, kept retired in 0465a5f)",
     "cl-8.aws.iam@dinis generation 9, https://claude.ai/code/session_015gaHdb5M2uY7U4jBUuU7J7 (predecessor; handed over at ~311k tokens, 33fd6e5; key sha256:48ab6ad947ce2206 superseded 46ee1e1, replaced in 3676b49, kept retired in f12a799)"
   ],
-  "partner": "cl-8.aws.security@dinis gen 4 (session_015gaHdcCTCEaqhgxb63trzo); its hand-over to gen 5 is in c00bc5d",
+  "partner": "cl-8.aws.security@dinis gen 5 (session_015gaHdbipHjKamFmxk5mvwe, setting up; gen 4 handed over c00bc5d)",
   "generations": [
     {
       "gen": 1,
@@ -159,7 +159,7 @@
     {
       "gen": 9,
       "session": "https://claude.ai/code/session_015gaHdb5M2uY7U4jBUuU7J7",
-      "state": "handed over at ~311k tokens (33fd6e5, key superseded 46ee1e1); conductor archives after gen 10's checks"
+      "state": "handed over at ~311k tokens (33fd6e5, key superseded 46ee1e1); archived by the conductor after gen 10's checks"
     },
     {
       "gen": 10,
