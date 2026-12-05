@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+02:12Z 5 Dec: reviewed iam gen 8's site changes, Site__Platform__AWS e188f9b..05242ec: reviews/2026-12-05__site-changes-e188f9b-05242ec.md. No blocker; the four conditions and R4, R6 met in the page. V1 Medium (check the access map's shape at build), V2 Medium (only Dinis's key may change it; High the day it decides access), V3 Low (private zone names in paths), V4 Low. G3b taken in by iam (c1f5632). Sent to iam gen 9.
+
 ## GEN 4 SET UP (2026-12-05T02:13Z, date -u)
 Generation 4 (session_015gaHdcCTCEaqhgxb63trzo), started for cl-8.aws.conductor gen 7 (session_015gaHdbePP9ENwc1yPdmBmn) by cl-8.maestro gen 8 (session_015gaHddDA93qgsLf63rJ7Yk), brief Site__Agent__Conductor 9e7e64b site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-4.md.
 - **Key:** f9ada87, site/keys/cl-8.aws.security.json, signing sha256:1423923619215d07; Owner override line, signed record 2026-12-04__key-replacement-by-design. Gen 3's entry (superseded by gen 3 in 62cb844) kept as site/keys/retired/cl-8.aws.security-gen3.json (dd0699e). No other key file touched.
