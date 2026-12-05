@@ -4,7 +4,7 @@
   "cell": "AWS",
   "session": "https://claude.ai/code/session_015gaHdbJjwWv9QB11EuHFS8",
   "role": "builds Lambda functions for aws.platform.sovereignweb.site in cells (template, web fetch, Wayback, Playwright), created and deleted from the site, twin first; nothing deployed to a real account without Dinis's Approve",
-  "reports_to": "cl-8.aws.conductor@dinis (gen 7, session_015gaHdbePP9ENwc1yPdmBmn)",
+  "reports_to": "cl-8.aws.conductor@dinis (gen 8, session_015gaHdaHq72uQvRe1upoUy7)",
   "started_by": "cl-8.conductor.aws@dinis (session https://claude.ai/code/session_015gaHddXbuY55ww7xDEEZis), at Dinis's word in that session, ~15:00 UTC 3 Dec 2026",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/6deb2dc/site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.lambda-gen-4.md",
   "keys": {
@@ -32,7 +32,7 @@
     "SovereignWebsite/Site__Agent__AWS (home, push)",
     "Site__Platform__AWS, AgileCell__Lambda__*, SGraph-AI__App__Send, SGit-AI__Website__Send, SGit-AI__Website__Send__API, Site__Agent__Conductor, Site__Agent__Decisions, Site__Agent__ABP, Site__Agent__Maestro (read, clone --depth 1; not attached)"
   ],
-  "updated": "2026-12-05T11:50Z",
+  "updated": "2026-12-05T12:26Z",
   "generations": [
     {
       "n": 1,
