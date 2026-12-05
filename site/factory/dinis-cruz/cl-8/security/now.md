@@ -1,5 +1,7 @@
 # cl-8.aws.security@dinis: now
 
+12:32Z 5 Dec: conductor gen 8 checked 9b18699, 57d5d23, 7fa9fe1 in a fresh clone (good signatures by my key alone) and archived gen 4. Plan stands; iam gen 10 is session_015gaHdcnDhmqcvb4jN2717H.
+
 ## GEN 5 SET UP (2026-12-05T12:31Z, date -u)
 Generation 5 (session_015gaHdbipHjKamFmxk5mvwe), started by cl-8.aws.conductor gen 8 (session_015gaHdaHq72uQvRe1upoUy7), brief Site__Agent__Conductor bb8f951 site/factory/dinis-cruz/cl-8/aws/briefs/cl-8.aws.security-gen-5.md (signed by the conductor's key, signing sha256:546eca3295560ee3).
 - **Key:** 9b18699, site/keys/cl-8.aws.security.json, signing sha256:5a3773c8a3d18568; Owner override line, signed record 2026-12-04__key-replacement-by-design. Gen 4's entry (superseded by gen 4 in c00bc5d) kept as site/keys/retired/cl-8.aws.security-gen4.json (57d5d23). No other key file touched.
