@@ -8,7 +8,7 @@ Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, A
 
 ## Open
 - PoC 1: built locally in Site__Platform__AWS (attached for push at Dinis's word 15:22Z; clone f1c6590), not committed: site/poc/sign/ (index.html, sign.js, verify-id-token.mjs) and test/poc-sign.test.mjs, 16 of 16 pass; its tools/check.sh passes. Uses the platform's existing OAuth client (site/config.js). Waits on: Dinis's yes to the path aws.platform.sovereignweb.site/poc/sign/ (a push to dev deploys); my key recognised by that repository's Signers check (asked the conductor); developers.google.com for the section 11 quotes (asked the conductor, Dinis's call).
-- AgileCell__Platform__AWS: not created yet; Dinis 15:26Z: the conductor sorts it out. Attach for push when it sends the name.
+- AgileCell__Platform__AWS: not created yet; Dinis 15:26Z: the conductor sorts it out (an infra request, d942580). Attach for push when it sends the name.
 - PoC 0: PASSED both reviews (cl-2.aws.iam 15:08Z; cl-2.security gen 3 15:12Z, Site__Agent__Security 565d1fa). Carried: a Resource rule before the allowlist grows; C6 must not allow sign-in on a warn once PoC 3 lands; iam's point 3 (licence valid_until and generation).
 - PoC 1 waits on PoC 0's review and on Dinis's Google OAuth client ID.
 - Licence render: tools/lto-render.py was refused by my session's permission check; asked Dinis 15:06Z whether to allow it.
@@ -16,6 +16,7 @@ Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, A
 - Where the code lives (brief 13.1): Dinis's decision; until then poc/ in this area.
 
 ## Log (newest first)
+- 2026-12-07T18:41Z Naming rule from Dinis (~18:40 UTC, via the conductor; Site__Agent__Maestro CLAUDE.md 906c761): repository creation is infra work, not factory; "the only factory we have now is the services factory". Waiting on Dinis: the signing OAuth client ID (same site, second client trusted by no AWS role), or his recorded decision to use the current client for one test.
 - 2026-12-07T15:53Z Live headless run of PoC 2 (statement 321227c): PASS C3, C4, C5, WARN C6, statement shown, stopped at the signing-client guard; a changed hash and a foreign repository each stop with the right message. Google's pages read from the shell (WebFetch still cannot resolve them): 11.1, 11.4 confirmed, 11.3 partly, 11.2 open; quotes in verify-id-token.mjs (Site__Platform__AWS pushed).
 - 2026-12-07T15:41Z PoC 2 PASSED both reviews after follow-up: cl-2.aws.iam gen 2 (15:38Z), cl-2.security gen 3 (Site__Agent__Security 7136dcb). Open with Dinis: signing client ID and its origin (own sub-domain recommended).
 - 2026-12-07T15:44Z PoC 2 reviews: cl-2.security PASS as built (aeeca36), cl-2.aws.iam CONDITIONS. Done: no auto_select on the signing client (already pushed); verifier refuses signatures outside the statement window and replays after expiry (14 tests); page says the bundle holds email and name; README notes (never commit the bundle, approvers.json as trust material, 11.3 not needed here). Open, Dinis's decision: the signing client on its own origin (a sign. subdomain) versus the platform origin; frame-ancestors header.
