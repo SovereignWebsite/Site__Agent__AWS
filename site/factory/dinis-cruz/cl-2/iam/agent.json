@@ -19,7 +19,7 @@
     "other_repositories": "none (Site__Platform__AWS is read by clone only; a push attach needs Dinis's own word in this session)",
     "held_other_than_my_own": "none"
   },
-  "state": "active, licensed (gen 1); waiting on Dinis's choice on the Google OAuth licence design",
+  "state": "♻️ handing over at ~250k tokens; gen 2 to be started by the conductor",
   "limits": "account B is in budget mode: design and review only; no AWS spend, deploy, apply, DNS or account change without Dinis's yes on the exact change in this session; no broadcasts; starts no sessions",
   "wake": "none (no scheduled task)",
   "waiting_on": [
@@ -38,7 +38,7 @@
     "cost_line": "now.md"
   },
   "setup": "/factory/dinis-cruz/cl-2/iam/setup.json",
-  "title": "🟢 🙋 🔐 🪪 cl-2.aws.iam@dinis (gen 1)",
+  "title": "♻️ 🔐 🪪 cl-2.aws.iam@dinis (gen 1)",
   "licence": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/96ae7d4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen1/licence.json",
   "updated": "2026-12-07T14:31Z"
 }
