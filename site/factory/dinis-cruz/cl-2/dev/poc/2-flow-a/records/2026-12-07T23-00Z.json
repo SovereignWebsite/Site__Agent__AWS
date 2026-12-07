@@ -1,0 +1,17 @@
+{
+  "schema": "licence-to-execute/record/0.1",
+  "repo": "SovereignWebsite/Site__Agent__AWS",
+  "commit": "bb0f95037a2019150fcc6fc447ce4e0e9fa0bb4e",
+  "path": "site/factory/dinis-cruz/cl-2/dev/statements/ef87385590474d9dabdfb7abe3dd513e.json",
+  "statement_sha256": "7bc0395877c8a1fd24ecd2682137a49b5ef7a3e51eafb9ef0af235880a988fcd",
+  "signer_sub_sha256": "e1badfe925322d8229ff277e6f4af71c5928ac2f731c798c974b134e6fd33cae",
+  "approver": false,
+  "aud": "374618197906-1r020e1s6eah5sf4msscvhqp28p716no.apps.googleusercontent.com",
+  "iat": "2026-12-07T22:59:11.000Z",
+  "bundle_sha256": "fa69a214f2bed2d1819aec8bcc2396830be8dac999aeabea6db5a48d946deccd",
+  "verified_at": "2026-12-07T23:00:32.430Z",
+  "result": {
+    "signature": "verified (Google RS256, iss, aud and azp = aws-platform-sign, exp, iat within 10 minutes and inside the statement window, nonce = statement hash)",
+    "approver": "not yet: approvers.json empty, waiting for Dinis to name the approving account"
+  }
+}
