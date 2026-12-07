@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkRequest, sha256Hex, RAW, c5k } from './request-checks.mjs';
+import { checkRequest, sha256Hex, RAW, c5k, c7a } from './request-checks.mjs';
 
 // Dummy values only: no real session, key, token or account.
 const NOW = Date.parse('2026-12-07T15:05:00Z');
@@ -113,10 +113,10 @@ test('no secrets or identifiers in this folder', () => {
   }
 });
 
-const AK = { repository: 'SovereignWebsite/Site__Agent__AWS', file: 'site/keys/cl-2.aws.example.json', commit: 'b'.repeat(40), signing_fingerprint: FP, encryption_fingerprint: 'sha256:e' };
-const KR = { key: RAW + 'Site__Agent__AWS/' + 'b'.repeat(40) + '/site/keys/cl-2.aws.example.json' };
-test('C5k warns while the licence names no key', () => { const r = c5k({}, { signing_fingerprint: FP }, KR); assert.equal(r.ok, true); assert.equal(r.level, 'warn'); });
-test('C5k passes when the licence names this key at this commit', () => assert.equal(c5k({ agent_key: AK }, { signing_fingerprint: FP, fingerprint: 'sha256:e' }, KR).level, 'pass'));
-test('C5k fails when the licence names another signing key', () => assert.equal(c5k({ agent_key: { ...AK, signing_fingerprint: 'sha256:1' } }, { signing_fingerprint: FP, fingerprint: 'sha256:e' }, KR).ok, false));
-test('C5k fails when the request points at another key file or commit', () => { assert.equal(c5k({ agent_key: AK }, { signing_fingerprint: FP, fingerprint: 'sha256:e' }, { key: KR.key.replace('b'.repeat(40), 'c'.repeat(40)) }).ok, false); assert.equal(c5k({ agent_key: { ...AK, file: 'site/keys/other.json' } }, { signing_fingerprint: FP, fingerprint: 'sha256:e' }, KR).ok, false); });
-test('C5k fails when the encryption key differs', () => assert.equal(c5k({ agent_key: AK }, { signing_fingerprint: FP, fingerprint: 'sha256:x' }, KR).ok, false));
+const AK = { repository: 'SovereignWebsite/Site__Agent__AWS', file: 'site/keys/cl-2.aws.example.json', commit: 'b'.repeat(40) };
+const KR = { key: RAW + 'Site__Agent__AWS/' + 'b'.repeat(40) + '/site/keys/cl-2.aws.example.json', aws: { account_label: 'twin' } };
+test('C5k warns without agent_key (flow-a)', () => { const r = c5k({}, {}, KR); assert.equal(r.ok, true); assert.equal(r.level, 'warn'); });
+test('C5k fails without agent_key when strict (grant page)', () => assert.equal(c5k({}, {}, KR, { strict: true }).ok, false));
+test('C5k passes when the request points at the file and commit the licence names', () => assert.equal(c5k({ agent_key: AK }, {}, KR, { strict: true }).level, 'pass'));
+test('C5k fails when the request points at another commit or file', () => { assert.equal(c5k({ agent_key: AK }, {}, { key: KR.key.replace('b'.repeat(40), 'c'.repeat(40)) }).ok, false); assert.equal(c5k({ agent_key: { ...AK, file: 'site/keys/other.json' } }, {}, KR).ok, false); });
+test('C7a: known label passes, unknown fails', () => { assert.equal(c7a(KR).ok, true); assert.equal(c7a({ aws: { account_label: 'account-b' } }).ok, false); });
