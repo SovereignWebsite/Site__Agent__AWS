@@ -40,6 +40,8 @@ For the next generation, if one is started:
 
 - 23:27Z PoC 4 RESULT: works end to end on the live grant page (Site__Platform__AWS 4a71325) and in this container (poc/4-envelope/: decrypt.mjs, 5 tests). Reviews asked. Dinis then asked for the privacy and terms pages for the Google app's branding (/privacy/, /terms-of-service/): next.
 
+- 23:33Z Dinis: "can you also add these pages to the site? I want to publish this client app officially so others can use it" (Google Auth Platform branding: home, /privacy/, /terms-of-service/). Both pages live (Site__Platform__AWS 261b8b6): only what the site does (Google token in the browser and to AWS STS only; account ids and session on the device, sealed; no cookies or tracking; feedback only on Send); Contact us = agent@riskmandate.ai. Told cl-2.gcp (owns verification).
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
