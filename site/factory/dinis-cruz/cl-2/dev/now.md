@@ -44,6 +44,8 @@ For the next generation, if one is started:
 
 - 23:27Z Licence re-issued with agent_key by cl-2.licence-to-operate gen 4 (Site__Agent__Licence-to-Operate da15c81); copied unchanged to licence/licence.json.
 
+- 23:36Z Site__Platform__AWS b2d41f2: footer links to /privacy/ and /terms-of-service/ on every page (Google needs the privacy link on the home page; cl-2.gcp); privacy adds scopes and deletion; test sign-client-trust (cl-2.aws.iam). PoC 4: PASS from both as twin; condition before PoC 5 (both): decrypt.mjs checks the credentials' identity with sts get-caller-identity in a separate child against the role and session name in the committed request (account kept local), a foreign-account test, and the child's environment from an allowlist (today it would inherit GH_TOKEN and other tokens). The "do not sell or share" privacy line waits on Dinis.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/da15c81/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json (re-issued 23:16 UTC with agent_key; supersedes c07444e)
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
