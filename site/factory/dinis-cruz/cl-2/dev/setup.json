@@ -1,0 +1,67 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.aws.dev@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwDJ1SJUY2SXqbXrBUG",
+ "generation": 1,
+ "account": "cl-2",
+ "parent": {
+  "agent": "cl-2.aws.conductor@dinis gen 1",
+  "session": "https://claude.ai/code/session_01Kw9UwDvYsf1PP8JsS9Rx9Q"
+ },
+ "started_at": "2026-12-07T14:45Z",
+ "basis": {
+  "words": "the agile cell can you build this MVP of what I just described on the IAM ... it could be a dev agent, right? But this needs to be managed by the cell that we have here",
+  "where": "Dinis Cruz, in cl-2.aws.conductor gen 1's session and in cl-2.aws.iam gen 1's session",
+  "when": "2026-12-07"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/8f60be8/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.dev.md",
+ "lane": "build the Licence to Execute proofs of concept 0 to 8 (cl-2.aws.iam's brief), one at a time, tests for each, twin first",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__AWS",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/dev/",
+  "access": "push"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "role": "my brief",
+   "access": "read",
+   "push_needed": false,
+   "checked": "clone 8f60be8, 2026-12-07"
+  },
+  {
+   "repo": "AgileCell__Platform__AWS",
+   "branch": "dev",
+   "role": "the cell's repository; attach when the conductor says it exists",
+   "access": "none yet",
+   "push_needed": false,
+   "checked": "not yet created (my brief, 8f60be8)"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-2.aws.dev.json",
+  "commit": "0f85739",
+  "signing_fingerprint": "sha256:452a210c477fdd7d",
+  "previous_generations": "none (gen 1)"
+ },
+ "title": "🟣 ▶️ 🛠️ cl-2.aws.dev@dinis (gen 1)",
+ "wake": "none",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "as configured and served for this session: read it from get_session (not written in the repository)",
+  "paid_tools": "none",
+  "quote_rule": "quote in my session (what, how much, who pays) before any paid run, AWS spend, new session or outreach; Dinis's yes on the exact change first",
+  "cost_line": "now.md"
+ },
+ "recycle": {
+  "mark": 250000,
+  "recycle_by": 300000,
+  "handover_file": "now.md (HAND-OVER at the top) and restart.md",
+  "successor_started_by": "cl-2.aws.conductor@dinis"
+ },
+ "licence": "none yet",
+ "role_file": "role.md next to this file: Do, Never, Wrong session"
+}

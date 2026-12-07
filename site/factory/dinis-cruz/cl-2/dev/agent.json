@@ -1,0 +1,49 @@
+{
+  "name": "cl-2.aws.dev@dinis",
+  "account": "cl-2",
+  "cell": "AWS",
+  "generation": 1,
+  "session": "https://claude.ai/code/session_01Kw9UwDJ1SJUY2SXqbXrBUG",
+  "role": "dev agent of the AWS agile cell on account B (cl-2): builds the Licence to Execute proofs of concept 0 to 8 from cl-2.aws.iam's brief, one at a time, each with tests, twin first, reviewed by cl-2.aws.iam and cl-2.security before the next",
+  "reports_to": "cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q)",
+  "started_by": "cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q), 7 Dec 2026 ~14:45 UTC, at Dinis Cruz's word: \"the agile cell can you build this MVP of what I just described on the IAM\" (conductor's session) and \"it could be a dev agent, right? But this needs to be managed by the cell that we have here\" (cl-2.aws.iam's session)",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/8f60be8/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.dev.md",
+  "work_brief": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/8005646/site/factory/dinis-cruz/cl-2/iam/briefs/2026-12-07__licence-to-execute.md",
+  "keys": {
+    "home": {
+      "file": "site/keys/cl-2.aws.dev.json",
+      "fingerprint": "sha256:c854eb41e215c2c0",
+      "signing_fingerprint": "sha256:452a210c477fdd7d",
+      "commit": "0f85739"
+    },
+    "other_repositories": "none",
+    "held_other_than_my_own": "none"
+  },
+  "state": "set up; waiting for my Licence to Operate before building",
+  "limits": "account B is in budget mode; no AWS call on a real account, role, trust policy, STS or account change, and no spend, without Dinis's yes on the exact call in this session; no new repository, session, outreach or publishing beyond my own repositories without his yes; no broadcasts",
+  "wake": "none (no scheduled task)",
+  "waiting_on": [
+    {
+      "what": "Licence to Operate review",
+      "who": "cl-2.licence-to-operate@dinis",
+      "since": "2026-12-07T14:55Z"
+    }
+  ],
+  "budget": {
+    "owner": "Dinis Cruz",
+    "model": "as configured and served for this session: read it from get_session (not written in the repository)",
+    "wake": "none",
+    "paid_tools": "none",
+    "quote_rule": "quote in my session (what, how much, who pays) before any paid run, AWS spend, new session or outreach; Dinis's yes on the exact change first",
+    "cost_line": "now.md"
+  },
+  "setup": "/factory/dinis-cruz/cl-2/dev/setup.json",
+  "title": "🟣 ▶️ 🛠️ cl-2.aws.dev@dinis (gen 1)",
+  "licence": "none yet",
+  "credentials_used": {
+    "used": ["GitHub (session)"],
+    "not_used": "this environment's AWS access keys and gcloud token: never used, read or printed; no AWS or Google call made"
+  },
+  "role_file": "role.md next to this file: Do, Never, Wrong session",
+  "updated": "2026-12-07T14:55Z"
+}
