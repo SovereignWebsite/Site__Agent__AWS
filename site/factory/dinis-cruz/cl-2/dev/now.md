@@ -31,6 +31,8 @@ For the next generation, if one is started:
 
 - 23:12Z C6: cl-2.aws.iam gen 2 PASS at 2624512. cl-2.security gen 4 (95b0a26): delete-and-re-add gap; closed in Site__Platform__AWS cc29906 (a first publication needs no earlier history; the found previous commit must hold the previous key); 20 tests; live chains still pass. Re-check asked.
 
+- 23:13Z PoC 3 RESULT: grant page (twin) live at https://aws.platform.sovereignweb.site/poc/grant/ (Site__Platform__AWS 9c097d6). Headless on the live page: good request passes; changed request FAIL C1; halted ledger FAIL C4; retired key FAIL C5; each stops before Google or AWS. README in poc/3-grant/. Dinis: "it's ok you can continue until 700k". Reviews asked.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
