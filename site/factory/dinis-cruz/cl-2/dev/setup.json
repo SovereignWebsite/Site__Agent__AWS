@@ -13,7 +13,7 @@
   "words": "the agile cell can you build this MVP of what I just described on the IAM ... it could be a dev agent, right? But this needs to be managed by the cell that we have here",
   "where": "Dinis Cruz, in cl-2.aws.conductor gen 1's session and in cl-2.aws.iam gen 1's session",
   "when": "2026-12-07: ~14:43 UTC in cl-2.aws.conductor gen 1's session (session_01Kw9UwDvYsf1PP8JsS9Rx9Q) and ~14:45 UTC in cl-2.aws.iam gen 1's session (session_01Kw9UwDZnU7jQp73fWupvaW), as those agents record them",
-  "confirmed_in_own_session": "asked 2026-12-07T14:50Z (cl-2.abp's condition); waiting on Dinis"
+  "confirmed_in_own_session": "asked 2026-12-07T14:49Z (cl-2.abp's condition); waiting on Dinis"
  },
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/8f60be8/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.dev.md",
  "lane": "build the Licence to Execute proofs of concept 0 to 8 (cl-2.aws.iam's brief), one at a time, tests for each, twin first",
@@ -64,5 +64,12 @@
   "successor_started_by": "cl-2.aws.conductor@dinis"
  },
  "licence": "none yet",
- "role_file": "role.md next to this file: Do, Never, Wrong session"
+ "role_file": "role.md next to this file: Do, Never, Wrong session",
+ "credentials_used": {
+  "used": [
+   "GitHub (session)",
+   "claude-code-remote (session messages and get_session only)"
+  ],
+  "not_used": "never used, read or printed: this environment's AWS access keys and gcloud token; the attached connectors Google Drive, Gmail, Claude Docs, ElevenLabs, Higgsfield, and a music generation connector (server fa9cc734); no AWS or Google call made"
+ }
 }
