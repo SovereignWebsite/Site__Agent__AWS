@@ -38,6 +38,8 @@ For the next generation, if one is started:
 
 - 23:20Z PoC 3 PASSED both reviews for twin mode (cl-2.aws.iam gen 2; cl-2.security gen 4, Site__Agent__Security 2ff128e). Their conditions before PoC 5, done now: grant page C5k strict (licence without agent_key fails), bound by place only; C7a: only account labels the page knows ("twin"); twin CSP without Google. Still before PoC 5: Resource rule per allowlist entry (resource-level permissions for ListFunctions to confirm in the AWS Service Authorization Reference); C9 hard at sign-in; my licence re-issued with agent_key (asked the issuer). PoC 4 starts now.
 
+- 23:27Z PoC 4 RESULT: works end to end on the live grant page (Site__Platform__AWS 4a71325) and in this container (poc/4-envelope/: decrypt.mjs, 5 tests). Reviews asked. Dinis then asked for the privacy and terms pages for the Google app's branding (/privacy/, /terms-of-service/): next.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
