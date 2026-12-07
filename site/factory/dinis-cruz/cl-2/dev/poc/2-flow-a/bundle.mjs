@@ -21,6 +21,11 @@ export async function verifyBundle(bundle, { statementText, jwks, clientId, appr
   if (b.h !== h) return { ok: false, reason: 'bundle is for another statement' };
   const v = await verifyIdToken(b.id_token, { jwks, clientId, nonce: h, now });
   if (!v.ok) return { ok: false, reason: v.reason };
+  // Signed inside the statement's own window, and the statement still live (iam point 2, security guidance).
+  let st; try { st = JSON.parse(statementText); } catch { return { ok: false, reason: 'statement is not JSON' }; }
+  const iat = Date.parse(v.claims.iat), from = Date.parse(st.created_at), to = Date.parse(st.expires_at);
+  if (!(iat >= from - 60000 && iat <= to)) return { ok: false, reason: 'signed outside the statement window' };
+  if (!(now <= to)) return { ok: false, reason: 'statement has expired: an old bundle cannot be replayed' };
   const sub = JSON.parse(Buffer.from(b.id_token.split('.')[1], 'base64url').toString()).sub;
   const subHash = await sha256Hex(String(sub));
   const approver = approvers.includes(subHash);

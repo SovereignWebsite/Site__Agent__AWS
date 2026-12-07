@@ -38,4 +38,7 @@ test('refuses a token whose nonce is another statement', async () => { const r =
 test('refuses a token from the platform client (opens AWS)', async () => { const r = await run(bundle({ aud: PLATFORM })); assert.match(r.reason, /another client/); });
 test('refuses a token signed elsewhere', async () => { const b = bundle(); b.id_token = b.id_token.slice(0, -4) + 'AAAA'; assert.match((await run(b)).reason, /signature|threw/); });
 test('refuses a stale token', async () => { const r = await run(bundle(), { now: NOW + 11 * 60000 }); assert.match(r.reason, /10 minutes/); });
+test('refuses a signature made after the statement lapsed', async () => { const r = await run(bundle({ iat: T + 16 * 60 }), { now: NOW + 17 * 60000 }); assert.match(r.reason, /window|expired/); });
+test('refuses a signature made before the statement', async () => { const r = await run(bundle({ iat: T - 5 * 60 })); assert.match(r.reason, /window/); });
+test('refuses a replay after the statement expired', async () => { const r = await run(bundle({ iat: T + 14 * 60 }), { now: NOW + 15 * 60000 + 30000 }); assert.match(r.reason, /expired/); });
 test('refuses junk', async () => { assert.equal((await run('{nope')).ok, false); assert.equal((await run({ schema: 'x' })).ok, false); });
