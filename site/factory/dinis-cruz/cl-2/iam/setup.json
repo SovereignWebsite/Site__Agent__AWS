@@ -72,7 +72,7 @@
   "encryption_fingerprint": "sha256:ec03f521562f1d29",
   "previous_generations": "gen 1: site/keys/retired/cl-2.aws.iam-gen1.json (signing sha256:c547b3dc326e39a8)"
  },
- "title": "🟣 ▶️ 🛠️ cl-2.aws.iam@dinis (gen 2)",
+ "title": "🟡 🙋 🔐 cl-2.aws.iam@dinis (gen 2)",
  "wake": "none",
  "budget": {
   "owner": "Dinis Cruz",
@@ -91,12 +91,12 @@
   "file": "none yet for gen 2",
   "commit": null
  },
- "updated_at": "2026-12-07T15:23Z",
+ "updated_at": "2026-12-07T15:25Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"
   ],
-  "not_used": "this environment's AWS access keys and its gcloud token: never used, not even to test a role, and never read or printed; no other credential; no AWS or Google call made; a Google ID token is never pasted anywhere"
+  "not_used": "this environment's AWS access keys and its gcloud token: never used, never read or printed; the Gmail and Google Drive connectors and the paid media-generation connectors attached to this session: never used; no other credential; no AWS or Google API call made; a Google ID token is never pasted anywhere"
  },
  "role_file": "role.md next to this file: What I do, What I never do, Wrong session"
 }

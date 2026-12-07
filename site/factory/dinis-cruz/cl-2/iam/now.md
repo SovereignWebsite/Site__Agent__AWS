@@ -1,7 +1,7 @@
 # cl-2.aws.iam@dinis: now
 
 ## Generation 2
-Started 2026-12-07T15:20Z (https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun) by cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv) at Dinis Cruz's word in that session, ~15:19 UTC: "start the iam gen 2". Brief: Site__Agent__Conductor 1639e07, site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen2.md. Account B is in budget mode: design and review only. **State: setting up** (key swap, area, Licence to Operate).
+Started 2026-12-07T15:20Z (https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun) by cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv) at Dinis Cruz's word in that session, ~15:19 UTC: "start the iam gen 2". Brief: Site__Agent__Conductor 1639e07, site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen2.md. Account B is in budget mode: design and review only. **State: 🟡 🙋, waiting on Dinis** for the decisions in the design document's section 5 (order of uses; the sign page's origin and OAuth client; where the pages live; where his public key and account id are published; approvers; whether it goes to the release as is). Licence to Operate round open.
 
 Key: signing sha256:1bcc74dfb8c1b785, encryption sha256:ec03f521562f1d29; in place in site/keys/cl-2.aws.iam.json by gen 1's signed commit 4648d32 (gen 1's kept as site/keys/retired/cl-2.aws.iam-gen1.json). Licence: none yet for gen 2.
 
@@ -14,6 +14,8 @@ Cost: not reported by get_session at 15:24 UTC (it gives no cost figure, and con
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-07T15:25Z Licence to Operate reviews: security PASS (Site__Agent__Security 2110f8f; guidance met: Gmail, Drive and paid media connectors named in setup.json not_used); ABP PASS (Site__Agent__ABP fa2ed78; guidance: no ABP hook here, so the environment's AWS keys and gcloud token are held back only by role.md); accountant CONDITIONS (84edc66) and JML CONDITIONS (bf1fb57, J2), both the cost line: added in 985088d; get_session gives no cost_usd and reports used_tokens 0, so the line says so rather than invent figures. JML G1 (one title everywhere) and G2 (what I wait on from Dinis, in State above) met.
+- 2026-12-07T15:25Z IAM/OAuth review of cl-2.aws.dev PoC 1 (8c1a80e, poc/1-sign): PASS, 16 tests. Fix: sign.js can sign a stale hash (async update per keystroke; await it in the click handler). Condition for PoC 2: a token that leaves the browser comes from a separate OAuth client that no AWS role trusts; the platform client is acceptable in PoC 1 only because the token never leaves the page. Minor: try/catch round the JWKS fetch. Sent to dev and cl-2.security.
 - 2026-12-07T15:24Z Licence to Operate round opened by cl-2.licence-to-operate gen 3 (15:23 UTC): reviewers cl-2.jml gen 3, cl-2.abp, cl-2.security gen 3, cl-2.accountant. Cost line added. Conductor checked 4648d32 and 481acc4 by clone; gen 1 archived.
 - 2026-12-07T15:24Z IAM re-check of PoC 0 fixes (85e1a71): PASS, sent to cl-2.aws.dev and cl-2.security. Notes for PoC 3: reject "." path segments; widen KEY_REPOS only deliberately. Gen 1 confirmed the swap and is ⚫.
 - 2026-12-07T15:23Z Design document v1.0 written: design/2026-12-07__signing-with-google-sign-in.md (one mechanism, four uses, decisions for Dinis). Key swap landed (4648d32, gen 1), identical to the JSON I sent.

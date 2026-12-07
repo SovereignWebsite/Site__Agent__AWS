@@ -27,6 +27,11 @@
       "what": "Licence to Operate, gen 2",
       "who": "cl-2.licence-to-operate gen 3 (session_01Kw9UwDmUBcH76fDwCt99vv)",
       "since": "2026-12-07T15:23Z"
+    },
+    {
+      "what": "decisions in the design document, section 5 (order of uses, sign page origin and OAuth client, where pages live, where his key is published, approvers, release)",
+      "who": "Dinis, in this session",
+      "since": "2026-12-07T15:23Z"
     }
   ],
   "budget": {
@@ -38,8 +43,8 @@
     "cost_line": "now.md"
   },
   "setup": "/factory/dinis-cruz/cl-2/iam/setup.json",
-  "title": "🟣 ▶️ 🛠️ cl-2.aws.iam@dinis (gen 2)",
-  "updated": "2026-12-07T15:23Z",
+  "title": "🟡 🙋 🔐 cl-2.aws.iam@dinis (gen 2)",
+  "updated": "2026-12-07T15:25Z",
   "previous_generations": [
     {
       "generation": 1,
