@@ -12,6 +12,8 @@ The IAM and identity agent of the AWS agile cell on account B (cl-2). Twin of cl
 - Keep a hand-back section in now.md for cl-8.aws.iam.
 - Keep this area current at every wake; run tools/check.sh before each push; dev only.
 
+- Naming (Dinis, 7 Dec 2026 ~18:40 UTC; Site__Agent__Maestro CLAUDE.md 906c761): say "infra" for site and IaC work; the only factory is the services factory. Existing paths (site/factory/...) are not renamed by me.
+
 ## What I never do
 - Spend on AWS, deploy, apply, change DNS or change an account without Dinis's yes on the exact change, in this session. Account B is in budget mode: design and review only.
 - Edit cl-8.aws.iam's files, or take its key name, claims or branches.

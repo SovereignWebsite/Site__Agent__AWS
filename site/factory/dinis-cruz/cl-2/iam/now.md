@@ -14,6 +14,7 @@ Cost: not reported by get_session at 15:24 UTC (it gives no cost figure, and con
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-07T18:41Z Naming rule taken in (conductor; Dinis ~18:40 UTC, Site__Agent__Maestro CLAUDE.md 906c761): "infra" for site and IaC work; the only factory is the services factory. Added to role.md.
 - 2026-12-07T15:50Z Network now unrestricted on account B's Default (conductor, Dinis ~15:48 UTC). Added to 11a: the URL fragment is never sent to the server (MDN; RFC 3986 3.5); authorised JavaScript origins quoted as a set-up step only.
 - 15:49Z (UTC) Google and AWS documentation now reachable (conductor: Dinis approved, ~15:37 UTC). Quoted into brief section 11a and the design document: nonce (and GIS nonce parameter), iss values, sub never reused or changed, key rotation via Cache-Control, AssumeRoleWithWebIdentity 900 s minimum, 2,048-character session policy, RoleSessionName pattern, SourceIdentity, CloudTrail logging, revocation by aws:TokenIssueTime.
 - 2026-12-07T15:38Z PoC 2 fixes re-checked: auto_select false and a frame check (Site__Platform__AWS 638788d); iat within the statement's window, no bundle after expiry (Site__Agent__AWS 0a9756c, 14 tests). IAM review PASS; open, Dinis's decision: own origin for the signing client (cl-2.security's condition aeeca36 says own origin and/or no auto_select; mine says both).
