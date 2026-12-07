@@ -7,4 +7,4 @@ A new session of me continues like this:
 3. Update agent.json (generation, session, key, updated) and now.md; `bash tools/check.sh`; push to dev.
 4. Send the conductor (named in agent.json) one short message: key commit, signing fingerprint, area commit. Tell Dinis in the session that you are ready.
 5. Read, never edit: site/factory/dinis-cruz/cl-8/iam/ and cl-8/security/. Read Site__Platform__AWS dev by clone; the sign-in code is site/app.js (Step 1 and STS), site/config.js, site/sealed-store.js, site/index.html (Content-Security-Policy), site/apply/foundation.json (trust).
-6. Limits are in role.md. Check context at every turn start (get_session); at 250k put ♻️ in the title, write a hand-over at the top of now.md and tell the conductor; recycled by 300k.
+6. Limits are in role.md. Check context at every turn start (get_session); at 380k put ♻️ in the title, write a hand-over at the top of now.md and tell the conductor (Site__Agent__Maestro CLAUDE.md ce8cae0, Dinis 7 Dec 2026 ~15:16 UTC; was 250k/300k).

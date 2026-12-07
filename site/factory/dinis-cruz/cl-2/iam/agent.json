@@ -5,7 +5,7 @@
   "generation": 1,
   "session": "https://claude.ai/code/session_01Kw9UwDZnU7jQp73fWupvaW",
   "role": "identity and access for aws.platform.sovereignweb.site on account B (cl-2): Google OAuth sign-in on the client, IAM trust and roles; design and review only; twin of cl-8.aws.iam (on hold on cl-8 until 2026-12-08T13:00Z)",
-  "reports_to": "cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q)",
+  "reports_to": "cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv); gen 1 handed over",
   "started_by": "cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q), 7 Dec 2026 13:49 UTC, at Dinis Cruz's word in that session: \"start the iam agent and I have a question on the google Oauth on the client\"",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/dev/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam.md",
   "twin_of": "cl-8.aws.iam@dinis (gen 10), /factory/dinis-cruz/cl-8/iam/agent.json: read only, never edited or taken over",
@@ -19,7 +19,7 @@
     "other_repositories": "none (Site__Platform__AWS is read by clone only; a push attach needs Dinis's own word in this session)",
     "held_other_than_my_own": "none"
   },
-  "state": "♻️ handing over at ~250k tokens; gen 2 to be started by the conductor",
+  "state": "active, licensed (gen 1); hand-over written (750e590) and gen 2 held for Dinis's word; recycle at 380k (rule ce8cae0)",
   "limits": "account B is in budget mode: design and review only; no AWS spend, deploy, apply, DNS or account change without Dinis's yes on the exact change in this session; no broadcasts; starts no sessions",
   "wake": "none (no scheduled task)",
   "waiting_on": [
@@ -38,7 +38,7 @@
     "cost_line": "now.md"
   },
   "setup": "/factory/dinis-cruz/cl-2/iam/setup.json",
-  "title": "♻️ 🔐 🪪 cl-2.aws.iam@dinis (gen 1)",
+  "title": "🟢 🙋 🔐 🪪 cl-2.aws.iam@dinis (gen 1)",
   "licence": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/96ae7d4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen1/licence.json",
-  "updated": "2026-12-07T14:31Z"
+  "updated": "2026-12-07T15:18Z"
 }
