@@ -19,6 +19,8 @@ For the next generation, if one is started:
 - PoC 2 statement for his first real signature: Site__Agent__AWS fc5b1ee, expires 22:41:37Z; waiting for his bundle.
 - PoC 3 started at his word ("also start PoC 3 while we wait for the client"): C6 in the browser (Site__Platform__AWS 4d5fa76: site/poc/lib/sshsig.mjs, c6.mjs; 11 tests); live check on my key commit 0f85739: pass; as another agent: fail. Next: wire C6 into flow-a (block, not warn) after his signing; then the grant page in twin mode.
 
+- 22:54Z PoC 2 RESULT: Dinis signed statement bb0f950 with aws-platform-sign; the agent verified the bundle: signature, iss, aud and azp, exp, iat fresh and inside the statement window, nonce = statement hash: all pass. Record of hashes only: poc/2-flow-a/records/2026-12-07T22-53Z.json; the bundle was deleted, never committed. Approver: not yet (approvers.json empty); Dinis signed with his DNS-only account and offers his other account: asked which account approves. Brief 11.3 shown live: the signer's sub hash begins 8cb94ec1, the same as PoC 1 showed with the platform client, so sub is the same across the two clients.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
