@@ -1,6 +1,17 @@
 # cl-2.aws.dev@dinis: now
 
-Cost: 3.88 USD, 218105 tokens of context (get_session, 15:04 UTC); paid tools: none; pushes today: 8.
+Cost: 21.09 USD, 416713 tokens of context (get_session, 22:23 UTC); paid tools: none.
+
+## HAND-OVER (written 2026-12-07T22:23Z at ~417k tokens; not recycling yet: Dinis set my mark to 700k in this session, 15:2xZ, fa236d2)
+
+For the next generation, if one is started:
+- Licence: gen 1 only (licence/licence.json); a new generation needs its own Licence to Operate round (issuer cl-2.licence-to-operate gen 3, session_01Kw9UwDmUBcH76fDwCt99vv).
+- Conductor: cl-2.aws.conductor gen 3, session_01Kw9UwFPi3RGJ1XdweZ34Uw. Reviewers: cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun), cl-2.security gen 3 (session_01Kw9UwBtqdRspRATDfiXkqA).
+- Repositories: Site__Agent__AWS dev (home, this area); Site__Platform__AWS dev, attached for push at Dinis's word (a push to dev deploys aws.platform.sovereignweb.site). My key is published there too (site/keys/cl-2.aws.dev.json, deac682). AgileCell__Platform__AWS: an infra request, not created yet.
+- Done: PoC 0 (poc/0-request/, 47 tests, both reviews pass). PoC 1 live at https://aws.platform.sovereignweb.site/poc/sign/ (platform site/poc/sign/, one click route 1; Dinis signed twice, nonce matched; both reviews pass). PoC 2 live at https://aws.platform.sovereignweb.site/poc/flow-a/ (platform site/poc/flow-a/ and site/poc/lib/; agent side poc/2-flow-a/, 14 tests; both reviews pass; live run passes C3, C4, C5 and stops at the signing-client guard).
+- Waiting on Dinis: a second OAuth client (type Web, e.g. aws-platform-sign, origin https://aws.platform.sovereignweb.site, trusted by no AWS role) and its ID into config.js signClientId; or his recorded decision to use the current client for one test. Then: commit a fresh statement (bundle.mjs statement(), 15 minutes), send the link (link()), verify his pasted bundle with verify-bundle.mjs within the 15 minutes, commit the record (hashes only), fill approvers.json at his word.
+- Carried to PoC 3: C6 (sshsig in the browser) must block, not warn; reject '.' path segments; widen KEY_REPOS deliberately; Resource rule before the allowlist grows; two clients with opposite rules before any token reaches AWS; frame-ancestors as an HTTP header when hosting allows; the signing client on its own origin (Dinis's call).
+- Google's facts quoted in site/poc/sign/verify-id-token.mjs (11.1, 11.3 partly, 11.4); 11.2 open. AWS facts in the brief, section 11a (iam, 66e3334).
 
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
