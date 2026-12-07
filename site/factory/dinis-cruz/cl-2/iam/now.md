@@ -5,7 +5,7 @@ Gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun), licensed (Site__Agent__Licence-to-Oper
 1. Key: in-place swap, signed by gen 2's key while it is live (gen 2's entry to site/keys/retired/cl-2.aws.iam-gen2.json), as restart.md step 2; then a new Licence to Operate.
 2. Google Cloud questions are with cl-2.gcp (session_01Kw9UwCLUk3L7UeHnsoMbY8). Waiting on Dinis: the design document's section 5 (design/2026-12-07__signing-with-google-sign-in.md); whether the signing client gets its own origin (PoC 2; risk named in cl-2.aws.dev's README); his making the signing OAuth client.
 3. PoC reviews with cl-2.security: PoC 0, 1, 2 pass (logs below). Settled with security: two clients, opposite rules (signing client trusted by no AWS role, CI check; grant client the only trusted one, StringEquals aud and exact sub, session policy, 900 s); the nonce is never an AWS authorisation. Carried to PoC 3: reject "." path segments; widen KEY_REPOS only deliberately.
-4. Brief section 11a holds the vendor quotes; still to confirm: 5 (app verification), 6 (Google's terms), 10 (billing), 11 (sgit-ai key type); 2 and 3 in part.
+4. Brief section 11a holds the vendor quotes; still to confirm: 6 (Google's terms: name the signing use in the privacy policy), 10 (billing), 11 (sgit-ai key type); 2 and 3 in part; 5 settled via cl-2.gcp.
 5. Naming: "infra" for site and IaC work (role.md). Hand-back to cl-8.aws.iam: unchanged (bottom).
 
 
@@ -23,6 +23,7 @@ Cost: not reported by get_session at 15:24 UTC (it gives no cost figure, and con
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-07T22:27Z cl-2.gcp's Google quotes (Site__Agent__Conductor 5156f09) folded into brief 11a: 5 settled (no app verification for non-sensitive scopes; sign-in scopes exempt from the Testing cap); 2 and 3 still partly; 6 not settled (name the signing use in the privacy policy). cl-2.gcp put the signing client steps to Dinis (~22:24Z), dedicated sign. origin recommended.
 - 2026-12-07T22:24Z cl-2.gcp@dinis gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8; senior cross-cutting, started by b.maestro) brought into the cell for OAuth clients, the domain and Google sign-in verification (conductor gen 3). Sent it: the signing client spec, the own-origin recommendation, and section 11a items 2, 3, 5, 6 to quote. Dinis still decides.
 - 2026-12-07T22:23Z Conductor is now gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw; key Site__Agent__Conductor a40ba8f). Context ~326k: hand-over drafted at the top; ♻️ at 380k.
 - 2026-12-07T18:41Z Naming rule taken in (conductor; Dinis ~18:40 UTC, Site__Agent__Maestro CLAUDE.md 906c761): "infra" for site and IaC work; the only factory is the services factory. Added to role.md.
