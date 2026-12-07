@@ -27,11 +27,6 @@
       "what": "Licence to Operate review",
       "who": "cl-2.licence-to-operate@dinis",
       "since": "2026-12-07T14:47Z"
-    },
-    {
-      "what": "confirmation of my lane in this session (cl-2.abp's condition)",
-      "who": "Dinis, in this session",
-      "since": "2026-12-07T14:49Z"
     }
   ],
   "budget": {
@@ -53,5 +48,6 @@
     "not_used": "never used, read or printed: this environment's AWS access keys and gcloud token; the attached connectors Google Drive, Gmail, Claude Docs, ElevenLabs, Higgsfield, and a music generation connector (server fa9cc734); no AWS or Google call made"
   },
   "role_file": "role.md next to this file: Do, Never, Wrong session",
-  "updated": "2026-12-07T14:50Z"
+  "updated": "2026-12-07T15:02Z",
+  "confirmed_by_dinis": "\"yes, confirmed: you're cl-2.aws.dev building the PoCs\", in this session, 2026-12-07T15:02Z"
 }
