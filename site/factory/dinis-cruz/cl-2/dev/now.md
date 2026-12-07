@@ -21,6 +21,8 @@ For the next generation, if one is started:
 
 - 22:54Z PoC 2 RESULT: Dinis signed statement bb0f950 with aws-platform-sign; the agent verified the bundle: signature, iss, aud and azp, exp, iat fresh and inside the statement window, nonce = statement hash: all pass. Record of hashes only: poc/2-flow-a/records/2026-12-07T22-53Z.json; the bundle was deleted, never committed. Approver: not yet (approvers.json empty); Dinis signed with his DNS-only account and offers his other account: asked which account approves. Brief 11.3 shown live: the signer's sub hash begins 8cb94ec1, the same as PoC 1 showed with the platform client, so sub is the same across the two clients.
 
+- 23:05Z PoC 3 step 2: flow-a checks C6 for real and blocks on failure (Site__Platform__AWS 4e5db62, da113ac: GitHub's commit API, CSP adds api.github.com/repos/SovereignWebsite/; each fetch on its own). Live headless run (GitHub's answer served from a saved copy: this container hit the unauthenticated API limit, 60 an hour per address): PASS C3 to C6 and the sign button shown; with the signature tampered, FAIL C6 and blocked. cl-2.security gen 3 inactive; asked the conductor for its successor.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
