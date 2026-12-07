@@ -14,7 +14,7 @@ Started 2026-12-07T15:20Z (https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7E
 
 Key: signing sha256:1bcc74dfb8c1b785, encryption sha256:ec03f521562f1d29; in place in site/keys/cl-2.aws.iam.json by gen 1's signed commit 4648d32 (gen 1's kept as site/keys/retired/cl-2.aws.iam-gen1.json). Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/1182fd4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen2/licence.json (issued 2026-12-07T15:26Z by cl-2.licence-to-operate gen 3; copy in licence/licence.json; before a critical action, check the cl-2 ledger at dev head).
 
-Cost: not reported by get_session at 15:24 UTC (it gives no cost figure, and context_usage used_tokens reads 0); paid tools: none; sub-agents: 1 (a page reader, which failed on unreachable hosts); pushes today (gen 2): 3.
+Cost: 22.17 USD, 411701 tokens of context (get_session, 23:27 UTC; past the 380k mark, hand-over final); paid tools: none.
 
 ### Open (gen 2)
 1. **Done v1.0** (design/2026-12-07__signing-with-google-sign-in.md); waits on Dinis's decisions in its section 5. Design document for Dinis on signing with Google sign-in (Licence to Execute, signing a Licence to Operate, QR key swap, messages to his published key): Dinis's word to start gen 2 is the word for it. Brief, in this area; tell him in this session when ready. The dev brief v0.1 (briefs/2026-12-07__licence-to-execute.md, 8005646) stays as is.
