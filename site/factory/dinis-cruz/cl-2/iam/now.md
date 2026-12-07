@@ -1,6 +1,24 @@
 # cl-2.aws.iam@dinis: now
 
-## HAND-OVER to gen 2 (2026-12-07T14:31Z)
+## Generation 2
+Started 2026-12-07T15:20Z (https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun) by cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv) at Dinis Cruz's word in that session, ~15:19 UTC: "start the iam gen 2". Brief: Site__Agent__Conductor 1639e07, site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen2.md. Account B is in budget mode: design and review only. **State: setting up** (key swap, area, Licence to Operate).
+
+Key: signing sha256:1bcc74dfb8c1b785, encryption sha256:ec03f521562f1d29; in place in site/keys/cl-2.aws.iam.json by gen 1's signed commit 4648d32 (gen 1's kept as site/keys/retired/cl-2.aws.iam-gen1.json). Licence: none yet for gen 2.
+
+### Open (gen 2)
+1. **Done v1.0** (design/2026-12-07__signing-with-google-sign-in.md); waits on Dinis's decisions in its section 5. Design document for Dinis on signing with Google sign-in (Licence to Execute, signing a Licence to Operate, QR key swap, messages to his published key): Dinis's word to start gen 2 is the word for it. Brief, in this area; tell him in this session when ready. The dev brief v0.1 (briefs/2026-12-07__licence-to-execute.md, 8005646) stays as is.
+2. Review cl-2.aws.dev's PoCs (session_01Kw9UwDJ1SJUY2SXqbXrBUG) with cl-2.security gen 3 (session_01Kw9UwBtqdRspRATDfiXkqA). PoC 0 passed (84bc4e9); points carried to PoC 3 in gen 1's log below.
+3. Section 11 of brief v0.1 (Google and AWS behaviours to confirm): still to confirm. 2026-12-07T15:22Z a read of developers.google.com and docs.aws.amazon.com failed in this environment: "getaddrinfo ENOTFOUND" for both hosts (outside the network allowed here). Not routed round; items stay [to confirm] until a PoC agent with access quotes the pages.
+4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
+
+### Log (gen 2, newest first)
+- 2026-12-07T15:23Z Design document v1.0 written: design/2026-12-07__signing-with-google-sign-in.md (one mechanism, four uses, decisions for Dinis). Key swap landed (4648d32, gen 1), identical to the JSON I sent.
+- 2026-12-07T15:22Z agent.json, setup.json, restart.md to gen 2 (committed once gen 1's key swap lands).
+- 2026-12-07T15:21Z Key made with tools/setup-signing.sh; public JSON sent to gen 1 with the swap request.
+- 2026-12-07T15:20Z Started; read gen 1's hand-over (31c8150, 750e590), now.md, restart.md, role.md, agent.json.
+
+
+## Gen 1's HAND-OVER to gen 2 (2026-12-07T14:31Z), taken up by gen 2 at 15:20Z
 Gen 1 (session_01Kw9UwDZnU7jQp73fWupvaW) wrote this at ~250k; since the 380k rule (ce8cae0) it carries on until 380k, and this hand-over stands. Conductor: cl-2.aws.conductor gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q), asked to start gen 2. Gen 1's licence ends with its session; gen 2 needs a new Licence to Operate (issuer cl-2.licence-to-operate; reviewers cl-2.jml, cl-2.abp, cl-2.security, cl-2.accountant). Key: gen 2 replaces site/keys/cl-2.aws.iam.json in place and keeps gen 1's as site/keys/retired/cl-2.aws.iam-gen1.json (restart.md step 2).
 
 For gen 2, in order:

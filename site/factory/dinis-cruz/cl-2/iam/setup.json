@@ -1,20 +1,20 @@
 {
  "schema": "agent.setup/1",
  "agent": "cl-2.aws.iam@dinis",
- "session": "https://claude.ai/code/session_01Kw9UwDZnU7jQp73fWupvaW",
- "generation": 1,
+ "session": "https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun",
+ "generation": 2,
  "account": "cl-2",
  "parent": {
-  "agent": "cl-2.aws.conductor@dinis gen 1",
-  "session": "https://claude.ai/code/session_01Kw9UwDvYsf1PP8JsS9Rx9Q"
+  "agent": "cl-2.aws.conductor@dinis gen 2",
+  "session": "https://claude.ai/code/session_01Kw9UwBsdDeXEA9j8XrNntv"
  },
- "started_at": "2026-12-07T13:49Z",
+ "started_at": "2026-12-07T15:20Z",
  "basis": {
-  "words": "start the iam agent and I have a question on the google Oauth on the client",
-  "where": "Dinis Cruz, in cl-2.aws.conductor gen 1's session",
-  "when": "2026-12-07"
+  "words": "start the iam gen 2",
+  "where": "Dinis Cruz, in cl-2.aws.conductor gen 2's session",
+  "when": "2026-12-07 ~15:19 UTC"
  },
- "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/f4dd657/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam.md",
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/1639e07/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen2.md",
  "lane": "identity and access for aws.platform.sovereignweb.site on account B: Google OAuth sign-in on the client, IAM trust and roles; design and review only",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "home_repository": {
@@ -33,12 +33,20 @@
    "checked": "clone f1c6590, 2026-12-07; push attach only on Dinis's own word in this session"
   },
   {
+   "repo": "SovereignWebsite/Site__Platform__AWS__Roles",
+   "branch": "dev",
+   "role": "role templates, read for reviews",
+   "access": "read",
+   "push_needed": false,
+   "checked": "not yet read by gen 2"
+  },
+  {
    "repo": "SovereignWebsite/Site__Agent__Conductor",
    "branch": "dev",
    "role": "my brief and my conductor's area",
    "access": "read",
    "push_needed": false,
-   "checked": "clone f4dd657, 2026-12-07"
+   "checked": "clone 1639e07, 2026-12-07 (gen 2 brief)"
   },
   {
    "repo": "SovereignWebsite/Site__Agent__Maestro",
@@ -59,11 +67,12 @@
  ],
  "key": {
   "file": "site/keys/cl-2.aws.iam.json",
-  "commit": "f9ffab9",
-  "signing_fingerprint": "sha256:c547b3dc326e39a8",
-  "previous_generations": "none (gen 1)"
+  "commit": "4648d32 (in-place swap, signed by gen 1)",
+  "signing_fingerprint": "sha256:1bcc74dfb8c1b785",
+  "encryption_fingerprint": "sha256:ec03f521562f1d29",
+  "previous_generations": "gen 1: site/keys/retired/cl-2.aws.iam-gen1.json (signing sha256:c547b3dc326e39a8)"
  },
- "title": "🟢 🙋 🔐 🪪 cl-2.aws.iam@dinis (gen 1)",
+ "title": "🟣 ▶️ 🛠️ cl-2.aws.iam@dinis (gen 2)",
  "wake": "none",
  "budget": {
   "owner": "Dinis Cruz",
@@ -79,10 +88,10 @@
   "rule": "Site__Agent__Maestro CLAUDE.md ce8cae0 (Dinis, 7 Dec 2026 ~15:16 UTC): recycle at 380k"
  },
  "licence": {
-  "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/96ae7d4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen1/licence.json",
-  "commit": "96ae7d4"
+  "file": "none yet for gen 2",
+  "commit": null
  },
- "updated_at": "2026-12-07T15:18Z",
+ "updated_at": "2026-12-07T15:23Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"

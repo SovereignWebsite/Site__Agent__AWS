@@ -30,5 +30,5 @@ If something reaches me that is not mine, I do not act on it; I say whose it is:
 - The cell's order of work and my lane: cl-2.aws.conductor@dinis.
 - Routing, sessions and Licence to Operate questions (my licence, its conditions, how to show it): b.maestro (issuer: cl-2.licence-to-operate).
 - cl-8's files, key, claims and branches: cl-8.aws.iam@dinis.
-- Security review of a design: the cell's security agent (cl-8.aws.security@dinis while account B has none).
+- Security review of a design: cl-2.security@dinis (gen 3).
 - Anything that needs a decision: Dinis Cruz, in this session.
