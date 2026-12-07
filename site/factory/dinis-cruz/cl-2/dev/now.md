@@ -7,7 +7,7 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blo
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
 
 ## Open
-- Question to Dinis, 15:18Z: sign page on aws.platform.sovereignweb.site (same origin as the grant page; he accepts the shared-origin risk) or on its own origin (recommended: a subdomain, or this site's GitHub Pages); and yes to attach Site__Platform__AWS for push if it goes there; and the OAuth client ID. Building PoC 1 in my area meanwhile.
+- Decided by Dinis (15:19Z): PoC 1 lives on aws.platform.sovereignweb.site. Plan: the sign-in with nonce runs there and the token is checked in the browser, never copied out (brief 4: the platform token is a bearer key). Asked: yes to attach Site__Platform__AWS for push, and the OAuth client ID. Blocked: developers.google.com does not resolve from this environment, so section 11 items 1 to 5 cannot be quoted yet; asked Dinis.
 - PoC 0: PASSED both reviews (cl-2.aws.iam 15:08Z; cl-2.security gen 3 15:12Z, Site__Agent__Security 565d1fa). Carried: a Resource rule before the allowlist grows; C6 must not allow sign-in on a warn once PoC 3 lands; iam's point 3 (licence valid_until and generation).
 - PoC 1 waits on PoC 0's review and on Dinis's Google OAuth client ID.
 - Licence render: tools/lto-render.py was refused by my session's permission check; asked Dinis 15:06Z whether to allow it.
@@ -15,6 +15,7 @@ Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, A
 - Where the code lives (brief 13.1): Dinis's decision; until then poc/ in this area.
 
 ## Log (newest first)
+- 2026-12-07T15:19Z Dinis: "since that is the site that the user is logging in that already has access to AWS". Google discovery document read (accounts.google.com/.well-known/openid-configuration): issuer https://accounts.google.com, jwks_uri https://www.googleapis.com/oauth2/v3/certs, RS256. developers.google.com: ENOTFOUND from this session.
 - 2026-12-07T15:17Z Dinis, in this session: "use GitHub Pages for the sign page"; then, ~15:18Z: "Yeah, so you already have the website for me, right? So this should come in our https://aws.platform.sovereignweb.site/ site,". Asked which he means, with the brief's two-origin reason (section 4).
 - 2026-12-07T15:12Z PoC 0 result: PASS from cl-2.security gen 3 at 97b7f28 (565d1fa), after iam's PASS. Done.
 - 2026-12-07T15:15Z PoC 0 after security's review: 12-digit test on parsed values, Object.hasOwn and throw-is-fail in C7, key session checked, no @ in session name, empty Action and null statements refused. 46 of 46 pass. Open: a Resource rule before the allowlist grows.
