@@ -1,0 +1,124 @@
+// PoC 0 of the Licence to Execute brief (Site__Agent__AWS 8005646, cl-2.aws.iam):
+// the request format (6.2) and the browser's checks C1 to C8 (6.3).
+// Pure functions: no network, no OAuth, no AWS. Runs in node 18+ and in a browser
+// (WebCrypto via globalThis.crypto). The caller fetches the request text, licence,
+// ledger and key file at their commits and passes them in.
+
+export const SCHEMA = 'licence-to-execute/request/0.1';
+export const DURATION_SECONDS = 900;      // brief 6.2: shortest AWS allows [to confirm, section 11 item 7]
+export const MAX_REQUEST_LIFE_MS = 15 * 60 * 1000;
+export const CLOCK_SKEW_MS = 2 * 60 * 1000;
+
+// Reads only in v1. Role -> actions the page allows in a session policy.
+// PoC values for cl-2.aws.iam to review; the real list comes with PoC 3.
+export const DEFAULT_ALLOWLIST = {
+  'sws-aws-platform-read-lambda': ['lambda:ListFunctions'],
+};
+
+const REQUIRED = ['schema', 'agent', 'session', 'licence', 'key', 'key_signing_fingerprint',
+  'task', 'aws', 'request_id', 'created_at', 'expires_at'];
+const REQUIRED_AWS = ['account_label', 'role', 'region', 'session_policy', 'duration_seconds', 'role_session_name'];
+
+export async function sha256Hex(text) {
+  const bytes = new TextEncoder().encode(text);
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes);
+  return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+const result = (id, ok, message, level = ok ? 'pass' : 'fail') => ({ id, ok, level, message });
+
+// F: the request's own format; nothing else is checked if it fails.
+export function checkFormat(text) {
+  let req;
+  try { req = JSON.parse(text); } catch { return [result('F', false, 'request is not JSON'), null]; }
+  if (!req || typeof req !== 'object' || Array.isArray(req)) return [result('F', false, 'request is not an object'), null];
+  const missing = REQUIRED.filter(k => req[k] === undefined || req[k] === null || req[k] === '');
+  if (req.aws && typeof req.aws === 'object') missing.push(...REQUIRED_AWS.filter(k => req.aws[k] === undefined).map(k => 'aws.' + k));
+  if (missing.length) return [result('F', false, 'missing: ' + missing.join(', ')), null];
+  if (req.schema !== SCHEMA) return [result('F', false, `schema is not ${SCHEMA}`), null];
+  if (!/^[0-9a-f]{32}$/.test(req.request_id)) return [result('F', false, 'request_id is not 128-bit hex'), null];
+  // Our rule: no AWS account id anywhere in a request (brief 6.2).
+  if (/(^|[^0-9])[0-9]{12}([^0-9]|$)/.test(text)) return [result('F', false, 'request holds a 12-digit number (an AWS account id?)'), null];
+  // RoleSessionName: AWS pattern [\w+=,.@-]*, 2 to 64 characters [to confirm, section 11 item 7].
+  if (!/^[\w+=,.@-]{2,64}$/.test(req.aws.role_session_name)) return [result('F', false, 'role_session_name does not match [\\w+=,.@-]{2,64}'), null];
+  return [result('F', true, 'format ' + SCHEMA), req];
+}
+
+export function c1(hash, h) {
+  return /^[0-9a-f]{64}$/.test(h || '') && hash === h
+    ? result('C1', true, 'request hash matches the link')
+    : result('C1', false, 'request hash does not match the link: the request was changed');
+}
+
+export function c2(req, now) {
+  const created = Date.parse(req.created_at), expires = Date.parse(req.expires_at);
+  if (Number.isNaN(created) || Number.isNaN(expires)) return result('C2', false, 'created_at or expires_at is not a time');
+  if (created > now + CLOCK_SKEW_MS) return result('C2', false, 'created_at is in the future');
+  if (expires <= now) return result('C2', false, 'request has expired');
+  if (expires <= created || expires - created > MAX_REQUEST_LIFE_MS) return result('C2', false, 'request lives longer than 15 minutes');
+  return result('C2', true, 'request is live, under 15 minutes');
+}
+
+export function c3(req, licence) {
+  if (!licence) return result('C3', false, 'no licence fetched');
+  if (licence.agent !== req.agent) return result('C3', false, 'licence is for another agent');
+  if (licence.session !== req.session) return result('C3', false, 'licence is for another session');
+  if (licence.state !== 'issued' || licence.result !== 'licensed') return result('C3', false, `licence state is ${licence.state}/${licence.result}`);
+  return result('C3', true, `licence issued to ${licence.agent} gen ${licence.generation}`);
+}
+
+export function c4(licence, ledger) {
+  if (!ledger) return result('C4', false, 'no ledger fetched');
+  if (ledger.halt !== null) return result('C4', false, 'ledger halt is set: all licences halted');
+  const entry = (ledger.licences || []).find(l => licence && l.agent === licence.agent
+    && l.generation === licence.generation && l.session === licence.session);
+  if (!entry) return result('C4', false, 'licence not in the ledger');
+  if (entry.state !== 'issued') return result('C4', false, `ledger says ${entry.state}`);
+  return result('C4', true, 'ledger: issued, no halt');
+}
+
+export function c5(req, key) {
+  if (!key) return result('C5', false, 'no key file fetched');
+  if (key.agent !== req.agent) return result('C5', false, 'key file is for another agent');
+  if (key.status !== 'active') return result('C5', false, `key status is ${key.status}`);
+  if (key.signing_fingerprint !== req.key_signing_fingerprint) return result('C5', false, 'key fingerprint differs from the request');
+  return result('C5', true, `key ${key.signing_fingerprint} active`);
+}
+
+// C6 (sshsig over the key's commit) is built in PoC 3; until then a warning, not a pass.
+export function c6() {
+  return result('C6', true, 'key commit signature not checked in the browser yet (PoC 3); relying on the repository Signers check', 'warn');
+}
+
+export function c7(req, allowlist = DEFAULT_ALLOWLIST) {
+  const allowed = allowlist[req.aws.role];
+  if (!allowed) return result('C7', false, `role ${req.aws.role} is not on the allowlist`);
+  const p = req.aws.session_policy;
+  if (!p || p.Version !== '2012-10-17' || !Array.isArray(p.Statement) || !p.Statement.length)
+    return result('C7', false, 'session policy is not a 2012-10-17 policy with statements');
+  for (const s of p.Statement) {
+    const keys = Object.keys(s).filter(k => !['Sid', 'Effect', 'Action', 'Resource'].includes(k));
+    if (keys.length) return result('C7', false, 'session policy uses ' + keys.join(', ') + ' (only Sid, Effect, Action, Resource in v1)');
+    if (s.Effect !== 'Allow') return result('C7', false, 'session policy has a statement that is not Allow');
+    if (s.Resource === undefined) return result('C7', false, 'session policy statement has no Resource');
+    const actions = Array.isArray(s.Action) ? s.Action : [s.Action];
+    const bad = actions.filter(a => typeof a !== 'string' || !allowed.includes(a));
+    if (bad.length) return result('C7', false, 'actions not allowed for this role: ' + bad.join(', '));
+  }
+  return result('C7', true, 'role and session policy within the read allowlist');
+}
+
+export function c8(req) {
+  return req.aws.duration_seconds === DURATION_SECONDS
+    ? result('C8', true, `duration ${DURATION_SECONDS} s`)
+    : result('C8', false, `duration must be ${DURATION_SECONDS} s`);
+}
+
+// All checks, in order; ok only if none fails. The page shows every line, then the
+// request in plain words, and only then the sign-in button.
+export async function checkRequest({ text, h, licence, ledger, key, now = Date.now(), allowlist }) {
+  const [format, req] = checkFormat(text);
+  const checks = [c1(await sha256Hex(text), h), format];
+  if (req) checks.push(c2(req, now), c3(req, licence), c4(licence, ledger), c5(req, key), c6(), c7(req, allowlist), c8(req));
+  return { ok: checks.every(c => c.ok), checks, request: req };
+}
