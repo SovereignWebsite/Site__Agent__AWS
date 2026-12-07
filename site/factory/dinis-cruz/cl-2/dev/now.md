@@ -25,6 +25,8 @@ For the next generation, if one is started:
 
 - 23:01Z PoC 2 second signature: Dinis signed the same statement (bb0f950) with his other Google account (the one with IAM rights, he says); verified, every check passes; signer sub hash begins e1badfe9 (the first, his DNS-only account, began 8cb94ec1). Record of hashes only: poc/2-flow-a/records/2026-12-07T23-00Z.json; bundle deleted. Asked which account approves.
 
+- 23:10Z PoC 3 C6 after reviews (cl-2.aws.iam gen 2; cl-2.security gen 4, Site__Agent__Security 1b053b4): key swaps checked against the key at the parent commit, never the retired file the swap adds, chained back to a first self-signed publication (depth 20, fail closed); forgery test fails as it should; Site__Platform__AWS ddf5a37 then 2624512; 17 tests; live: 4648d32 chain passes (back to f9ffab9), 0f85739 passes, flow-a C3 to C6 PASS. Re-checks asked.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
