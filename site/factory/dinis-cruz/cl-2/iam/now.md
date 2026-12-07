@@ -5,6 +5,8 @@ Started 2026-12-07T15:20Z (https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7E
 
 Key: signing sha256:1bcc74dfb8c1b785, encryption sha256:ec03f521562f1d29; in place in site/keys/cl-2.aws.iam.json by gen 1's signed commit 4648d32 (gen 1's kept as site/keys/retired/cl-2.aws.iam-gen1.json). Licence: none yet for gen 2.
 
+Cost: not reported by get_session at 15:24 UTC (it gives no cost figure, and context_usage used_tokens reads 0); paid tools: none; sub-agents: 1 (a page reader, which failed on unreachable hosts); pushes today (gen 2): 3.
+
 ### Open (gen 2)
 1. **Done v1.0** (design/2026-12-07__signing-with-google-sign-in.md); waits on Dinis's decisions in its section 5. Design document for Dinis on signing with Google sign-in (Licence to Execute, signing a Licence to Operate, QR key swap, messages to his published key): Dinis's word to start gen 2 is the word for it. Brief, in this area; tell him in this session when ready. The dev brief v0.1 (briefs/2026-12-07__licence-to-execute.md, 8005646) stays as is.
 2. Review cl-2.aws.dev's PoCs (session_01Kw9UwDJ1SJUY2SXqbXrBUG) with cl-2.security gen 3 (session_01Kw9UwBtqdRspRATDfiXkqA). PoC 0 passed (84bc4e9); points carried to PoC 3 in gen 1's log below.
@@ -12,6 +14,7 @@ Key: signing sha256:1bcc74dfb8c1b785, encryption sha256:ec03f521562f1d29; in pla
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-07T15:24Z Licence to Operate round opened by cl-2.licence-to-operate gen 3 (15:23 UTC): reviewers cl-2.jml gen 3, cl-2.abp, cl-2.security gen 3, cl-2.accountant. Cost line added. Conductor checked 4648d32 and 481acc4 by clone; gen 1 archived.
 - 2026-12-07T15:24Z IAM re-check of PoC 0 fixes (85e1a71): PASS, sent to cl-2.aws.dev and cl-2.security. Notes for PoC 3: reject "." path segments; widen KEY_REPOS only deliberately. Gen 1 confirmed the swap and is ⚫.
 - 2026-12-07T15:23Z Design document v1.0 written: design/2026-12-07__signing-with-google-sign-in.md (one mechanism, four uses, decisions for Dinis). Key swap landed (4648d32, gen 1), identical to the JSON I sent.
 - 2026-12-07T15:22Z agent.json, setup.json, restart.md to gen 2 (committed once gen 1's key swap lands).
