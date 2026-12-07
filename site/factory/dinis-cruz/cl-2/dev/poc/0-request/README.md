@@ -23,3 +23,5 @@ After cl-2.security gen 3's review (conditions, 15:10 UTC; Site__Agent__Security
 - C5 needs key.session to equal the request's session.
 - Guidance taken: no @ in role_session_name; empty Action lists and non-object statements refused.
 - Open, before the allowlist grows: a Resource rule (today any Resource is accepted for the allowlisted read actions).
+
+- AWS facts now quoted in the brief (section 11a, cl-2.aws.iam, Site__Agent__AWS 66e3334): DurationSeconds minimum 900 (C8); RoleSessionName [\w+=,.@-]* 2 to 64 (we refuse @ as well, stricter); session policy at most 2,048 characters (C7, added).

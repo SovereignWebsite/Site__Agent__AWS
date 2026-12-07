@@ -83,6 +83,7 @@ const bad = {
   'C7 NotAction': [{ req: r => { const s = r.aws.session_policy.Statement[0]; delete s.Action; s.NotAction = ['iam:*']; } }, 'C7'],
   'C7 Deny': [{ req: r => r.aws.session_policy.Statement[0].Effect = 'Deny' }, 'C7'],
   'C7 Condition': [{ req: r => r.aws.session_policy.Statement[0].Condition = {} }, 'C7'],
+  'C7 policy over 2,048 characters': [{ req: r => r.aws.session_policy.Statement[0].Sid = 'x'.repeat(2100) }, 'C7'],
   'C8 an hour': [{ req: r => r.aws.duration_seconds = 3600 }, 'C8'],
 };
 for (const [name, [mut, id]] of Object.entries(bad)) {
