@@ -6,6 +6,7 @@ Gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun), licensed (Site__Agent__Licence-to-Oper
 2. Google Cloud questions are with cl-2.gcp (session_01Kw9UwCLUk3L7UeHnsoMbY8). Waiting on Dinis: the design document's section 5 (design/2026-12-07__signing-with-google-sign-in.md); whether the signing client gets its own origin (PoC 2; risk named in cl-2.aws.dev's README); his making the signing OAuth client.
 3. PoC 0 to 3 IAM pass. PoC reviews with cl-2.security (now gen 4, session_01Kw9UwD2M7ZwjQvR4c8D7hT; C6 notes go there): PoC 0, 1, 2 pass (logs below). Settled with security: two clients, opposite rules (signing client trusted by no AWS role, CI check; grant client the only trusted one, StringEquals aud and exact sub, session policy, 900 s); the nonce is never an AWS authorisation. Carried to PoC 3: reject "." path segments; widen KEY_REPOS only deliberately.
 4. Brief section 11a holds the vendor quotes; still to confirm: 6 (Google's terms: name the signing use in the privacy policy), 10 (billing), 11 (sgit-ai key type); 2 and 3 in part; 5 settled via cl-2.gcp.
+4b. My licence (1182fd4) has no agent_key: reissue before this agent asks for AWS credentials through the grant page.
 5. Naming: "infra" for site and IaC work (role.md). Hand-back to cl-8.aws.iam: unchanged (bottom).
 
 
@@ -23,6 +24,7 @@ Cost: not reported by get_session at 15:24 UTC (it gives no cost figure, and con
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-07T23:13Z cl-2.security gen 4 (2ff128e): before PoC 5, C5k fails without agent_key and binds by key place (repository, commit, file), not the self-declared fingerprint field. Agreed; any fingerprint compared is computed from the key. Consequence: licences before 122a639 (mine) need reissue before an agent asks for AWS credentials.
 - 2026-12-07T23:12Z PoC 3 grant page, twin mode (Site__Platform__AWS 9c097d6; request Site__Agent__AWS a87d3e1): IAM PASS with two rules: (1) the Resource form is fixed per allowlist entry ("*" only where the action has no resource-level permission, to confirm per action in the Service Authorization Reference; templated ARNs otherwise; one Allow statement, nothing from the request beyond the allowlisted action); (2) account_label an enum resolved by the page's config, unknown labels refused. Sent to dev and cl-2.security gen 4.
 - 2026-12-07T23:08Z cl-2.licence-to-operate gen 4 adopted agent_key (Site__Agent__Licence-to-Operate dev 122a639): {repository, file, full publishing commit, signing_fingerprint, encryption_fingerprint} in every licence from now; my gen 2 licence predates it (WARN under C5k). Told dev: also match repository and file, and the encryption fingerprint in PoC 4.
 - 2026-12-07T23:07Z PoC 3 IAM PASS: Site__Platform__AWS cc29906 (first publication needs no earlier history, fail closed) and 069a436 (C5k: key must equal licence.agent_key; WARN while licences name none). 37 tests pass. agent_key recommendation sent to cl-2.licence-to-operate gen 4 (session_01Kw9UwETvGxf4sAJuCGcsNM), its decision.
