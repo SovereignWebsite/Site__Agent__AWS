@@ -5,7 +5,7 @@
   "generation": 1,
   "session": "https://claude.ai/code/session_01Kw9UwDJ1SJUY2SXqbXrBUG",
   "role": "dev agent of the AWS agile cell on account B (cl-2): builds the Licence to Execute proofs of concept 0 to 8 from cl-2.aws.iam's brief, one at a time, each with tests, twin first, reviewed by cl-2.aws.iam and cl-2.security before the next",
-  "reports_to": "cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q)",
+  "reports_to": "cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv), from gen 1's hand-over",
   "started_by": "cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q), 7 Dec 2026 ~14:45 UTC, at Dinis Cruz's word: \"the agile cell can you build this MVP of what I just described on the IAM\" (conductor's session) and \"it could be a dev agent, right? But this needs to be managed by the cell that we have here\" (cl-2.aws.iam's session)",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/8f60be8/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.dev.md",
   "work_brief": "https://github.com/SovereignWebsite/Site__Agent__AWS/blob/8005646/site/factory/dinis-cruz/cl-2/iam/briefs/2026-12-07__licence-to-execute.md",
@@ -24,9 +24,9 @@
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "Licence to Operate review",
-      "who": "cl-2.licence-to-operate@dinis",
-      "since": "2026-12-07T14:47Z"
+      "what": "Licence to Operate issue (all four conditions met; accountant re-check pending; ABP holder being asked of b.maestro)",
+      "who": "cl-2.licence-to-operate gen 3 (session_01Kw9UwDmUBcH76fDwCt99vv)",
+      "since": "2026-12-07T15:03Z"
     }
   ],
   "budget": {
@@ -48,6 +48,6 @@
     "not_used": "never used, read or printed: this environment's AWS access keys and gcloud token; the attached connectors Google Drive, Gmail, Claude Docs, ElevenLabs, Higgsfield, and a music generation connector (server fa9cc734); no AWS or Google call made"
   },
   "role_file": "role.md next to this file: Do, Never, Wrong session",
-  "updated": "2026-12-07T15:02Z",
+  "updated": "2026-12-07T15:04Z",
   "confirmed_by_dinis": "\"yes, confirmed: you're cl-2.aws.dev building the PoCs\", in this session, 2026-12-07T15:02Z"
 }
