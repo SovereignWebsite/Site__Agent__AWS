@@ -1,4 +1,7 @@
 {
   "about": "Who may sign statements for cl-2.aws.dev's Flow A: full SHA-256 of each signer's Google sub (never the sub). Start: Dinis only, filled in from his first verified signature, at his word.",
-  "sub_sha256": []
+  "sub_sha256": [
+    "e1badfe925322d8229ff277e6f4af71c5928ac2f731c798c974b134e6fd33cae"
+  ],
+  "decided": "Dinis Cruz, in cl-2.aws.dev's session, 2026-12-07T23:05Z: \"use e1badfe9\" (the account of the second PoC 2 signature, record 2026-12-07T23-00Z.json)"
 }
