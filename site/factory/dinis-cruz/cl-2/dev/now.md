@@ -13,6 +13,7 @@ Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, A
 - Where the code lives (brief 13.1): Dinis's decision; until then poc/ in this area.
 
 ## Log (newest first)
+- 2026-12-07T15:07Z Dinis, in this session: "can you make the recycling value 380k (and let the maestro know about this)". Recycle by 380k, hand-over mark 330k; setup.json and restart.md updated; b.maestro and the conductor told.
 - 2026-12-07T15:10Z PoC 0 result: poc/0-request/, request format and checks C1 to C8; node --test: 31 tests, 31 pass (good request, 28 bad cases each stopped at the right check, one-byte change, leak scan). C6 a warning until PoC 3.
 - 2026-12-07T15:06Z LICENSED (cl-2.licence-to-operate gen 3, 15:04 UTC, Site__Agent__Licence-to-Operate c07444e); copied unchanged to licence/licence.json (sha256 0ece3e8c...). Conditions: no new credentials on the shared environment; yes-gates hold; no private repositories; recycle with hand-over, next generation gets a new licence.
 - 2026-12-07T15:03Z Conductor gen 1 handed over: my conductor is now gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv). cl-2.abp and issuer gen 2 sessions inactive; round sent to issuer gen 3 (session_01Kw9UwDmUBcH76fDwCt99vv); asked b.maestro gen 10 who holds ABP now.

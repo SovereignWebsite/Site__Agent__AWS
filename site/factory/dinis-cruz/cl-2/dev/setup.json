@@ -62,10 +62,11 @@
   "cost_line": "now.md"
  },
  "recycle": {
-  "mark": 250000,
-  "recycle_by": 300000,
+  "mark": 330000,
+  "recycle_by": 380000,
   "handover_file": "now.md (HAND-OVER at the top) and restart.md",
-  "successor_started_by": "cl-2.aws.conductor@dinis"
+  "successor_started_by": "cl-2.aws.conductor@dinis",
+  "basis": "Dinis Cruz, in this session, 2026-12-07T15:07Z: \"can you make the recycling value 380k (and let the maestro know about this)\"; the hand-over mark is kept 50k before it"
  },
  "licence": {
   "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json",
