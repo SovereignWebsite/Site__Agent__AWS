@@ -27,6 +27,8 @@ For the next generation, if one is started:
 
 - 23:10Z PoC 3 C6 after reviews (cl-2.aws.iam gen 2; cl-2.security gen 4, Site__Agent__Security 1b053b4): key swaps checked against the key at the parent commit, never the retired file the swap adds, chained back to a first self-signed publication (depth 20, fail closed); forgery test fails as it should; Site__Platform__AWS ddf5a37 then 2624512; 17 tests; live: 4648d32 chain passes (back to f9ffab9), 0f85739 passes, flow-a C3 to C6 PASS. Re-checks asked.
 
+- 23:05Z Dinis: "use e1badfe9". approvers.json now holds that one account's full sub hash (e1badfe9...), in its own commit; re-verified the record against it.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
