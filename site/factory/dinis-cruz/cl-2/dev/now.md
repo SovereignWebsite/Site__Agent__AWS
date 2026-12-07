@@ -13,6 +13,7 @@ Set up: key 0f85739 (signing sha256:452a210c477fdd7d), area in this commit. Wait
 - Where the code lives (brief 13.1): Dinis's decision; until then poc/ in this area.
 
 ## Log (newest first)
+- 2026-12-07T14:52Z From the conductor, Dinis's words in its session: ~14:50 UTC "use design.b as the design reviewer and yes build it" (build once licensed; AgileCell__Platform__AWS to b.factory, build in my area until the conductor says it exists); ~14:52 UTC cross-cutting agents are brought in, never copied; no sub-agents of my own. Added to role.md. Security review now pass (Site__Agent__Security 7c5cbe9).
 - 2026-12-07T14:50Z Accountant conditions (Site__Agent__Accountant fe8e603): cost line from get_session and date -u, fixed here; my earlier times 14:50 and 14:55 were ahead of the clock, corrected to the commit times. Security conditions (Site__Agent__Security 63cbe0e): credentials_used, with the attached connectors, now in setup.json.
 - 2026-12-07T14:49Z Licence round open (cl-2.licence-to-operate). JML pass (Site__Agent__JML 660fab2; open, not blocking: J1 my row in account-b/sessions.json is b.maestro's, J2 🟣 title waits on Dinis's ruling). ABP conditions (Site__Agent__ABP b43153f): Dinis to confirm my lane in this session; times and session ids added to setup.json basis.
 - 2026-12-07T14:47Z Area made: agent.json, now.md, role.md, restart.md, setup.json, index entry.
