@@ -7,13 +7,14 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blo
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 built (31 of 31 tests pass); waiting on review by cl-2.aws.iam and cl-2.security before PoC 1.
 
 ## Open
-- PoC 0 review: cl-2.security gen 3 (session_01Kw9UwBtqdRspRATDfiXkqA), asked 15:09Z. cl-2.aws.iam: asked 15:07Z, pending (gen 1 ♻️ and idle; gen 2 held until Dinis's word).
+- PoC 0 review: cl-2.aws.iam PASS (15:08Z, go to PoC 1; points 1 and 2 done in this commit, point 3 carried). cl-2.security gen 3 (session_01Kw9UwBtqdRspRATDfiXkqA): asked 15:09Z, told of the added checks; waiting.
 - PoC 1 waits on PoC 0's review and on Dinis's Google OAuth client ID.
 - Licence render: tools/lto-render.py was refused by my session's permission check; asked Dinis 15:06Z whether to allow it.
 - PoC 1 needs a Google OAuth client ID that Dinis makes: I ask him in this session when I reach it.
 - Where the code lives (brief 13.1): Dinis's decision; until then poc/ in this area.
 
 ## Log (newest first)
+- 2026-12-07T15:12Z PoC 0 after iam's review: licence and key URLs pinned to raw GitHub, allowed repositories, full commit; fixed ledger URL; role_session_name bound to the agent. node --test: 38 of 38 pass.
 - 2026-12-07T15:09Z Licence copy checked byte-identical by the issuer (Site__Agent__Licence-to-Operate fc9a0dc). cl-2.security gen 2 archived; PoC 0 review sent to gen 3.
 - 2026-12-07T15:07Z Dinis, in this session: "can you make the recycling value 380k (and let the maestro know about this)". Recycle by 380k, hand-over mark 330k; setup.json and restart.md updated; b.maestro and the conductor told.
 - 2026-12-07T15:10Z PoC 0 result: poc/0-request/, request format and checks C1 to C8; node --test: 31 tests, 31 pass (good request, 28 bad cases each stopped at the right check, one-byte change, leak scan). C6 a warning until PoC 3.

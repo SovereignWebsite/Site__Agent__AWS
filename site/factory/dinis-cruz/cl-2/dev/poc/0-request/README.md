@@ -11,3 +11,8 @@ Choices for review:
 - C6 is a warning until PoC 3 builds the sshsig check.
 - C7 allows only Sid, Effect (Allow), Action (exact names on the role's allowlist; no wildcards, no NotAction) and Resource; no Condition in v1. The allowlist holds one PoC entry, read-lambda: lambda:ListFunctions.
 - C8: exactly 900 s [to confirm, brief 11.7].
+
+After cl-2.aws.iam's review (pass, 15:08 UTC), two points added:
+- Sources pinned: C3 needs the licence URL to be raw GitHub in Site__Agent__Licence-to-Operate at a full 40-hex commit; C5 the same for the key in Site__Agent__AWS (`KEY_REPOS`, to widen per agent home). The ledger comes only from `LEDGER_URL` (dev head), never from the request.
+- F needs role_session_name to equal the agent name before the @, so CloudTrail cannot be given another name.
+- Carried, minor: C3 could also check the licence's valid_until wording and generation.

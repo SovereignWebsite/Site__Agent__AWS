@@ -15,6 +15,20 @@ export const DEFAULT_ALLOWLIST = {
   'sws-aws-platform-read-lambda': ['lambda:ListFunctions'],
 };
 
+// Where the page fetches from (cl-2.aws.iam's review of PoC 0, point 1): the licence and key
+// only from raw GitHub at a full 40-hex commit, in allowed repositories; the ledger only
+// from this fixed URL at dev head, never from the request.
+export const RAW = 'https://raw.githubusercontent.com/SovereignWebsite/';
+export const LICENCE_REPOS = ['Site__Agent__Licence-to-Operate'];
+export const KEY_REPOS = ['Site__Agent__AWS'];
+export const LEDGER_URL = RAW + 'Site__Agent__Licence-to-Operate/dev/site/factory/dinis-cruz/cl-2/licence-to-operate/ledger.json';
+
+export function pinnedUrl(url, repos, pathRe) {
+  if (typeof url !== 'string' || !url.startsWith(RAW)) return false;
+  const m = url.slice(RAW.length).match(/^([\w.-]+)\/([0-9a-f]{40})\/(.+)$/);
+  return !!m && repos.includes(m[1]) && pathRe.test(m[3]) && !m[3].split('/').includes('..');
+}
+
 const REQUIRED = ['schema', 'agent', 'session', 'licence', 'key', 'key_signing_fingerprint',
   'task', 'aws', 'request_id', 'created_at', 'expires_at'];
 const REQUIRED_AWS = ['account_label', 'role', 'region', 'session_policy', 'duration_seconds', 'role_session_name'];
@@ -41,6 +55,8 @@ export function checkFormat(text) {
   if (/(^|[^0-9])[0-9]{12}([^0-9]|$)/.test(text)) return [result('F', false, 'request holds a 12-digit number (an AWS account id?)'), null];
   // RoleSessionName: AWS pattern [\w+=,.@-]*, 2 to 64 characters [to confirm, section 11 item 7].
   if (!/^[\w+=,.@-]{2,64}$/.test(req.aws.role_session_name)) return [result('F', false, 'role_session_name does not match [\\w+=,.@-]{2,64}'), null];
+  // CloudTrail shows the session name: it must be the agent's own (iam review, point 2).
+  if (req.aws.role_session_name !== String(req.agent).split('@')[0]) return [result('F', false, 'role_session_name is not the agent name before the @'), null];
   return [result('F', true, 'format ' + SCHEMA), req];
 }
 
@@ -60,6 +76,8 @@ export function c2(req, now) {
 }
 
 export function c3(req, licence) {
+  if (!pinnedUrl(req.licence, LICENCE_REPOS, /^site\/factory\/[\w./-]+\/licence\.json$/))
+    return result('C3', false, 'licence URL is not raw GitHub in an allowed repository at a full commit');
   if (!licence) return result('C3', false, 'no licence fetched');
   if (licence.agent !== req.agent) return result('C3', false, 'licence is for another agent');
   if (licence.session !== req.session) return result('C3', false, 'licence is for another session');
@@ -78,6 +96,8 @@ export function c4(licence, ledger) {
 }
 
 export function c5(req, key) {
+  if (!pinnedUrl(req.key, KEY_REPOS, /^site\/keys\/[\w.-]+\.json$/))
+    return result('C5', false, 'key URL is not raw GitHub in an allowed repository at a full commit');
   if (!key) return result('C5', false, 'no key file fetched');
   if (key.agent !== req.agent) return result('C5', false, 'key file is for another agent');
   if (key.status !== 'active') return result('C5', false, `key status is ${key.status}`);

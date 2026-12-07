@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkRequest, sha256Hex } from './request-checks.mjs';
+import { checkRequest, sha256Hex, RAW } from './request-checks.mjs';
 
 // Dummy values only: no real session, key, token or account.
 const NOW = Date.parse('2026-12-07T15:05:00Z');
@@ -11,7 +11,8 @@ const AGENT = 'cl-2.aws.example@dinis', SESSION = 'https://claude.ai/code/sessio
 const FP = 'sha256:0000000000000000';
 const base = () => ({
   schema: 'licence-to-execute/request/0.1', agent: AGENT, session: SESSION,
-  licence: 'https://example.invalid/licence.json', key: 'https://example.invalid/key.json',
+  licence: RAW + 'Site__Agent__Licence-to-Operate/' + 'a'.repeat(40) + '/site/factory/x/licences/example/gen1/licence.json',
+  key: RAW + 'Site__Agent__AWS/' + 'b'.repeat(40) + '/site/keys/cl-2.aws.example.json',
   key_signing_fingerprint: FP, task: 'List the Lambda functions, names and runtimes only',
   aws: { account_label: 'twin', role: 'sws-aws-platform-read-lambda', region: 'eu-west-2',
     session_policy: { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: ['lambda:ListFunctions'], Resource: '*' }] },
@@ -52,6 +53,13 @@ const bad = {
   'C2 expired': [{ now: Date.parse('2026-12-07T15:16:00Z') }, 'C2'],
   'C2 too long': [{ req: r => r.expires_at = '2026-12-07T15:30:00Z' }, 'C2'],
   'C2 from the future': [{ now: Date.parse('2026-12-07T14:50:00Z') }, 'C2'],
+  'F session name not the agent': [{ req: r => r.aws.role_session_name = 'cl-2.aws.other' }, 'F'],
+  'C3 licence on another host': [{ req: r => r.licence = 'https://example.invalid/licence.json' }, 'C3'],
+  'C3 licence at a branch': [{ req: r => r.licence = r.licence.replace('a'.repeat(40), 'dev') }, 'C3'],
+  'C3 licence in another repository': [{ req: r => r.licence = r.licence.replace('Site__Agent__Licence-to-Operate', 'Some__Repo') }, 'C3'],
+  'C3 licence path climbs': [{ req: r => r.licence = r.licence.replace('/x/', '/../') }, 'C3'],
+  'C5 key on another host': [{ req: r => r.key = 'https://example.invalid/key.json' }, 'C5'],
+  'C5 key at a short commit': [{ req: r => r.key = r.key.replace('b'.repeat(40), 'b'.repeat(7)) }, 'C5'],
   'C3 other agent': [{ licence: l => l.agent = 'someone.else@dinis' }, 'C3'],
   'C3 other session': [{ licence: l => l.session = 'https://claude.ai/code/session_OTHER' }, 'C3'],
   'C3 not issued': [{ licence: l => l.state = 'suspended' }, 'C3'],
