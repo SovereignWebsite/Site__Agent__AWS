@@ -15,6 +15,7 @@ Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, A
 - Where the code lives (brief 13.1): Dinis's decision; until then poc/ in this area.
 
 ## Log (newest first)
+- 2026-12-07T15:19Z Account B rule (Site__Agent__Maestro ce8cae0, via the conductor): ♻️ and hand-over at 380k; my 330k mark dropped.
 - 2026-12-07T15:19Z Dinis: "since that is the site that the user is logging in that already has access to AWS". Google discovery document read (accounts.google.com/.well-known/openid-configuration): issuer https://accounts.google.com, jwks_uri https://www.googleapis.com/oauth2/v3/certs, RS256. developers.google.com: ENOTFOUND from this session.
 - 2026-12-07T15:17Z Dinis, in this session: "use GitHub Pages for the sign page"; then, ~15:18Z: "Yeah, so you already have the website for me, right? So this should come in our https://aws.platform.sovereignweb.site/ site,". Asked which he means, with the brief's two-origin reason (section 4).
 - 2026-12-07T15:12Z PoC 0 result: PASS from cl-2.security gen 3 at 97b7f28 (565d1fa), after iam's PASS. Done.
