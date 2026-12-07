@@ -16,6 +16,7 @@ Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, A
 - Where the code lives (brief 13.1): Dinis's decision; until then poc/ in this area.
 
 ## Log (newest first)
+- 2026-12-07T15:30Z PoC 1 IAM review PASS (cl-2.aws.iam gen 2) with a fix, done: the click hashes the frozen text itself and signs that hash, shown beside the button; late keystroke hashes ignored; a failed fetch of Google's keys is shown. Platform commit now 9a-local (see the platform log). Condition for PoC 2 on: any bundle that leaves the browser must come from a separate client no AWS role trusts, unless Dinis decides otherwise knowingly.
 - 2026-12-07T15:25Z PoC 0 re-check PASS by cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun; gen 1 ⚫); notes for PoC 3: reject '.' path segments; widen KEY_REPOS deliberately. PoC 1 committed locally in Site__Platform__AWS (deac682 key, a95a6dd PoC), push held for Dinis; review copy in poc/1-sign/.
 - 2026-12-07T15:27Z Dinis: "yes, attach Site__Platform__AWS for push" (done); "you also need to attach the AgileCell that you are part of" (not found; with the conductor at his word "can you ping your conductor and let that agent sort that out"). PoC 1 built locally, 16 tests pass.
 - 2026-12-07T15:19Z Account B rule (Site__Agent__Maestro ce8cae0, via the conductor): ♻️ and hand-over at 380k; my 330k mark dropped.
