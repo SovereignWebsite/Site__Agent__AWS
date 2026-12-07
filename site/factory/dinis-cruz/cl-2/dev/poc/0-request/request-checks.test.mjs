@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkRequest, sha256Hex, RAW } from './request-checks.mjs';
+import { checkRequest, sha256Hex, RAW, c5k } from './request-checks.mjs';
 
 // Dummy values only: no real session, key, token or account.
 const NOW = Date.parse('2026-12-07T15:05:00Z');
@@ -112,3 +112,7 @@ test('no secrets or identifiers in this folder', () => {
     for (const p of pats) assert.ok(!p.test(s), `${f} matches ${p}`);
   }
 });
+
+test('C5k warns while the licence names no key', () => { const r = c5k({}, { signing_fingerprint: FP }); assert.equal(r.ok, true); assert.equal(r.level, 'warn'); });
+test('C5k passes when the licence names this key', () => assert.equal(c5k({ agent_key: { signing_fingerprint: FP } }, { signing_fingerprint: FP }).level, 'pass'));
+test('C5k fails when the licence names another key', () => assert.equal(c5k({ agent_key: { signing_fingerprint: 'sha256:1' } }, { signing_fingerprint: FP }).ok, false));
