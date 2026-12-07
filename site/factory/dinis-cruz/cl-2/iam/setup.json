@@ -72,7 +72,7 @@
   "encryption_fingerprint": "sha256:ec03f521562f1d29",
   "previous_generations": "gen 1: site/keys/retired/cl-2.aws.iam-gen1.json (signing sha256:c547b3dc326e39a8)"
  },
- "title": "🟡 🙋 🔐 cl-2.aws.iam@dinis (gen 2)",
+ "title": "🟡 🙋 🔐 🪪 cl-2.aws.iam@dinis (gen 2)",
  "wake": "none",
  "budget": {
   "owner": "Dinis Cruz",
@@ -88,10 +88,11 @@
   "rule": "Site__Agent__Maestro CLAUDE.md ce8cae0 (Dinis, 7 Dec 2026 ~15:16 UTC): recycle at 380k"
  },
  "licence": {
-  "file": "none yet for gen 2",
-  "commit": null
+  "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/1182fd4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen2/licence.json",
+  "commit": "1182fd4",
+  "copy": "licence/licence.json"
  },
- "updated_at": "2026-12-07T15:25Z",
+ "updated_at": "2026-12-07T15:27Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"
