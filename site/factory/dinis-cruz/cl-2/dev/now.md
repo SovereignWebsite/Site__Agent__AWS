@@ -7,7 +7,8 @@ Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blo
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
 
 ## Open
-- Decided by Dinis (15:19Z): PoC 1 lives on aws.platform.sovereignweb.site. Plan: the sign-in with nonce runs there and the token is checked in the browser, never copied out (brief 4: the platform token is a bearer key). Asked: yes to attach Site__Platform__AWS for push, and the OAuth client ID. Blocked: developers.google.com does not resolve from this environment, so section 11 items 1 to 5 cannot be quoted yet; asked Dinis.
+- PoC 1: built locally in Site__Platform__AWS (attached for push at Dinis's word 15:22Z; clone f1c6590), not committed: site/poc/sign/ (index.html, sign.js, verify-id-token.mjs) and test/poc-sign.test.mjs, 16 of 16 pass; its tools/check.sh passes. Uses the platform's existing OAuth client (site/config.js). Waits on: Dinis's yes to the path aws.platform.sovereignweb.site/poc/sign/ (a push to dev deploys); my key recognised by that repository's Signers check (asked the conductor); developers.google.com for the section 11 quotes (asked the conductor, Dinis's call).
+- AgileCell__Platform__AWS: not created yet; Dinis 15:26Z: the conductor sorts it out. Attach for push when it sends the name.
 - PoC 0: PASSED both reviews (cl-2.aws.iam 15:08Z; cl-2.security gen 3 15:12Z, Site__Agent__Security 565d1fa). Carried: a Resource rule before the allowlist grows; C6 must not allow sign-in on a warn once PoC 3 lands; iam's point 3 (licence valid_until and generation).
 - PoC 1 waits on PoC 0's review and on Dinis's Google OAuth client ID.
 - Licence render: tools/lto-render.py was refused by my session's permission check; asked Dinis 15:06Z whether to allow it.
@@ -15,6 +16,7 @@ Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, A
 - Where the code lives (brief 13.1): Dinis's decision; until then poc/ in this area.
 
 ## Log (newest first)
+- 2026-12-07T15:27Z Dinis: "yes, attach Site__Platform__AWS for push" (done); "you also need to attach the AgileCell that you are part of" (not found; with the conductor at his word "can you ping your conductor and let that agent sort that out"). PoC 1 built locally, 16 tests pass.
 - 2026-12-07T15:19Z Account B rule (Site__Agent__Maestro ce8cae0, via the conductor): ♻️ and hand-over at 380k; my 330k mark dropped.
 - 2026-12-07T15:19Z Dinis: "since that is the site that the user is logging in that already has access to AWS". Google discovery document read (accounts.google.com/.well-known/openid-configuration): issuer https://accounts.google.com, jwks_uri https://www.googleapis.com/oauth2/v3/certs, RS256. developers.google.com: ENOTFOUND from this session.
 - 2026-12-07T15:17Z Dinis, in this session: "use GitHub Pages for the sign page"; then, ~15:18Z: "Yeah, so you already have the website for me, right? So this should come in our https://aws.platform.sovereignweb.site/ site,". Asked which he means, with the brief's two-origin reason (section 4).
