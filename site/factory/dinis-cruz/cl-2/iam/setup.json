@@ -63,7 +63,7 @@
   "signing_fingerprint": "sha256:c547b3dc326e39a8",
   "previous_generations": "none (gen 1)"
  },
- "title": "🟡 🙋 🔐 cl-2.aws.iam@dinis (gen 1)",
+ "title": "🟢 🙋 🔐 🪪 cl-2.aws.iam@dinis (gen 1)",
  "wake": "none",
  "budget": {
   "owner": "Dinis Cruz",
@@ -79,10 +79,10 @@
   "successor_started_by": "cl-2.aws.conductor@dinis"
  },
  "licence": {
-  "file": "",
-  "commit": ""
+  "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/96ae7d4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen1/licence.json",
+  "commit": "96ae7d4"
  },
- "updated_at": "2026-12-07T14:05Z",
+ "updated_at": "2026-12-07T14:08Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"

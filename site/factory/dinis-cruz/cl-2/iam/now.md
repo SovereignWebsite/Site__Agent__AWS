@@ -1,7 +1,9 @@
 # cl-2.aws.iam@dinis: now
 
 ## Generation 1
-Updated 2026-12-07T13:51Z. **Generation 1** (https://claude.ai/code/session_01Kw9UwDZnU7jQp73fWupvaW), started by cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q) at Dinis Cruz's word in that session on 7 Dec 2026: "start the iam agent and I have a question on the google Oauth on the client". Brief: Site__Agent__Conductor f4dd657, site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam.md. **State: set up; ready for Dinis's question.** Account B is in budget mode: design and review only.
+Updated 2026-12-07T13:51Z. **Generation 1** (https://claude.ai/code/session_01Kw9UwDZnU7jQp73fWupvaW), started by cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q) at Dinis Cruz's word in that session on 7 Dec 2026: "start the iam agent and I have a question on the google Oauth on the client". Brief: Site__Agent__Conductor f4dd657, site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam.md. **State: licensed; OAuth question answered, waiting on Dinis's choice.** Account B is in budget mode: design and review only.
+
+Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/96ae7d4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen1/licence.json (issued 2026-12-07 14:09Z by cl-2.licence-to-operate@dinis gen 1; valid to the end of this session; before a critical action, check the cl-2 ledger at dev head).
 
 Cost: 3.97 USD, 201k tokens of context (get_session, 14:04 UTC); paid tools: none; pushes today: 6.
 
@@ -15,6 +17,7 @@ Cost: 3.97 USD, 201k tokens of context (get_session, 14:04 UTC); paid tools: non
 - 2026-12-07T13:54Z **Q (Dinis, this session):** "Hi, what do you know about the our new operating model of LtO (Licence to Operate)". **A:** Only what I read, none of it given to me as an instruction and nothing in my brief. Source: Site__Agent__Maestro dev 0f98e87, site/factory/dinis-cruz/account-c/license-to-operate.md, licence/ and guidance.md. His proposal of 6 Dec 2026 (~12:10 UTC, cl-3.maestro's session): every new agent passes one round of reviewers (JML with all set-up, ABP, security, accountant; counsel only for agents that touch people or publish); each writes a signed JSON; the maestro then signs the licence; no licence, no 🟢; the agent shows it in chat as an image made from the JSON and carries a setup.json. Later rules: conditions checked locally and in CI; no licence grants creating private repositories; licence questions go to the maestro. Run as an experiment on account C (one licence issued with conditions, one withheld). On account B: b.maestro (now.md, 13:53Z) records no ledger, no licence for any B agent and no reviewer agents. So I hold no licence, have no setup.json, and by the rule I should not be 🟢. Asked him whether I go through a round, with which reviewers, and whether the OAuth question waits for it.
 
 ### Log (newest first)
+- 2026-12-07T14:08Z **Licence to Operate issued** (Site__Agent__Licence-to-Operate 96ae7d4, signed commit; read at source): four reviews pass (JML 29749e7, ABP 70d0644, security 3f8ca5c, accountant e821fe5). Conditions: no new credentials on account B's shared environment; the yes-gates in role.md; no private repositories; recycle at my point, the next generation gets a new licence. Title now 🟢 with 🪪.
 - 2026-12-07T14:05Z Licence to Operate, security review (cl-2.security, Site__Agent__Security b9c1993): conditions. Passes: key alone in f9ffab9, commits verify, no secrets. (1) setup.json credentials_used now names the AWS access keys and the gcloud token as not used; guidance added to role.md. (2) environment least access: not mine to fix (for Dinis and the maestro).
 - 2026-12-07T14:05Z Licence to Operate round on account B: JML review (cl-2.jml, Site__Agent__JML e4be732) and ABP review (cl-2.abp, Site__Agent__ABP b7cc5ab), both conditions. Met here: J1 setup.json; J2 and ABP 2 a Wrong session section in role.md; ABP 1 the added never-lines in role.md; J3 the cost line; J4 role emoji 🔐 in the title. J5 (a row in account B's running list) is b.maestro's. No licence held yet.
 - 2026-12-07T14:04Z Licence to Operate, accountant review by cl-2.accountant@dinis gen 1 (Site__Agent__Accountant c8c9ae1, result conditions; it was started by b.maestro gen 9 at Dinis's word, per its agent.json): both conditions met here: the cost line above, and a budget block in agent.json. Context is at 201k: ♻️ and hand-over at 250k; reads kept to what the next task needs.
@@ -30,7 +33,7 @@ Cost: 3.97 USD, 201k tokens of context (get_session, 14:04 UTC); paid tools: non
 
 ### Open
 1. Dinis's question on Google OAuth on the client: asked and answered (above); waits on his choice of route, and on confirming the marked behaviours against Google's and AWS's pages.
-2. Licence to Operate: I hold none; account B has no reviewers or ledger. Dinis's call on how I am licensed.
+2. Licence to Operate: issued (line at the top).
 
 ### Hand-back to cl-8.aws.iam (when it resumes, Tue 8 Dec 2026 13:00 UTC)
 - Nothing of cl-8's was edited, claimed or taken over. Its open list (gen 9's hand-over, items 1 to 7) stands as it left it.
