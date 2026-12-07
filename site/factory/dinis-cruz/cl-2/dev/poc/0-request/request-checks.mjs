@@ -39,6 +39,13 @@ export async function sha256Hex(text) {
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
+function parsedStrings(v, out = []) {
+  if (v === null || v === undefined) return out;
+  if (typeof v === 'object') { for (const [k, x] of Object.entries(v)) { out.push(k); parsedStrings(x, out); } }
+  else out.push(String(v));
+  return out;
+}
+
 const result = (id, ok, message, level = ok ? 'pass' : 'fail') => ({ id, ok, level, message });
 
 // F: the request's own format; nothing else is checked if it fails.
@@ -51,10 +58,12 @@ export function checkFormat(text) {
   if (missing.length) return [result('F', false, 'missing: ' + missing.join(', ')), null];
   if (req.schema !== SCHEMA) return [result('F', false, `schema is not ${SCHEMA}`), null];
   if (!/^[0-9a-f]{32}$/.test(req.request_id)) return [result('F', false, 'request_id is not 128-bit hex'), null];
-  // Our rule: no AWS account id anywhere in a request (brief 6.2).
-  if (/(^|[^0-9])[0-9]{12}([^0-9]|$)/.test(text)) return [result('F', false, 'request holds a 12-digit number (an AWS account id?)'), null];
+  // Our rule: no AWS account id anywhere in a request (brief 6.2). Tested on the parsed
+  // keys and values, so JSON escapes cannot hide one (security review of PoC 0, point 1).
+  if (parsedStrings(req).some(v => /(^|[^0-9])[0-9]{12}([^0-9]|$)/.test(v))) return [result('F', false, 'request holds a 12-digit number (an AWS account id?)'), null];
   // RoleSessionName: AWS pattern [\w+=,.@-]*, 2 to 64 characters [to confirm, section 11 item 7].
-  if (!/^[\w+=,.@-]{2,64}$/.test(req.aws.role_session_name)) return [result('F', false, 'role_session_name does not match [\\w+=,.@-]{2,64}'), null];
+  // No @ either, so an email can never reach CloudTrail (security guidance).
+  if (typeof req.aws.role_session_name !== 'string' || !/^[\w+=,.-]{2,64}$/.test(req.aws.role_session_name)) return [result('F', false, 'role_session_name does not match [\\w+=,.-]{2,64}'), null];
   // CloudTrail shows the session name: it must be the agent's own (iam review, point 2).
   if (req.aws.role_session_name !== String(req.agent).split('@')[0]) return [result('F', false, 'role_session_name is not the agent name before the @'), null];
   return [result('F', true, 'format ' + SCHEMA), req];
@@ -101,6 +110,7 @@ export function c5(req, key) {
   if (!key) return result('C5', false, 'no key file fetched');
   if (key.agent !== req.agent) return result('C5', false, 'key file is for another agent');
   if (key.status !== 'active') return result('C5', false, `key status is ${key.status}`);
+  if (key.session !== req.session) return result('C5', false, 'key file is for another session');
   if (key.signing_fingerprint !== req.key_signing_fingerprint) return result('C5', false, 'key fingerprint differs from the request');
   return result('C5', true, `key ${key.signing_fingerprint} active`);
 }
@@ -111,17 +121,20 @@ export function c6() {
 }
 
 export function c7(req, allowlist = DEFAULT_ALLOWLIST) {
-  const allowed = allowlist[req.aws.role];
-  if (!allowed) return result('C7', false, `role ${req.aws.role} is not on the allowlist`);
+  // Own keys only: 'constructor' or '__proto__' must not reach the prototype (security, point 2).
+  const allowed = Object.hasOwn(allowlist, req.aws.role) ? allowlist[req.aws.role] : null;
+  if (!Array.isArray(allowed)) return result('C7', false, `role ${req.aws.role} is not on the allowlist`);
   const p = req.aws.session_policy;
   if (!p || p.Version !== '2012-10-17' || !Array.isArray(p.Statement) || !p.Statement.length)
     return result('C7', false, 'session policy is not a 2012-10-17 policy with statements');
   for (const s of p.Statement) {
+    if (!s || typeof s !== 'object' || Array.isArray(s)) return result('C7', false, 'session policy has a statement that is not an object');
     const keys = Object.keys(s).filter(k => !['Sid', 'Effect', 'Action', 'Resource'].includes(k));
     if (keys.length) return result('C7', false, 'session policy uses ' + keys.join(', ') + ' (only Sid, Effect, Action, Resource in v1)');
     if (s.Effect !== 'Allow') return result('C7', false, 'session policy has a statement that is not Allow');
     if (s.Resource === undefined) return result('C7', false, 'session policy statement has no Resource');
     const actions = Array.isArray(s.Action) ? s.Action : [s.Action];
+    if (!actions.length) return result('C7', false, 'session policy statement has no actions');
     const bad = actions.filter(a => typeof a !== 'string' || !allowed.includes(a));
     if (bad.length) return result('C7', false, 'actions not allowed for this role: ' + bad.join(', '));
   }
@@ -137,8 +150,11 @@ export function c8(req) {
 // All checks, in order; ok only if none fails. The page shows every line, then the
 // request in plain words, and only then the sign-in button.
 export async function checkRequest({ text, h, licence, ledger, key, now = Date.now(), allowlist }) {
-  const [format, req] = checkFormat(text);
-  const checks = [c1(await sha256Hex(text), h), format];
-  if (req) checks.push(c2(req, now), c3(req, licence), c4(licence, ledger), c5(req, key), c6(), c7(req, allowlist), c8(req));
+  // Any throw is a fail for that check, never a pass (security, point 2).
+  const safe = (id, f) => { try { return f(); } catch (e) { return result(id, false, 'check threw: ' + (e && e.message)); } };
+  const [format, req] = (() => { try { return checkFormat(text); } catch (e) { return [result('F', false, 'format threw'), null]; } })();
+  const checks = [c1(await sha256Hex(String(text)), h), format];
+  if (req) checks.push(safe('C2', () => c2(req, now)), safe('C3', () => c3(req, licence)), safe('C4', () => c4(licence, ledger)),
+    safe('C5', () => c5(req, key)), c6(), safe('C7', () => c7(req, allowlist)), safe('C8', () => c8(req)));
   return { ok: checks.every(c => c.ok), checks, request: req };
 }

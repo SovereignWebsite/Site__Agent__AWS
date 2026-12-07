@@ -21,7 +21,7 @@ const base = () => ({
 });
 const licence = () => ({ agent: AGENT, session: SESSION, generation: 1, state: 'issued', result: 'licensed' });
 const ledger = () => ({ halt: null, licences: [{ agent: AGENT, session: SESSION, generation: 1, state: 'issued' }] });
-const key = () => ({ agent: AGENT, status: 'active', signing_fingerprint: FP });
+const key = () => ({ agent: AGENT, session: SESSION, status: 'active', signing_fingerprint: FP });
 
 async function run(mut = {}) {
   const req = base(); mut.req?.(req);
@@ -60,6 +60,14 @@ const bad = {
   'C3 licence path climbs': [{ req: r => r.licence = r.licence.replace('/x/', '/../') }, 'C3'],
   'C5 key on another host': [{ req: r => r.key = 'https://example.invalid/key.json' }, 'C5'],
   'C5 key at a short commit': [{ req: r => r.key = r.key.replace('b'.repeat(40), 'b'.repeat(7)) }, 'C5'],
+  'F account id hidden in JSON escapes': [{ text: JSON.stringify(base()).replace('"twin"', '"' + '\\u0031'.repeat(12) + '"') }, 'F'],
+  'F @ in session name': [{ req: r => { r.agent = 'cl-2.aws.example@dinis'; r.aws.role_session_name = 'a@b'; } }, 'F'],
+  'C5 other session': [{ key: k => k.session = 'https://claude.ai/code/session_OTHER' }, 'C5'],
+  'C7 role constructor': [{ req: r => r.aws.role = 'constructor' }, 'C7'],
+  'C7 role __proto__': [{ req: r => r.aws.role = '__proto__' }, 'C7'],
+  'C7 role toString': [{ req: r => r.aws.role = 'toString' }, 'C7'],
+  'C7 empty Action': [{ req: r => r.aws.session_policy.Statement[0].Action = [] }, 'C7'],
+  'C7 null statement': [{ req: r => r.aws.session_policy.Statement = [null] }, 'C7'],
   'C3 other agent': [{ licence: l => l.agent = 'someone.else@dinis' }, 'C3'],
   'C3 other session': [{ licence: l => l.session = 'https://claude.ai/code/session_OTHER' }, 'C3'],
   'C3 not issued': [{ licence: l => l.state = 'suspended' }, 'C3'],
