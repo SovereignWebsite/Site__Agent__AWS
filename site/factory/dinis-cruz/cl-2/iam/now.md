@@ -9,6 +9,7 @@ For gen 2, in order:
 3. Environment least access (security's open item, not ours): this environment carries AWS access keys and a gcloud token a design-only agent does not need; Dinis and b.maestro to narrow it.
 4. AgileCell__Platform__AWS: with b.factory to create; attach when the conductor says it exists.
 4b. Short-lived AWS credentials for one task via his Google sign-in, encrypted to the agent's key (latest answer below): part of the brief document; ties to item 3.
+4c. Rule from Dinis (relayed by the conductor, his words in its session ~14:52 UTC, 2026-12-07): cross-cutting senior agents (design.b, cl-2.security, cl-2.accountant) are brought into the cell, never copied; a specific piece of work in their field is a sub-agent working for them. The brief's PoC reviews go to cl-2.security, which fits; keep it so.
 5. Hand-back to cl-8.aws.iam: unchanged (section at the bottom).
 
 ## Generation 1
