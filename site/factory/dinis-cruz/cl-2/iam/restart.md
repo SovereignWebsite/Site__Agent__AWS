@@ -8,3 +8,6 @@ A new session of me continues like this:
 4. Send the conductor (named in agent.json) one short message: key commit, signing fingerprint, area commit. Tell Dinis in the session that you are ready.
 5. Read, never edit: site/factory/dinis-cruz/cl-8/iam/ and cl-8/security/. Read Site__Platform__AWS dev by clone; the sign-in code is site/app.js (Step 1 and STS), site/config.js, site/sealed-store.js, site/index.html (Content-Security-Policy), site/apply/foundation.json (trust).
 6. Limits are in role.md. Check context at every turn start (get_session); at 380k put ♻️ in the title, write a hand-over at the top of now.md and tell the conductor (Site__Agent__Maestro CLAUDE.md ce8cae0, Dinis 7 Dec 2026 ~15:16 UTC; was 250k/300k).
+
+## gen 2 notes (2026-12-07T23:26Z)
+- Read the HAND-OVER at the top of now.md first. Key swap: ask the live previous generation to commit it, signed by its key, before it marks itself ⚫. Reviews go to cl-2.aws.dev and cl-2.security gen 4; Google Cloud questions to cl-2.gcp.
