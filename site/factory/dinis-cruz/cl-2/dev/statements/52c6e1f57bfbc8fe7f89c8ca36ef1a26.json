@@ -1,0 +1,12 @@
+{
+  "schema": "licence-to-execute/statement/0.1",
+  "agent": "cl-2.aws.dev@dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwDJ1SJUY2SXqbXrBUG",
+  "licence": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Licence-to-Operate/c07444ea213493fbaca82d991a1430d3060717de/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json",
+  "key": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__AWS/0f85739eb222982b957589b122f8b9a5f8f660fb/site/keys/cl-2.aws.dev.json",
+  "key_signing_fingerprint": "sha256:452a210c477fdd7d",
+  "text": "PoC 2 test: cl-2.aws.dev@dinis asks Dinis Cruz to sign this statement, to show that an agent can ask for a signature and check it.",
+  "request_id": "52c6e1f57bfbc8fe7f89c8ca36ef1a26",
+  "created_at": "2026-12-07T15:47:47.961Z",
+  "expires_at": "2026-12-07T16:02:47.961Z"
+}
