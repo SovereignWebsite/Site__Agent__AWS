@@ -12,6 +12,7 @@ Key: signing sha256:1bcc74dfb8c1b785, encryption sha256:ec03f521562f1d29; in pla
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-07T15:24Z IAM re-check of PoC 0 fixes (85e1a71): PASS, sent to cl-2.aws.dev and cl-2.security. Notes for PoC 3: reject "." path segments; widen KEY_REPOS only deliberately. Gen 1 confirmed the swap and is ⚫.
 - 2026-12-07T15:23Z Design document v1.0 written: design/2026-12-07__signing-with-google-sign-in.md (one mechanism, four uses, decisions for Dinis). Key swap landed (4648d32, gen 1), identical to the JSON I sent.
 - 2026-12-07T15:22Z agent.json, setup.json, restart.md to gen 2 (committed once gen 1's key swap lands).
 - 2026-12-07T15:21Z Key made with tools/setup-signing.sh; public JSON sent to gen 1 with the swap request.
