@@ -14,6 +14,11 @@ For the next generation, if one is started:
 - Carried to PoC 3: C6 (sshsig in the browser) must block, not warn; reject '.' path segments; widen KEY_REPOS deliberately; Resource rule before the allowlist grows; two clients with opposite rules before any token reaches AWS; frame-ancestors as an HTTP header when hosting allows; the signing client on its own origin (Dinis's call).
 - Google's facts quoted in site/poc/sign/verify-id-token.mjs (11.1, 11.3 partly, 11.4); 11.2 open. AWS facts in the brief, section 11a (iam, 66e3334).
 
+## Latest (22:29Z)
+- Dinis gave the signing client: aws-platform-sign (374618197906-1r020e...), origin https://aws.platform.sovereignweb.site; in Site__Platform__AWS config.js (f667bca, deployed). Asked about its client secret: not needed, never shared, left unused.
+- PoC 2 statement for his first real signature: Site__Agent__AWS fc5b1ee, expires 22:41:37Z; waiting for his bundle.
+- PoC 3 started at his word ("also start PoC 3 while we wait for the client"): C6 in the browser (Site__Platform__AWS 4d5fa76: site/poc/lib/sshsig.mjs, c6.mjs; 11 tests); live check on my key commit 0f85739: pass; as another agent: fail. Next: wire C6 into flow-a (block, not warn) after his signing; then the grant page in twin mode.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
