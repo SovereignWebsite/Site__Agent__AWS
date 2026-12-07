@@ -87,7 +87,7 @@
   "used": [
    "GitHub (session)"
   ],
-  "not_used": "no other credential; no AWS or Google call made"
+  "not_used": "this environment's AWS access keys and its gcloud token: never used, not even to test a role, and never read or printed; no other credential; no AWS or Google call made; a Google ID token is never pasted anywhere"
  },
  "role_file": "role.md next to this file: What I do, What I never do, Wrong session"
 }
