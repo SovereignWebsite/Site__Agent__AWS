@@ -39,7 +39,7 @@ Rules that hold for all four:
 
 ### 2.3 Licence to Execute (agent to human to agent)
 - **Thing:** a statement the agent commits: what, for whom, which session, expiry.
-- **How:** the agent sends a link to the sign page with the statement's commit and hash in the URL fragment (not sent to any server [to confirm]). The page fetches the statement at that commit, recomputes the hash, **shows the text**, and Dinis signs in by a deliberate click with nonce = hash. He pastes the bundle (statement reference plus ID token) back.
+- **How:** the agent sends a link to the sign page with the statement's commit and hash in the URL fragment (not sent to any server [doc: MDN and RFC 3986, section 3.5]). The page fetches the statement at that commit, recomputes the hash, **shows the text**, and Dinis signs in by a deliberate click with nonce = hash. He pastes the bundle (statement reference plus ID token) back.
 - **Agent checks:** Google's signature, iss, aud (the sign page's client), nonce, issued within the last few minutes, and sub on the approvers list. It commits the sub, the hash of the bundle and the time, not the bundle.
 - **Agents** issue a Licence to Execute with their own published key, as commits are signed today. One envelope, two kinds of signature.
 - **With AWS access** (brief v0.1, Flow B): the same click on the platform page swaps his sign-in for AWS credentials cut to one task and the shortest life AWS allows (900 s [doc: "from 900 seconds (15 minutes)"]), encrypted to the agent's published key; the agent decrypts them in its container without printing them. That is what lets the environment's permanent AWS keys go.
@@ -67,4 +67,4 @@ Dinis does 2.1 once for himself and publishes the key and the bundle in a place 
 6. Whether this document goes to the release as it is.
 
 ## 6. To confirm, page quoted, before each is relied on
-Quoted (brief v0.1, section 11a): the nonce carried unchanged; sub unique and never changed; key rotation (Cache-Control; how long old keys stay published is not stated); the 900 s minimum; revocation by aws:TokenIssueTime. Still to confirm: tokens issued only on the client's authorised origins; that sub is the same for every OAuth client (stated only as unique per account); Google's terms on ID tokens as evidence; the URL fragment never sent to the server.
+Quoted (brief v0.1, section 11a): the nonce carried unchanged; sub unique and never changed; key rotation (Cache-Control; how long old keys stay published is not stated); the 900 s minimum; revocation by aws:TokenIssueTime. Still to confirm: tokens issued only on the client's authorised origins; that sub is the same for every OAuth client (stated only as unique per account); Google's terms on ID tokens as evidence. Quoted since: the URL fragment is never sent to the server; authorised origins only as a set-up step.
