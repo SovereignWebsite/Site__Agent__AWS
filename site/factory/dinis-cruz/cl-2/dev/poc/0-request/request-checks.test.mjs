@@ -113,6 +113,10 @@ test('no secrets or identifiers in this folder', () => {
   }
 });
 
-test('C5k warns while the licence names no key', () => { const r = c5k({}, { signing_fingerprint: FP }); assert.equal(r.ok, true); assert.equal(r.level, 'warn'); });
-test('C5k passes when the licence names this key', () => assert.equal(c5k({ agent_key: { signing_fingerprint: FP } }, { signing_fingerprint: FP }).level, 'pass'));
-test('C5k fails when the licence names another key', () => assert.equal(c5k({ agent_key: { signing_fingerprint: 'sha256:1' } }, { signing_fingerprint: FP }).ok, false));
+const AK = { repository: 'SovereignWebsite/Site__Agent__AWS', file: 'site/keys/cl-2.aws.example.json', commit: 'b'.repeat(40), signing_fingerprint: FP, encryption_fingerprint: 'sha256:e' };
+const KR = { key: RAW + 'Site__Agent__AWS/' + 'b'.repeat(40) + '/site/keys/cl-2.aws.example.json' };
+test('C5k warns while the licence names no key', () => { const r = c5k({}, { signing_fingerprint: FP }, KR); assert.equal(r.ok, true); assert.equal(r.level, 'warn'); });
+test('C5k passes when the licence names this key at this commit', () => assert.equal(c5k({ agent_key: AK }, { signing_fingerprint: FP, fingerprint: 'sha256:e' }, KR).level, 'pass'));
+test('C5k fails when the licence names another signing key', () => assert.equal(c5k({ agent_key: { ...AK, signing_fingerprint: 'sha256:1' } }, { signing_fingerprint: FP, fingerprint: 'sha256:e' }, KR).ok, false));
+test('C5k fails when the request points at another key file or commit', () => { assert.equal(c5k({ agent_key: AK }, { signing_fingerprint: FP, fingerprint: 'sha256:e' }, { key: KR.key.replace('b'.repeat(40), 'c'.repeat(40)) }).ok, false); assert.equal(c5k({ agent_key: { ...AK, file: 'site/keys/other.json' } }, { signing_fingerprint: FP, fingerprint: 'sha256:e' }, KR).ok, false); });
+test('C5k fails when the encryption key differs', () => assert.equal(c5k({ agent_key: AK }, { signing_fingerprint: FP, fingerprint: 'sha256:x' }, KR).ok, false));
