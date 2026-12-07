@@ -2,11 +2,11 @@
 
 Version 1.0, 7 Dec 2026, by cl-2.aws.iam@dinis gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun), for Dinis Cruz. It writes up the conversation he had with gen 1 (questions and answers in ../now.md, 13:54Z to 14:44Z). Design only: nothing here is built. The build detail for the dev agent is in ../briefs/2026-12-07__licence-to-execute.md (v0.1); this document is the short version for decisions.
 
-Every Google or AWS behaviour below is **[to confirm]** until its page is quoted (list at the end). This environment cannot reach Google's or AWS's documentation hosts today, so none is quoted yet.
+Every Google or AWS behaviour below is **[to confirm]** until its page is quoted (list at the end). Quoted on 2026-12-07: the nonce carried unchanged, sub never reused or changed, key rotation via Cache-Control, the 900 s minimum, revocation by aws:TokenIssueTime (brief v0.1, section 11a).
 
 ## 1. One mechanism
 
-When a page asks Google to sign someone in, it may choose a `nonce`. Google puts that nonce, unchanged, inside the ID token it signs [to confirm]. So if the nonce is the **hash of something**, Google's signature says: *this Google account (sub) signed in to this site (aud) at this time (iat), with this hash in hand*. That is a signature over the thing, made with nothing but a Google sign-in, wholly in the browser, checkable by anyone with Google's public keys.
+When a page asks Google to sign someone in, it may choose a `nonce`. Google puts that nonce, unchanged, inside the ID token it signs [doc: "The value of the nonce supplied by your app in the authentication request"; and shown live in PoC 1]. So if the nonce is the **hash of something**, Google's signature says: *this Google account (sub) signed in to this site (aud) at this time (iat), with this hash in hand*. That is a signature over the thing, made with nothing but a Google sign-in, wholly in the browser, checkable by anyone with Google's public keys.
 
 ```
  thing ──sha256──▶ h ──nonce──▶ Google sign-in ──▶ ID token {iss, aud, sub, iat, exp, nonce = h}
@@ -19,7 +19,7 @@ Every use below is this one mechanism with a different "thing".
 Rules that hold for all four:
 - **Own page, own OAuth client.** Signing happens on a page whose OAuth client **no AWS role trusts**, so the token it produces opens nothing and may be handed over. The platform's sign-in token is a bearer key to AWS for its hour and never leaves the platform page.
 - **Check the account id (sub), never the name.** Names can be edited; a different Google account gives a different sub and is refused.
-- **Check within the hour, or keep Google's keys of that day.** Google rotates its keys [to confirm how long an old key stays published]; a later check needs an archive of them.
+- **Check within the hour, or keep Google's keys of that day.** Google rotates its keys [doc: "regularly rotated; examine the Cache-Control header"; how long an old key stays published is not stated]; a later check needs an archive of them.
 - **What may be public.** Dinis's own Google account id and email may appear in a bundle (his decision, 7 Dec 2026 14:34Z). Commits in our repositories still hold only the account id and the bundle's hash. Anyone else's bundle is never committed.
 - **No server.** The return path is the person: they paste the bundle (text, file or QR code) into the agent's session.
 
@@ -42,7 +42,7 @@ Rules that hold for all four:
 - **How:** the agent sends a link to the sign page with the statement's commit and hash in the URL fragment (not sent to any server [to confirm]). The page fetches the statement at that commit, recomputes the hash, **shows the text**, and Dinis signs in by a deliberate click with nonce = hash. He pastes the bundle (statement reference plus ID token) back.
 - **Agent checks:** Google's signature, iss, aud (the sign page's client), nonce, issued within the last few minutes, and sub on the approvers list. It commits the sub, the hash of the bundle and the time, not the bundle.
 - **Agents** issue a Licence to Execute with their own published key, as commits are signed today. One envelope, two kinds of signature.
-- **With AWS access** (brief v0.1, Flow B): the same click on the platform page swaps his sign-in for AWS credentials cut to one task and the shortest life AWS allows (900 s [to confirm]), encrypted to the agent's published key; the agent decrypts them in its container without printing them. That is what lets the environment's permanent AWS keys go.
+- **With AWS access** (brief v0.1, Flow B): the same click on the platform page swaps his sign-in for AWS credentials cut to one task and the shortest life AWS allows (900 s [doc: "from 900 seconds (15 minutes)"]), encrypted to the agent's published key; the agent decrypts them in its container without printing them. That is what lets the environment's permanent AWS keys go.
 
 ### 2.4 Signing a Licence to Operate
 - **Thing:** licence.json at its commit.
@@ -67,4 +67,4 @@ Dinis does 2.1 once for himself and publishes the key and the bundle in a place 
 6. Whether this document goes to the release as it is.
 
 ## 6. To confirm, page quoted, before each is relied on
-Brief v0.1 section 11 holds the full list. For this document: (1) the nonce is carried unchanged, and the Google Identity Services parameter for it; (2) tokens are issued only on the client's authorised origins; (3) sub is the same for every OAuth client; (4) key rotation and how long old keys stay published; (5) Google's terms on ID tokens as evidence; (6) the URL fragment is never sent to the server; (7) the 900 s minimum on AWS. Today's attempt to read the Google and AWS pages failed in this environment (hosts not reachable); the dev agent's PoCs quote them as they need them.
+Quoted (brief v0.1, section 11a): the nonce carried unchanged; sub unique and never changed; key rotation (Cache-Control; how long old keys stay published is not stated); the 900 s minimum; revocation by aws:TokenIssueTime. Still to confirm: tokens issued only on the client's authorised origins; that sub is the same for every OAuth client (stated only as unique per account); Google's terms on ID tokens as evidence; the URL fragment never sent to the server.
