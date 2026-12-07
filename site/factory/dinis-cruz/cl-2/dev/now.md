@@ -29,6 +29,8 @@ For the next generation, if one is started:
 
 - 23:05Z Dinis: "use e1badfe9". approvers.json now holds that one account's full sub hash (e1badfe9...), in its own commit (181787c); the 23:00Z record's signer hash equals it, so that signature now counts as an approver's (the bundle itself is deleted, so it was not re-run).
 
+- 23:12Z C6: cl-2.aws.iam gen 2 PASS at 2624512. cl-2.security gen 4 (95b0a26): delete-and-re-add gap; closed in Site__Platform__AWS cc29906 (a first publication needs no earlier history; the found previous commit must hold the previous key); 20 tests; live chains still pass. Re-check asked.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
