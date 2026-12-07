@@ -34,6 +34,16 @@
               "agent_json": "/factory/dinis-cruz/account-b/broker/agent.json"
             }
           ]
+        },
+        {
+          "account": "cl-2",
+          "agents": [
+            {
+              "agent": "cl-2.aws.iam@dinis",
+              "role": "iam",
+              "agent_json": "/factory/dinis-cruz/cl-2/iam/agent.json"
+            }
+          ]
         }
       ]
     }

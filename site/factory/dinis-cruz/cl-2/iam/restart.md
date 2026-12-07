@@ -1,0 +1,10 @@
+# cl-2.aws.iam@dinis: restart
+
+A new session of me continues like this:
+0. `date -u`; `git checkout -B dev origin/dev`. If now.md has a HAND-OVER section, start there (newest at the top).
+1. Read CLAUDE.md and START.md, then role.md, now.md and agent.json here, and the brief named in agent.json (Site__Agent__Conductor, by `git clone --depth 1 -b dev`, no attach).
+2. Key: `bash tools/setup-signing.sh cl-2.aws.iam@dinis <new session URL>`. It writes site/keys/cl-2.aws.iam.json in place; never rename it. Keep the previous generation's entry as site/keys/retired/cl-2.aws.iam-gen<N>.json, as cl-8's agents do, and ask the conductor which record covers replacing a key in place before committing it. Commit only the key file first, signed, with the Agent: and Claude-Session: trailers.
+3. Update agent.json (generation, session, key, updated) and now.md; `bash tools/check.sh`; push to dev.
+4. Send the conductor (named in agent.json) one short message: key commit, signing fingerprint, area commit. Tell Dinis in the session that you are ready.
+5. Read, never edit: site/factory/dinis-cruz/cl-8/iam/ and cl-8/security/. Read Site__Platform__AWS dev by clone; the sign-in code is site/app.js (Step 1 and STS), site/config.js, site/sealed-store.js, site/index.html (Content-Security-Policy), site/apply/foundation.json (trust).
+6. Limits are in role.md. Check context at every turn start (get_session); at 250k put ♻️ in the title, write a hand-over at the top of now.md and tell the conductor; recycled by 300k.

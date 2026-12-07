@@ -1,0 +1,24 @@
+# cl-2.aws.iam@dinis: now
+
+## Generation 1
+Updated 2026-12-07T13:51Z. **Generation 1** (https://claude.ai/code/session_01Kw9UwDZnU7jQp73fWupvaW), started by cl-2.aws.conductor@dinis gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q) at Dinis Cruz's word in that session on 7 Dec 2026: "start the iam agent and I have a question on the google Oauth on the client". Brief: Site__Agent__Conductor f4dd657, site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam.md. **State: set up; ready for Dinis's question.** Account B is in budget mode: design and review only.
+
+### Questions from Dinis and my answers (newest first)
+- None yet. He will ask his question on Google OAuth on the client in this session.
+
+### Log (newest first)
+- 2026-12-07T13:51Z Read, to be ready: cl-8/iam/oauth-second-account.md (draft 2), cl-8/security/threat-model-oauth-users.md, the top of cl-8/iam/now.md (gen 10 log and hand-over), and Site__Platform__AWS dev f1c6590 by clone: site/app.js (Google Identity Services sign-in, the STS call, restore and renew), site/config.js, site/index.html (Content-Security-Policy). No AWS or Google call made.
+- 2026-12-07T13:51Z Set up. Key site/keys/cl-2.aws.iam.json, signing sha256:c547b3dc326e39a8, committed alone in f9ffab9. A new name: no earlier key replaced. Area and index entry in the next commit. Keys held other than my own: none.
+
+### What the client does today (read of Site__Platform__AWS dev f1c6590, for the question)
+- Sign-in is Google Identity Services in the browser (accounts.google.com/gsi/client): initialize with the site's client ID, auto_select on, FedCM for the prompt, plus a rendered button. The callback gets a Google ID token.
+- The page reads the token's claims without checking the signature (it only shows the name, email and account ID); the check that counts is AWS STS's, on AssumeRoleWithWebIdentity, against each role's trust (aud and sub).
+- The ID token is kept in memory and, sealed with a device key, in the sealed store so a reload restores it; a restored token gets look roles only, and change roles need a fresh sign-in. A minute before the token ends, the prompt is asked again.
+- One OAuth client ID, type Web, with the site as its authorised JavaScript origin (site/config.js). No client secret exists in this flow. Template v3.1 adds a second client for the roles-admin origin.
+
+### Open
+1. Dinis's question on Google OAuth on the client: not yet asked.
+
+### Hand-back to cl-8.aws.iam (when it resumes, Tue 8 Dec 2026 13:00 UTC)
+- Nothing of cl-8's was edited, claimed or taken over. Its open list (gen 9's hand-over, items 1 to 7) stands as it left it.
+- Questions Dinis asks here on Google OAuth, and my answers, are in this file under "Questions from Dinis and my answers": read them before continuing the OAuth designs.
