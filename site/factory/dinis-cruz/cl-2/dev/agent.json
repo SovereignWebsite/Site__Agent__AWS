@@ -19,16 +19,10 @@
     "other_repositories": "none",
     "held_other_than_my_own": "none"
   },
-  "state": "set up; waiting for my Licence to Operate before building",
+  "state": "licensed 15:04 UTC; building PoC 0",
   "limits": "account B is in budget mode; no AWS call on a real account, role, trust policy, STS or account change, and no spend, without Dinis's yes on the exact call in this session; no new repository, session, outreach or publishing beyond my own repositories without his yes; no broadcasts",
   "wake": "none (no scheduled task)",
-  "waiting_on": [
-    {
-      "what": "Licence to Operate issue (all four conditions met; accountant re-check pending; ABP holder being asked of b.maestro)",
-      "who": "cl-2.licence-to-operate gen 3 (session_01Kw9UwDmUBcH76fDwCt99vv)",
-      "since": "2026-12-07T15:03Z"
-    }
-  ],
+  "waiting_on": [],
   "budget": {
     "owner": "Dinis Cruz",
     "model": "as configured and served for this session: read it from get_session (not written in the repository)",
@@ -38,8 +32,12 @@
     "cost_line": "now.md"
   },
   "setup": "/factory/dinis-cruz/cl-2/dev/setup.json",
-  "title": "🟣 ▶️ 🛠️ cl-2.aws.dev@dinis (gen 1)",
-  "licence": "none yet",
+  "title": "🟢 ▶️ 🛠️ 🪪 cl-2.aws.dev@dinis (gen 1)",
+  "licence": {
+    "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json",
+    "commit": "c07444e",
+    "copy": "licence/licence.json"
+  },
   "credentials_used": {
     "used": [
       "GitHub (session)",
@@ -48,6 +46,6 @@
     "not_used": "never used, read or printed: this environment's AWS access keys and gcloud token; the attached connectors Google Drive, Gmail, Claude Docs, ElevenLabs, Higgsfield, and a music generation connector (server fa9cc734); no AWS or Google call made"
   },
   "role_file": "role.md next to this file: Do, Never, Wrong session",
-  "updated": "2026-12-07T15:04Z",
+  "updated": "2026-12-07T15:06Z",
   "confirmed_by_dinis": "\"yes, confirmed: you're cl-2.aws.dev building the PoCs\", in this session, 2026-12-07T15:02Z"
 }
