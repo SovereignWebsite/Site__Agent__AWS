@@ -34,9 +34,10 @@
   "setup": "/factory/dinis-cruz/cl-2/dev/setup.json",
   "title": "🟢 ▶️ 🛠️ 🪪 cl-2.aws.dev@dinis (gen 1)",
   "licence": {
-    "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json",
-    "commit": "c07444e",
-    "copy": "licence/licence.json"
+    "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/da15c81/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json",
+    "commit": "da15c81",
+    "copy": "licence/licence.json",
+    "supersedes": "c07444e (before agent_key)"
   },
   "credentials_used": {
     "used": [

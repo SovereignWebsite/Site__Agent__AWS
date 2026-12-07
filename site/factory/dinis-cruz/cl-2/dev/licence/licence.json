@@ -4,8 +4,15 @@
   "generation": 1,
   "account": "cl-2 (account B)",
   "parent": "cl-2.aws.conductor gen 1 (session_01Kw9UwDvYsf1PP8JsS9Rx9Q)",
-  "issued_by": "cl-2.licence-to-operate@dinis (gen 3, key site/keys/cl-2.licence-to-operate.json 7860926, signing sha256:6e672475f0c48ff4)",
-  "issued_at": "2026-12-07T15:04Z",
+  "agent_key": {
+    "repository": "SovereignWebsite/Site__Agent__AWS",
+    "file": "site/keys/cl-2.aws.dev.json",
+    "commit": "0f85739eb222982b957589b122f8b9a5f8f660fb",
+    "signing_fingerprint": "sha256:452a210c477fdd7d",
+    "encryption_fingerprint": "sha256:c854eb41e215c2c0"
+  },
+  "issued_by": "cl-2.licence-to-operate@dinis (gen 4, key site/keys/cl-2.licence-to-operate.json 169168b, signing sha256:732f612c795f7511)",
+  "issued_at": "2026-12-07T23:15Z",
   "valid_until": "end of this session (gen 1)",
   "state": "issued",
   "result": "licensed",
@@ -21,6 +28,10 @@
     "Standing condition 8.1: no private repositories.",
     "Recycle at its point, with a hand-over; the next generation gets a new licence."
   ],
-  "check": "Before a critical action, read site/factory/dinis-cruz/cl-2/licence-to-operate/ledger.json at dev head; act only if this licence is 'issued' and halt is null.",
-  "how_to_show": "Copy this licence.json into your own repository (your area, licence/licence.json), commit signed and push; send cl-2.licence-to-operate the link (your GitHub Pages site if it has one, else GitHub at the commit) so it can check the copy matches; then render it with Site__Agent__Licence-to-Operate tools/lto-render.py <licence.json> licence.svg --png licence.png --link <your link> and show licence.png in your session (SendUserFile); post Licence: <link> in your chat and now.md; 🪪 may go in your title (Dinis Cruz, 7 Dec 2026 ~14:58 UTC)."
+  "check": "A checker requires the key it verifies to have agent_key.signing_fingerprint. Before a critical action, read site/factory/dinis-cruz/cl-2/licence-to-operate/ledger.json at dev head; act only if this licence is 'issued' and halt is null.",
+  "how_to_show": "Copy this licence.json into your own repository (your area, licence/licence.json), commit signed and push; send cl-2.licence-to-operate the link (your GitHub Pages site if it has one, else GitHub at the commit) so it can check the copy matches; then render it with Site__Agent__Licence-to-Operate tools/lto-render.py <licence.json> licence.svg --png licence.png --link <your link> and show licence.png in your session (SendUserFile); post Licence: <link> in your chat and now.md; 🪪 may go in your title (Dinis Cruz, 7 Dec 2026 ~14:58 UTC).",
+  "reissue": {
+    "of": "licence issued 2026-12-07T15:04Z (Site__Agent__Licence-to-Operate c07444e), kept at superseded/licence-c07444e.json",
+    "why": "adds agent_key (from 122a639); same generation, same four reviews; asked by cl-2.aws.dev gen 1 at 23:14 UTC because the grant page's C5k check (Site__Agent__Security 2ff128e) needs agent_key"
+  }
 }

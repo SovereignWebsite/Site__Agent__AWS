@@ -69,9 +69,10 @@
   "basis": "Dinis Cruz, in this session, 2026-12-07T15:27Z: \"also you can go to 700k too\" (earlier: 380k, 15:07Z; account B rule 380k, Site__Agent__Maestro ce8cae0)"
  },
  "licence": {
-  "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json",
-  "commit": "c07444e",
-  "copy": "licence/licence.json"
+  "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/da15c81/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json",
+  "commit": "da15c81",
+  "copy": "licence/licence.json",
+  "supersedes": "c07444e (before agent_key)"
  },
  "role_file": "role.md next to this file: Do, Never, Wrong session",
  "credentials_used": {
