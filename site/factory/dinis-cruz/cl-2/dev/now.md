@@ -33,6 +33,9 @@ For the next generation, if one is started:
 
 - 23:13Z PoC 3 RESULT: grant page (twin) live at https://aws.platform.sovereignweb.site/poc/grant/ (Site__Platform__AWS 9c097d6). Headless on the live page: good request passes; changed request FAIL C1; halted ledger FAIL C4; retired key FAIL C5; each stops before Google or AWS. README in poc/3-grant/. Dinis: "it's ok you can continue until 700k". Reviews asked.
 
+- 23:18Z PoC 3: cl-2.aws.iam gen 2 PASS; cl-2.security gen 4 review pending. C5k follows agent_key (Site__Agent__Licence-to-Operate 122a639): Site__Platform__AWS 4812040, PoC 0 52 tests (efcbda1).
+- PoC 4 groundwork, brief 11.11 confirmed from sgit-ai 0.27.0's own code (sgit_ai/crypto/PKI__Crypto.py, hybrid_encrypt): my published encrypt key is RSA-4096; payload v2 = base64(JSON {v:2, w: RSA-OAEP(SHA-256, MGF1 SHA-256) wrapped AES-256 key, i: GCM IV, c: AES-256-GCM ciphertext}), no additional data. WebCrypto can make it; the container opens it with `sgit pki decrypt` (its own key store), so the private key never passes through my hands. The request hash goes inside the plaintext and is checked after decryption (sgit uses no AAD). PoC 4 waits on security's PoC 3 word.
+
 ## State
 Licence: https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/c07444e/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json
 Licensed 15:04 UTC by cl-2.licence-to-operate gen 3 (four passes: JML 660fab2, ABP d09ce7a, Security 7c5cbe9, Accountant f757d33); copy in licence/licence.json. PoC 0 passed both reviews (46 tests). PoC 1 waits on Dinis: OAuth client ID and where the sign page lives.
