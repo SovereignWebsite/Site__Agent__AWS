@@ -37,5 +37,7 @@
     "quote_rule": "quote in my session before any paid run, AWS spend, new session or outreach; Dinis's yes on the exact change first",
     "cost_line": "now.md"
   },
-  "updated": "2026-12-07T14:04Z"
+  "setup": "/factory/dinis-cruz/cl-2/iam/setup.json",
+  "title": "🟡 🙋 🔐 cl-2.aws.iam@dinis (gen 1)",
+  "updated": "2026-12-07T14:05Z"
 }

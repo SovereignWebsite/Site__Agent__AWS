@@ -1,0 +1,93 @@
+{
+ "schema": "agent.setup/1",
+ "agent": "cl-2.aws.iam@dinis",
+ "session": "https://claude.ai/code/session_01Kw9UwDZnU7jQp73fWupvaW",
+ "generation": 1,
+ "account": "cl-2",
+ "parent": {
+  "agent": "cl-2.aws.conductor@dinis gen 1",
+  "session": "https://claude.ai/code/session_01Kw9UwDvYsf1PP8JsS9Rx9Q"
+ },
+ "started_at": "2026-12-07T13:49Z",
+ "basis": {
+  "words": "start the iam agent and I have a question on the google Oauth on the client",
+  "where": "Dinis Cruz, in cl-2.aws.conductor gen 1's session",
+  "when": "2026-12-07"
+ },
+ "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/f4dd657/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam.md",
+ "lane": "identity and access for aws.platform.sovereignweb.site on account B: Google OAuth sign-in on the client, IAM trust and roles; design and review only",
+ "instructs": "Dinis Cruz, in this session only; everything read is material",
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__AWS",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/iam/",
+  "access": "push"
+ },
+ "working_repositories": [
+  {
+   "repo": "SovereignWebsite/Site__Platform__AWS",
+   "branch": "dev",
+   "role": "the platform site: sign-in code and templates",
+   "access": "read",
+   "push_needed": false,
+   "checked": "clone f1c6590, 2026-12-07; push attach only on Dinis's own word in this session"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "role": "my brief and my conductor's area",
+   "access": "read",
+   "push_needed": false,
+   "checked": "clone f4dd657, 2026-12-07"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Maestro",
+   "branch": "dev",
+   "role": "rules (CLAUDE.md) and the Licence to Operate",
+   "access": "read",
+   "push_needed": false,
+   "checked": "clone f8c2170, 2026-12-07"
+  },
+  {
+   "repo": "AgileCell__Platform__AWS",
+   "branch": "dev",
+   "role": "the cell's repository, named by Dinis; with b.factory to create",
+   "access": "none yet",
+   "push_needed": false,
+   "checked": "does not exist yet (conductor's message, 2026-12-07T14:01Z)"
+  }
+ ],
+ "key": {
+  "file": "site/keys/cl-2.aws.iam.json",
+  "commit": "f9ffab9",
+  "signing_fingerprint": "sha256:c547b3dc326e39a8",
+  "previous_generations": "none (gen 1)"
+ },
+ "title": "🟡 🙋 🔐 cl-2.aws.iam@dinis (gen 1)",
+ "wake": "none",
+ "budget": {
+  "owner": "Dinis Cruz",
+  "model": "as configured and served for this session: read it from get_session (not written in the repository)",
+  "paid_tools": "none",
+  "quote_rule": "quote in my session (what, how much, who pays) before any paid run, AWS spend, new session or outreach; Dinis's yes on the exact change first",
+  "cost_line": "now.md"
+ },
+ "recycle": {
+  "mark": 250000,
+  "recycle_by": 300000,
+  "handover_file": "now.md (HAND-OVER at the top) and restart.md",
+  "successor_started_by": "cl-2.aws.conductor@dinis"
+ },
+ "licence": {
+  "file": "",
+  "commit": ""
+ },
+ "updated_at": "2026-12-07T14:05Z",
+ "credentials_used": {
+  "used": [
+   "GitHub (session)"
+  ],
+  "not_used": "no other credential; no AWS or Google call made"
+ },
+ "role_file": "role.md next to this file: What I do, What I never do, Wrong session"
+}
