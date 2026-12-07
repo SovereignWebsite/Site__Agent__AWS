@@ -1,5 +1,14 @@
 # cl-2.aws.iam@dinis: now
 
+## HAND-OVER to gen 3 (draft, written 2026-12-07T22:23Z at ~326k; final at 380k)
+Gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun), licensed (Site__Agent__Licence-to-Operate 1182fd4). Conductor now gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw). For gen 3, in order:
+1. Key: in-place swap, signed by gen 2's key while it is live (gen 2's entry to site/keys/retired/cl-2.aws.iam-gen2.json), as restart.md step 2; then a new Licence to Operate.
+2. Waiting on Dinis: the design document's section 5 (design/2026-12-07__signing-with-google-sign-in.md); whether the signing client gets its own origin (PoC 2; risk named in cl-2.aws.dev's README); his making the signing OAuth client.
+3. PoC reviews with cl-2.security: PoC 0, 1, 2 pass (logs below). Settled with security: two clients, opposite rules (signing client trusted by no AWS role, CI check; grant client the only trusted one, StringEquals aud and exact sub, session policy, 900 s); the nonce is never an AWS authorisation. Carried to PoC 3: reject "." path segments; widen KEY_REPOS only deliberately.
+4. Brief section 11a holds the vendor quotes; still to confirm: 5 (app verification), 6 (Google's terms), 10 (billing), 11 (sgit-ai key type); 2 and 3 in part.
+5. Naming: "infra" for site and IaC work (role.md). Hand-back to cl-8.aws.iam: unchanged (bottom).
+
+
 ## Generation 2
 Started 2026-12-07T15:20Z (https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun) by cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv) at Dinis Cruz's word in that session, ~15:19 UTC: "start the iam gen 2". Brief: Site__Agent__Conductor 1639e07, site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen2.md. Account B is in budget mode: design and review only. **State: 🟡 🙋, waiting on Dinis** for the decisions in the design document's section 5 (order of uses; the sign page's origin and OAuth client; where the pages live; where his public key and account id are published; approvers; whether it goes to the release as is).
 
@@ -14,6 +23,7 @@ Cost: not reported by get_session at 15:24 UTC (it gives no cost figure, and con
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-07T22:23Z Conductor is now gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw; key Site__Agent__Conductor a40ba8f). Context ~326k: hand-over drafted at the top; ♻️ at 380k.
 - 2026-12-07T18:41Z Naming rule taken in (conductor; Dinis ~18:40 UTC, Site__Agent__Maestro CLAUDE.md 906c761): "infra" for site and IaC work; the only factory is the services factory. Added to role.md.
 - 2026-12-07T15:50Z Network now unrestricted on account B's Default (conductor, Dinis ~15:48 UTC). Added to 11a: the URL fragment is never sent to the server (MDN; RFC 3986 3.5); authorised JavaScript origins quoted as a set-up step only.
 - 15:49Z (UTC) Google and AWS documentation now reachable (conductor: Dinis approved, ~15:37 UTC). Quoted into brief section 11a and the design document: nonce (and GIS nonce parameter), iss values, sub never reused or changed, key rotation via Cache-Control, AssumeRoleWithWebIdentity 900 s minimum, 2,048-character session policy, RoleSessionName pattern, SourceIdentity, CloudTrail logging, revocation by aws:TokenIssueTime.

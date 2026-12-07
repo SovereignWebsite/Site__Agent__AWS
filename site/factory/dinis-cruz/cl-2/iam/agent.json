@@ -5,7 +5,7 @@
   "generation": 2,
   "session": "https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun",
   "role": "identity and access for aws.platform.sovereignweb.site on account B (cl-2): Google OAuth sign-in on the client, IAM trust and roles; design and review only; twin of cl-8.aws.iam (on hold on cl-8 until 2026-12-08T13:00Z)",
-  "reports_to": "cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv)",
+  "reports_to": "cl-2.aws.conductor@dinis gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); gen 2 recycled",
   "started_by": "cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv), 7 Dec 2026 ~15:19 UTC, at Dinis Cruz's word in that session: \"start the iam gen 2\"",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/1639e07/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen2.md",
   "twin_of": "cl-8.aws.iam@dinis (gen 10), /factory/dinis-cruz/cl-8/iam/agent.json: read only, never edited or taken over",
@@ -39,7 +39,7 @@
   },
   "setup": "/factory/dinis-cruz/cl-2/iam/setup.json",
   "title": "🟡 🙋 🔐 🪪 cl-2.aws.iam@dinis (gen 2)",
-  "updated": "2026-12-07T15:27Z",
+  "updated": "2026-12-07T22:23Z",
   "previous_generations": [
     {
       "generation": 1,
