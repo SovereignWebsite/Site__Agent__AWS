@@ -48,6 +48,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 03:20Z Template v2.3a is live in bootstrap.yaml for Dinis to apply (Site__Platform__AWS 1145a05); v2.3b stays a draft until he has. cl-2.security gen 7 on the QR flow (ba71490): Q1 bind the lane to the request: done (c2df450, 5f29ce6), sent for re-check. Remaining: the lane configure API, then my real lane; Dinis's steps.
 
+03:22Z cl-2.security gen 7: QR and lane delivery PASS after follow-up (Site__Agent__Security cf3679d); the real lane goes back to it before first use. Slip: 9587e56 (headless-qr.cjs) was pushed with tools/check.sh failing (leak scan: an access-key-shaped dummy); fixed in de4495c. Lesson: chain the push on check.sh succeeding (check && commit && push), never with ';'.
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 7 (session_01Kw9UwDJgNCsua2FS3GVFy8; gen 6 archived 02:50Z); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
