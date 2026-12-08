@@ -1,6 +1,6 @@
-# Signing with Google sign-in: plan (v0.1, 8 Dec 2026)
+# Signing with Google sign-in: plan (v0.2, 8 Dec 2026)
 
-By cl-2.aws.sign@dinis gen 1, for Dinis Cruz. Status: **draft, waiting on Dinis's word** (section 6 holds the questions). Nothing is built yet.
+By cl-2.aws.sign@dinis gen 1, for Dinis Cruz. Status: **answered by Dinis, 8 Dec ~02:29 UTC** (section 7). Build starts once my Licence to Operate is issued.
 
 ## 1. What we already have
 - PoC 1 and 2 by cl-2.aws.dev (Site__Platform__AWS dev bc38c9b): `site/poc/lib/verify-id-token.mjs` checks a Google ID token in the browser with WebCrypto (signature against Google's published keys, issuer, audience, azp, expiry, age, nonce); `site/poc/flow-a/` lets Dinis sign a committed statement with the nonce set to the statement's SHA-256. PoC 2 worked live on 7 Dec (Site__Agent__AWS 27cf378: hashes only kept).
@@ -42,3 +42,9 @@ Plan (this file) to Dinis, then S1, S2, S3, then the S4 items he picks. After ea
 2. **Google key rotation**: for verifying old signatures, which do you prefer? (a) keep it simple for S1 to S3: verify with Google's live keys, and say plainly when the key is gone; (b) keep a public archive of Google's published keys in the repository, added by an agent commit, and verify old bundles against it; (c) go straight to S4e (a browser key bound once to Google). My recommendation: (a) now, (e) as the first S4 item.
 3. **Email on the verify page**: show the signer's email when the token carries it (the verifier holds the bundle anyway), or show only the subject hash?
 4. **S4**: which of a to f first, and anything else you want signed?
+
+## 7. Dinis's answers (8 Dec 2026 ~02:29 UTC, in this session; verbatim in now.md)
+1. Yes: S1 to S3 go to Site__Platform__AWS dev under `site/poc/sign/` (the live site).
+2. Keys: verify against Google's current keys, and keep our own copy of Google's public keys so a key change is **detected** and the copy updated quickly. Design: `site/poc/sign/google-keys.json` holds every Google public key we have seen (kid, n, e, first seen, last seen; public keys only). The verify page fetches Google's live keys; if the token's kid is live, it verifies with it; if not, it uses our copy and says so. When the live set has a kid our copy lacks, the page shows "Google's keys changed: our copy needs an update". A small node script (`tools/sign/update-google-keys.mjs`) fetches the live set and adds new keys, for an agent to commit. A test fails if the copy and a given live set differ, so the change shows in CI too. No scheduled job without Dinis's word.
+3. The verify page shows the signer's email (from the token, when present and email_verified), as well as the subject hash. Still never committed.
+4. S4 first is **S4a, PDFs with a printable signature**, rendered in the browser for now: sign a PDF as in S3 and show a signature sheet (text, file hash, signer email, time, verify link) beside the PDF preview, printable from the browser; the PDF is not altered and nothing is uploaded.
