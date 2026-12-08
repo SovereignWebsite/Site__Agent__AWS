@@ -54,6 +54,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 03:38Z Pinned exception: cl-2.aws.iam gen 2 PASS with condition (exact text and parameters kept), met in Site__Platform__AWS 7a60da0 (re-pinned v2.3a e2f384e2, v2.3b 3b626df0); cl-2.security gen 7 PASS (Site__Agent__Security 98f683d), its word for Dinis to run the plan, standing with that condition. Live checked. TODO after v2.3b is applied: remove both REVIEWED entries from plan.js and record it (a pin that stays is a standing door), and bootstrap.yaml becomes v2.3b.
 
+03:44Z STEP 1 DONE by Dinis from the Plans page (~03:45 UTC): change set listed exactly Modify PlatformChange (AWS::IAM::Role), replacement False; executed; sws-aws-platform UPDATE_COMPLETE. v2.3b now live in bootstrap.yaml (Site__Platform__AWS 91aec23; served sha256 3b626df0 matches the pin) for step 2. After step 2: remove both REVIEWED pins from plan.js (and the v2.3a fixture) and send the commit to cl-2.security gen 7.
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 7 (session_01Kw9UwDJgNCsua2FS3GVFy8; gen 6 archived 02:50Z); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
