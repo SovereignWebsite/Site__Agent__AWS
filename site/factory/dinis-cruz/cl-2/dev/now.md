@@ -14,6 +14,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 01:16Z Example view live at /poc/grant/?example (Site__Platform__AWS 587f1f2), at design.b's ask: fake values, labelled, no network, Google or AWS calls; LinkedIn crops sent to Dinis. cl-2.security gen 6 (session_01Kw9UwAxTPfm9zdk9cjZGNj; record Site__Agent__Security 0559361): explorer PASS for twin with X1 to X4; all done with its probes as tests (bc38c9b, 8 tests).
 
+01:16Z cl-2.security gen 6: explorer X1 to X4 met, pass after follow-up (Site__Agent__Security 033aa67). Guidance only: token-shaped runs under 200 characters still show. Real AWS still waits on R1, R2, G1 (frame-ancestors header), G2 (done).
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 6 (session_01Kw9UwAxTPfm9zdk9cjZGNj); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
