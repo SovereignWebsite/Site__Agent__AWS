@@ -1,0 +1,35 @@
+{
+  "schema": "licence-to-execute/request/0.1",
+  "agent": "cl-2.aws.dev@dinis",
+  "session": "https://claude.ai/code/session_01Kw9UwDJ1SJUY2SXqbXrBUG",
+  "licence": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__Licence-to-Operate/da15c81f4229fed800f029f5e96cd544910a18dd/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.dev/gen1/licence.json",
+  "key": "https://raw.githubusercontent.com/SovereignWebsite/Site__Agent__AWS/0f85739eb222982b957589b122f8b9a5f8f660fb/site/keys/cl-2.aws.dev.json",
+  "key_signing_fingerprint": "sha256:452a210c477fdd7d",
+  "task": "PoC 6 QR lane-binding test on the twin (fake lane)",
+  "aws": {
+    "account_label": "twin",
+    "role": "sws-aws-platform-read-lambda",
+    "region": "eu-west-2",
+    "session_policy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Action": [
+            "lambda:ListFunctions"
+          ],
+          "Resource": "*"
+        }
+      ]
+    },
+    "duration_seconds": 900,
+    "role_session_name": "cl-2.aws.dev.3d066989"
+  },
+  "request_id": "3d066989d4bb08d24250bba541b5226e",
+  "created_at": "2026-12-08T03:18:42.980Z",
+  "expires_at": "2026-12-08T03:33:42.980Z",
+  "lane": {
+    "endpoint": "https://dev.send.sgraph.ai",
+    "vault_id": "testlane"
+  }
+}
