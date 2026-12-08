@@ -15,6 +15,7 @@ People: conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); licence: cl-2.licenc
 2. Questions to Dinis (plan.md section 6), asked 01:23Z in this session: (1) yes to push S1 to S3 to Site__Platform__AWS dev under site/poc/sign/; (2) Google key rotation: live keys now, or an archive, or a browser key bound once; (3) show the signer's email on the verify page or only the subject hash; (4) which S4 item first.
 
 ### Log (newest first)
+- 2026-12-08T01:26Z Hook fixed by cl-2.aws.dev (e2bf016): no ~/.sw-secret read; my mapping kept (checked by reading the file).
 - 2026-12-08T01:26Z Reviews: accountant gen 4 (3377170) conditions met (budget.model, quote_rule, cost line form); security gen 6 (148eb0f) S1 times corrected (my stamps are the minute of writing by date -u), signing key in credentials_used, S2 hook with dev; abp gen 4 (90a669c) R14 and R16 lines added to role.md, R1 waits on Dinis.
 - 2026-12-08T01:25Z cl-2.jml gen 5 joiner review (Site__Agent__JML c40257d): conditions, none blocking. J1 cost line from get_session: done. J2 hook: with dev, via the conductor. G1 compaction words recorded in setup.json recycle.basis; G2 encryption fingerprint and budget.model added.
 - 2026-12-08T01:24Z Licence round opened by cl-2.licence-to-operate gen 6 (key and area verified). Blockers: (a) tools/after-compact.sh opens ~/.sw-secret; must print paths and public fingerprints only (model Site__Agent__Maestro d376182); relayed to the conductor as keeper. (b) ABP R1: Dinis to confirm my lane in this session, in his own words; asked 01:25Z.
