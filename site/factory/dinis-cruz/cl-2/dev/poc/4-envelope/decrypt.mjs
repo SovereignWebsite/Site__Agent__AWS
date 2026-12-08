@@ -60,7 +60,12 @@ const awsEnv = { ...base, AWS_ACCESS_KEY_ID: c.AccessKeyId, AWS_SECRET_ACCESS_KE
   AWS_REGION: req.aws.region, AWS_DEFAULT_REGION: req.aws.region, AWS_CONFIG_FILE: '/dev/null', AWS_SHARED_CREDENTIALS_FILE: '/dev/null' };
 if (label !== 'twin') {
   // Ask AWS itself whose credentials these are, in a separate child; its output is captured, never printed.
-  const who = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'whoami.mjs')], { env: { ...awsEnv, ...(process.env.STS_ENDPOINT ? { STS_ENDPOINT: process.env.STS_ENDPOINT } : {}) }, stdio: ['ignore', 'pipe', 'pipe'] });
+  // Proxy: by default the check sees no proxy settings, so behind a proxy it fails closed. LTE_STS_VIA_PROXY=1 lets it
+  // use HTTPS_PROXY and its CA: a TLS-inspecting proxy then sees the session token in the request, so opt in only for a
+  // proxy you trust. Only these names pass; whoami.mjs itself refuses any endpoint that is not AWS's STS.
+  const whoNames = ['STS_ENDPOINT', 'LTE_TEST_STS'].concat(process.env.LTE_STS_VIA_PROXY === '1' ? ['HTTPS_PROXY', 'https_proxy', 'NO_PROXY', 'no_proxy', 'NODE_USE_ENV_PROXY', 'NODE_EXTRA_CA_CERTS'] : []);
+  const whoEnv = { ...awsEnv }; for (const k of whoNames) if (process.env[k]) whoEnv[k] = process.env[k];
+  const who = spawnSync(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'whoami.mjs')], { env: whoEnv, stdio: ['ignore', 'pipe', 'pipe'] });
   if (who.status !== 0 || who.stdout.toString().trim() !== expectArn) die('STS says these credentials are not the expected identity');
 } else process.stderr.write('decrypt: twin credentials: identity checked against the sealed ARN only (the twin lives in the browser)\n');
 const r = spawnSync(cmd[0], cmd.slice(1), { stdio: ['ignore', 'inherit', 'inherit'], env: awsEnv });

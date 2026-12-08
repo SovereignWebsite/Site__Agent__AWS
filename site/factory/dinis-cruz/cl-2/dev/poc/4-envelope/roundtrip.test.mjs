@@ -49,7 +49,7 @@ function grepTree(dir, values, depth = 0) {
 let stsArn = '';
 const sts = createServer((q, s) => { s.writeHead(200, { 'content-type': 'text/xml' }); s.end(`<GetCallerIdentityResponse><GetCallerIdentityResult><Arn>${stsArn}</Arn></GetCallerIdentityResult></GetCallerIdentityResponse>`); });
 await new Promise(r => sts.listen(0, '127.0.0.1', r));
-const STS = { STS_ENDPOINT: `http://127.0.0.1:${sts.address().port}/`, NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1' };
+const STS = { STS_ENDPOINT: `http://127.0.0.1:${sts.address().port}/`, LTE_TEST_STS: '1', NO_PROXY: '127.0.0.1', no_proxy: '127.0.0.1' };
 test.after(() => sts.close());
 
 test('twin: round trip; the child gets the credentials and not GH_TOKEN; output and files never hold them', { skip: !haveStore && 'no key store here' }, async () => {
@@ -88,4 +88,12 @@ test('another request, another key, tampering and expiry are refused', { skip: !
   const e = await seal(h, dummy(), arnOf(TWIN)); const q = JSON.parse(atob(e.payload)); q.c = btoa('x') + q.c.slice(4); e.payload = btoa(JSON.stringify(q));
   assert.notEqual((await run(e, p)).status, 0);
   assert.match((await run(await seal(h, { ...dummy(), Expiration: new Date(Date.now() - 1000).toISOString() }, arnOf(TWIN)), p)).stderr, /expired/);
+});
+
+test('whoami refuses an endpoint that is not AWS STS, and a test server without the test flag', () => {
+  const who = (ep, extra = {}) => spawnSync(process.execPath, [join(here, 'whoami.mjs')], { env: { PATH: process.env.PATH, STS_ENDPOINT: ep, ...extra } });
+  for (const ep of ['https://sts.amazonaws.com.evil.example/', 'https://evil.example/', 'http://sts.amazonaws.com/', 'https://sts.amazonaws.com/x', STS.STS_ENDPOINT]) {
+    const r = who(ep); assert.equal(r.status, 2, ep); assert.match(r.stderr.toString(), /not an AWS STS address/);
+  }
+  assert.equal(who('https://evil.example/', { LTE_TEST_STS: '1' }).status, 2, 'the test flag allows loopback only');
 });
