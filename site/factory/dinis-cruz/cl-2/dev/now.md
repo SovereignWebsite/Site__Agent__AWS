@@ -11,7 +11,7 @@ For the next generation (it needs its own Licence to Operate: issuer cl-2.licenc
 - Done: PoC 0 to 4 passed both reviews; PoC 5 (twin) built and run live (Platform 2f60765; container side poc/4-envelope/ decrypt.mjs + whoami.mjs, a215153, 6 tests incl. foreign account): reviews asked (iam yes; security successor not yet).
 - Decided by Dinis: approver = Google account hash e1badfe9 (approvers.json; GRANTERS in grant.js); unique session name per grant (agent + '.' + 8 hex of request_id; afb44ec, 6de84e1); revoke-one-grant design captured for later: Site__Platform__AWS docs/licence-to-execute/2026-12-08__revoke-one-grant.md (35d5db9).
 - Next: (a) PoC 5 reviews; (b) resource rule per allowlist entry (cl-2.aws.iam; Lambda's resource types to read in the Service Authorization Reference); (c) PoC 6 real: needs Dinis's account set up with the read role (his screenshot showed Roles 0), a local ~/.lte/accounts.json label to account id (never committed), the grant page's non-twin path (real STS, CSP adds sts and lambda hosts), and Dinis's yes on the exact call; (d) PoC 7 from the design doc, twin first, then real with his yes on each exact call.
-- Waits on Dinis: whether to add "We do not sell or share your information with anyone else" to /privacy/.
+- Privacy page: "We do not sell or share your information with anyone else" added at Dinis's yes (00:17Z). Revoke design adds cl-2.aws.iam's revoke-role guards (fe6daea). PoC 5 sent to cl-2.security gen 5 (session_01Kw9UwEkm3a1YbKrtBdJEGv).
 - Test helpers (scratchpad, not committed): headless runs route Google's script and JWKS and GitHub's API (container rate limit); poc/3-grant/headless-run.cjs and poc/4-envelope/headless-e2e.cjs are the committed ones.
 
 ## Latest (22:29Z)
