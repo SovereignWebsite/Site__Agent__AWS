@@ -10,6 +10,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 01:08Z Grant page redesign at Dinis's word (~00:59 and ~01:05 UTC): explainer layout, six-step flow, check cards, link anatomy, 'Google grants AWS access?' card (Site__Platform__AWS ee29f79); request explorer with waterfall, inspector and data graph, secrets redacted (f1ec2ce). Automatic sign-in as on the main page, with a separate Grant click and a 5-minute drop; sent to cl-2.security for review (it reverses auto_select false). Ideas asked of design.b (session_01Kw9UwDmfLmMC1vktxw9rF1).
 
+01:12Z cl-2.security gen 5: auto sign-in PASS for the twin (45d58c2) with G1 (no framing; frame-ancestors header before real AWS, still open on GitHub Pages) and G2 (Grant not focused, enabled after 1 s), both done with its guidance (c432cca). Explorer redaction: real STS answers carry SubjectFromWebIdentityToken (Google sub in clear), now hidden, with split-token and key-id patterns; 4 tests (1e27ffa). Its review moves to cl-2.security gen 6 (Site__Agent__Security a44e824). design.b sent ideas; grouping, proof line and seal accent done; lanes, hover link, example view and og:image open.
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 5 (session_01Kw9UwEkm3a1YbKrtBdJEGv); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
