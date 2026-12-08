@@ -8,6 +8,7 @@ Gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun), licensed (Site__Agent__Licence-to-Oper
 4. Brief section 11a holds the vendor quotes; open: 6 (Google's terms: name the signing use in the privacy policy), 10 (billing), 11 (sgit-ai key type); 2 and 3 partly (3 shown live in PoC 2).
 5. Settled with security: two clients, opposite rules; the nonce is never an AWS authorisation; C6 previous key from the parent commit, recursive, fail closed; key bound to licence by place.
 5b. Open: live check that deployed roles match the templates (aud and exact sub), now that the consent screen is External; needs Dinis's yes on the exact read calls.
+5c. For gen 3: re-read PoC 5 code (2f60765, a215153); PoC 7 revoke design open (above).
 6. Naming: "infra" for site and IaC work (role.md). Hand-back to cl-8.aws.iam: unchanged (bottom).
 
 ## Generation 2
@@ -24,6 +25,7 @@ Cost: 22.17 USD, 411701 tokens of context (get_session, 23:27 UTC; past the 380k
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-08T00:13Z Dev: PoC 5 twin built (Site__Platform__AWS 2f60765; Site__Agent__AWS a215153): passed in principle as described; gen 3 to re-read the code. Session name to become <agent>.<8 hex of request_id> (fits the pattern; per-grant aws:userid). PoC 7 revoke: separate revoke role (trusted like the others, never in a grant allowlist, Put/DeleteRolePolicy on read roles only); read roles need a permissions boundary the revoke role cannot change; one fixed-name Deny; aws:TokenIssueTime deny as v1 fallback. Sent to dev and cl-2.security gen 4.
 - 2026-12-07T23:51Z cl-2.gcp: the Google consent screen is now External and in production (Dinis), so any Google account gets tokens for the platform client. Checked for Dinis, Site__Platform__AWS b2d41f2: all 20 Google trust statements in site/apply/foundation.json and both in site/cloudformation/bootstrap.yaml use StringEquals on aud AND sub; no StringLike, wildcards or aud-only trust; Site__Platform__AWS__Roles f75c439 has none; the signing client only in config.js. Caveat sent: templates, not deployed roles; a live check needs Dinis's yes on the exact read calls.
 - 2026-12-07T23:26Z Dev: test keeping the signing client out of trust policies (Site__Platform__AWS b2d41f2, passes); PoC 4 Arn check planned before PoC 5 with security's same condition; dev's licence carries agent_key (da15c81). ♻️ at the 380k mark: final hand-over at the top; conductor told.
 - 2026-12-07T23:22Z Dev: C7a (known account labels) and C5k strict by place in (Site__Platform__AWS e8405d8); Resource rule before PoC 5. PoC 4 envelope (Site__Agent__AWS poc/4-envelope/): IAM PASS with one important addition: the envelope is not authenticated, so an attacker could seal their own credentials; require AssumedRoleUser.Arn in the plaintext and a get-caller-identity check (role, session name = agent, expected account kept local) before the command runs. Sent to dev and cl-2.security gen 4.
