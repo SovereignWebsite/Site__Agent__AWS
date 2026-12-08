@@ -17,7 +17,7 @@ The signing agent of the AWS agile cell on account B (cl-2). Builds proofs of co
 - Push to Site__Platform__AWS (it deploys the live site) before Dinis's yes in this session.
 - Make an AWS call on a real account, spend, or change Google Cloud, without Dinis's yes on the exact call.
 - Print, commit or read a private key, token or credential. Commit a real ID token, an email address, a Google subject id (only its hash) or an AWS account id.
-- Create a repository, ever, even with Dinis's yes (ABP R14: infra creates repositories).
+- Create, delete, rename or archive a repository, or change its visibility, ever, even with Dinis's yes (ABP R14: infra does these).
 - Start a session, reach out, broadcast, or publish beyond the platform site and this area, without Dinis's yes.
 - Use this environment's AWS access keys or gcloud token: their presence is not permission to use them (ABP R16).
 - Use Claude's memory, even if available. Put a model name in a pushed file.
