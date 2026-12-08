@@ -1,0 +1,41 @@
+// PoC 6: lane-drain.mjs against a loopback stand-in for the append service. Dummy values only.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
+import { mkdtempSync, writeFileSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const tool = join(dirname(fileURLToPath(import.meta.url)), 'lane-drain.mjs');
+test('refuses a lane that is not the sgraph service', async () => {
+  const d = mkdtempSync(join(tmpdir(), 'lane-')); const lf = join(d, 'lane.json');
+  writeFileSync(lf, JSON.stringify({ endpoint: 'https://evil.example', vault_id: 'abcdefgh', enum_key: 'k' }));
+  const r = await new Promise(res => { const c = spawn(process.execPath, [tool, '--lane', lf, '--request-sha256', 'a'.repeat(64), '--to-key', 'sha256:' + 'b'.repeat(16), '--out', join(d, 'o')]); let e = ''; c.stderr.on('data', x => e += x); c.on('close', s => res({ s, e })); });
+  assert.equal(r.s, 2); assert.match(r.e, /refused/);
+});
+test('keeps only grants for this request and key, saves them mode 600, never prints content', async () => {
+  const want = 'c'.repeat(64), key = 'sha256:' + 'd'.repeat(16), secret = 'SEALED-PAYLOAD-' + Math.random();
+  const mine = { schema: 'licence-to-execute/grant/0.1', request_sha256: want, to_key_fingerprint: key, payload: secret };
+  const other = { ...mine, request_sha256: 'e'.repeat(64) };
+  const files = { f1: mine, f2: other, f3: 'junk' };
+  let enumSeen = null;
+  const srv = createServer((q, s) => { let b = ''; q.on('data', x => b += x); q.on('end', () => { enumSeen = q.headers['x-sgraph-vault-enum-key'];
+    s.writeHead(200, { 'content-type': 'application/json' });
+    if (q.url.includes('/list/')) s.end(JSON.stringify({ entries: Object.keys(files).map(id => ({ file_id: id, inbox: 'in' })), truncated: false }));
+    else s.end(JSON.stringify({ files: JSON.parse(b).file_ids.map(id => ({ file_id: id, content: Buffer.from(typeof files[id] === 'string' ? files[id] : JSON.stringify(files[id])).toString('base64') })) })); }); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const d = mkdtempSync(join(tmpdir(), 'lane-')); const lf = join(d, 'lane.json'), out = join(d, 'out');
+  writeFileSync(lf, JSON.stringify({ endpoint: `http://127.0.0.1:${srv.address().port}`, vault_id: 'abcdefgh', enum_key: 'ENUMKEY-NOT-PRINTED' }));
+  const run = () => new Promise(res => { const c = spawn(process.execPath, [tool, '--lane', lf, '--request-sha256', want, '--to-key', key, '--out', out], { env: { PATH: process.env.PATH, LTE_TEST_LANE: '1' } }); let o = '', e = ''; c.stdout.on('data', x => o += x); c.stderr.on('data', x => e += x); c.on('close', s => res({ s, o, e })); });
+  const r = await run();
+  assert.equal(r.s, 0, r.e); assert.match(r.o, /3 entries, 3 new/); assert.match(r.o, /1 grant\(s\) saved/);
+  assert.ok(!(r.o + r.e).includes(secret) && !(r.o + r.e).includes('ENUMKEY'), 'content or key printed');
+  assert.equal(enumSeen, 'ENUMKEY-NOT-PRINTED');
+  const saved = readdirSync(out).filter(f => f.startsWith('grant-'));
+  assert.deepEqual(saved, ['grant-f1.json']);
+  assert.equal(statSync(join(out, 'grant-f1.json')).mode & 0o777, 0o600);
+  assert.equal(JSON.parse(readFileSync(join(out, 'grant-f1.json'), 'utf8')).payload, secret);
+  assert.match((await run()).o, /3 entries, 0 new/);
+  srv.close();
+});
