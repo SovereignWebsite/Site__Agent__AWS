@@ -4,7 +4,10 @@
  "session": "https://claude.ai/code/session_01Kw9UwD8fNNzHiDfQK868U7",
  "generation": 1,
  "account": "cl-2",
- "parent": {"agent": "cl-2.aws.conductor@dinis gen 3", "session": "https://claude.ai/code/session_01Kw9UwFPi3RGJ1XdweZ34Uw"},
+ "parent": {
+  "agent": "cl-2.aws.conductor@dinis gen 3",
+  "session": "https://claude.ai/code/session_01Kw9UwFPi3RGJ1XdweZ34Uw"
+ },
  "started_at": "2026-12-08T01:21Z",
  "basis": {
   "words": "create a separate AWS kind of agent that is going to focus on the creation of a proof of concept for signing data, signing text, and sending text between two different parties using the Google OAuth workflow",
@@ -14,21 +17,63 @@
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/6c7887c/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.sign.md",
  "lane": "signing proofs of concept with Google sign-in (S1 text, S2 two parties, S3 data and files, S4 on as Dinis picks)",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
- "home_repository": {"repo": "SovereignWebsite/Site__Agent__AWS", "branch": "dev", "area": "site/factory/dinis-cruz/cl-2/sign/", "access": "push"},
+ "home_repository": {
+  "repo": "SovereignWebsite/Site__Agent__AWS",
+  "branch": "dev",
+  "area": "site/factory/dinis-cruz/cl-2/sign/",
+  "access": "push"
+ },
  "working_repositories": [
-  {"repo": "SovereignWebsite/Site__Platform__AWS", "branch": "dev", "role": "the platform site; PoC pages and tests live here (a push deploys the live site)", "access": "read", "push_needed": true, "checked": "clone bc38c9b, 2026-12-08T01:25Z; push attach only after Dinis's yes in this session"},
-  {"repo": "SovereignWebsite/Site__Agent__Conductor", "branch": "dev", "role": "my brief; cl-2.gcp's clients.json", "access": "read", "push_needed": false, "checked": "clone 6c7887c, 2026-12-08T01:21Z"},
-  {"repo": "SovereignWebsite/AgileCell__Platform__AWS", "branch": "dev", "role": "the cell's repository (keeper: conductor)", "access": "read", "push_needed": false, "checked": "not yet read"}
+  {
+   "repo": "SovereignWebsite/Site__Platform__AWS",
+   "branch": "dev",
+   "role": "the platform site; PoC pages and tests live here (a push deploys the live site)",
+   "access": "read",
+   "push_needed": true,
+   "checked": "clone bc38c9b, 2026-12-08T01:25Z; push attach only after Dinis's yes in this session"
+  },
+  {
+   "repo": "SovereignWebsite/Site__Agent__Conductor",
+   "branch": "dev",
+   "role": "my brief; cl-2.gcp's clients.json",
+   "access": "read",
+   "push_needed": false,
+   "checked": "clone 6c7887c, 2026-12-08T01:21Z"
+  },
+  {
+   "repo": "SovereignWebsite/AgileCell__Platform__AWS",
+   "branch": "dev",
+   "role": "the cell's repository (keeper: conductor)",
+   "access": "read",
+   "push_needed": false,
+   "checked": "not yet read"
+  }
  ],
- "key": {"file": "site/keys/cl-2.aws.sign.json", "commit": "87aa6d7", "signing_fingerprint": "sha256:daadb496836a42a2"},
- "title": "🟣 ▶️ ✍️ cl-2.aws.sign@dinis (gen 1)",
+ "key": {
+  "file": "site/keys/cl-2.aws.sign.json",
+  "commit": "87aa6d7",
+  "signing_fingerprint": "sha256:daadb496836a42a2",
+  "encryption_fingerprint": "sha256:a3c5b7f8db33df69"
+ },
+ "title": "\ud83d\udfe3 \u25b6\ufe0f \u270d\ufe0f cl-2.aws.sign@dinis (gen 1)",
  "wake": "none",
- "budget": {"owner": "Dinis Cruz", "paid_tools": "none", "cost_line": "now.md"},
- "recycle": {"mark": "none while working (Dinis, 8 Dec ~01:20 UTC: hold off the compaction); tell the conductor at 700k", "handover_file": "now.md and restart.md"},
+ "budget": {
+  "owner": "Dinis Cruz",
+  "paid_tools": "none",
+  "cost_line": "now.md",
+  "model": "as configured and served for this session: read it from get_session (not written in the repository)"
+ },
+ "recycle": {
+  "mark": "none while working (Dinis, 8 Dec ~01:20 UTC: hold off the compaction); tell the conductor at 700k",
+  "handover_file": "now.md and restart.md",
+  "basis": "Dinis Cruz in cl-2.aws.conductor gen 3's session (session_01Kw9UwFPi3RGJ1XdweZ34Uw), 8 Dec 2026 ~01:20 UTC, as quoted in my brief (Site__Agent__Conductor 6c7887c): \"while we're working with a couple of agents like this one, hold off the compaction\"; standing rule Site__Agent__Maestro CLAUDE.md cd28b00 (sessions Dinis works in do not recycle; they rely on the compact hook)"
+ },
  "credentials_used": {
-  "used": ["GitHub (session)"],
+  "used": [
+   "GitHub (session)"
+  ],
   "not_used": "this environment's AWS and Google credentials, and the Gmail, Drive and media connectors attached to this session: never used; no AWS or Google API call made"
  },
- "updated_at": "2026-12-08T01:23Z",
+ "updated_at": "2026-12-08T01:26Z",
  "role_file": "role.md next to this file"
 }
