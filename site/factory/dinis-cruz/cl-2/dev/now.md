@@ -50,6 +50,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 03:22Z cl-2.security gen 7: QR and lane delivery PASS after follow-up (Site__Agent__Security cf3679d); the real lane goes back to it before first use. Slip: 9587e56 (headless-qr.cjs) was pushed with tools/check.sh failing (leak scan: an access-key-shaped dummy); fixed in de4495c. Lesson: chain the push on check.sh succeeding (check && commit && push), never with ';'.
 
+03:35Z Dinis found the Plans page refuses v2.3a: security.aws.a's change-set refusal (plan.js, 2b.3) blocks any change to the platform roles' IAM or a new role. Offered console or guard change; he chose the guard (~03:25 UTC, verbatim: "we need to be able to also make some of these changes for now on that main account. You don't want to be logging into the console."). Built: Site__Platform__AWS 11c83ef, a pinned exception (REVIEWED by template SHA-256: v2.3a Modify PlatformChange Policies; v2.3b also Add PlatformReadS3List), tested. Sent to cl-2.security gen 7 and cl-2.aws.iam; Dinis asked to wait for security's word before running the plan.
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 7 (session_01Kw9UwDJgNCsua2FS3GVFy8; gen 6 archived 02:50Z); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
