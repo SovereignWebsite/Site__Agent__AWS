@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # SessionStart hook (matcher "compact"): after Claude compacts a session, print what the agent must reload.
-# Output goes into the agent's context, so it prints only the agent's own state (restart.md, now.md);
-# files that relay other sessions' words (messages.md) are named by path, to read as material (cl-2.security gen 3, 15:19 UTC 7 Dec).
-# Never prints a key: only paths, fingerprints and its own state files.
+# Output goes into the agent's context, so it prints paths and public fingerprints only, never file text: the agent
+# reads restart.md, now.md, setup.json and role.md itself, and messages.md as material (it relays other sessions' words).
+# Never reads or names the secret folder, never prints a key (Licence-to-Operate 6909906; Site__Agent__ABP 4b2fc08).
 # Dinis Cruz, 7 Dec 2026 ~15:16 UTC, in b.maestro gen 11's session: "have some hooks to make sure that every time
 # you get compressed, you reload the stuff that needs to be reloaded".
 cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)" || exit 0
