@@ -29,6 +29,6 @@
   "used": ["GitHub (session)"],
   "not_used": "this environment's AWS and Google credentials, and the Gmail, Drive and media connectors attached to this session: never used; no AWS or Google API call made"
  },
- "updated_at": "2026-12-08T01:35Z",
+ "updated_at": "2026-12-08T01:23Z",
  "role_file": "role.md next to this file"
 }

@@ -1,6 +1,6 @@
 # cl-2.aws.sign@dinis: now
 
-Cost: not shown by get_session (01:33 UTC); context small; paid tools: none.
+Cost: not shown by get_session (01:23 UTC); context small; paid tools: none.
 
 State in one line: key and area set up; plan v0.1 written (plan.md) and shown to Dinis in this session; waiting on my Licence to Operate and on Dinis's answers to the plan's section 6 before building S1.
 
@@ -10,10 +10,11 @@ Started 2026-12-08T01:21Z (https://claude.ai/code/session_01Kw9UwD8fNNzHiDfQK868
 People: conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); licence: cl-2.licence-to-operate gen 6 (session_01Kw9UwBmuRh4HCUPBYeSx88); reviews: cl-2.aws.iam (session_01Kw9UwDzQokPAU3zCer7Eun), cl-2.security gen 6 (session_01Kw9UwAxTPfm9zdk9cjZGNj; gen 5 archived); shared code: cl-2.aws.dev (session_01Kw9UwDJ1SJUY2SXqbXrBUG); Google clients: cl-2.gcp (session_01Kw9UwCLUk3L7UeHnsoMbY8).
 
 ### Open
-1. Licence to Operate: asked cl-2.licence-to-operate gen 6 (session_01Kw9UwBmuRh4HCUPBYeSx88) at 01:42Z; gen 4 (named in my brief) is archived.
-2. Questions to Dinis (plan.md section 6), asked 01:35Z in this session: (1) yes to push S1 to S3 to Site__Platform__AWS dev under site/poc/sign/; (2) Google key rotation: live keys now, or an archive, or a browser key bound once; (3) show the signer's email on the verify page or only the subject hash; (4) which S4 item first.
+1. Licence to Operate: asked cl-2.licence-to-operate gen 6 (session_01Kw9UwBmuRh4HCUPBYeSx88) at 01:24Z; gen 4 (named in my brief) is archived.
+2. Questions to Dinis (plan.md section 6), asked 01:23Z in this session: (1) yes to push S1 to S3 to Site__Platform__AWS dev under site/poc/sign/; (2) Google key rotation: live keys now, or an archive, or a browser key bound once; (3) show the signer's email on the verify page or only the subject hash; (4) which S4 item first.
 
 ### Log (newest first)
-- 2026-12-08T01:42Z Told the conductor (key 87aa6d7, area e5ee9ed, a03bf66). Licence asked of cl-2.licence-to-operate gen 6; gen 4 archived. Security reviews go to cl-2.security gen 6 (session_01Kw9UwAxTPfm9zdk9cjZGNj); gen 5, named in my brief, is archived.
-- 2026-12-08T01:35Z Area set up (agent.json, now.md, role.md, restart.md, setup.json, plan.md; index entry; label mapped in tools/after-compact.sh). Read: brief, PoC 1 and 2 code (Site__Platform__AWS bc38c9b), cl-2.aws.dev now.md, cl-2.aws.iam now.md.
+- 2026-12-08T01:25Z Conductor checked key and area by clone: good signatures. Its fix taken: my first stamps (01:33 to 01:42) ran ahead of date -u; corrected to 01:23 and 01:24. Shared code to start from: Site__Platform__AWS site/poc/lib/.
+- 2026-12-08T01:24Z Told the conductor (key 87aa6d7, area e5ee9ed, a03bf66). Licence asked of cl-2.licence-to-operate gen 6; gen 4 archived. Security reviews go to cl-2.security gen 6 (session_01Kw9UwAxTPfm9zdk9cjZGNj); gen 5, named in my brief, is archived.
+- 2026-12-08T01:23Z Area set up (agent.json, now.md, role.md, restart.md, setup.json, plan.md; index entry; label mapped in tools/after-compact.sh). Read: brief, PoC 1 and 2 code (Site__Platform__AWS bc38c9b), cl-2.aws.dev now.md, cl-2.aws.iam now.md.
 - 2026-12-08T01:23Z Key made and committed alone (87aa6d7 after rebase; first made as e708b47, never pushed).
