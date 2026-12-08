@@ -39,3 +39,18 @@ test('keeps only grants for this request and key, saves them mode 600, never pri
   assert.match((await run()).o, /3 entries, 0 new/);
   srv.close();
 });
+test('caps: a too-large entry is skipped; a second grant for the request is reported, not saved', async () => {
+  const want = 'c'.repeat(64), key = 'sha256:' + 'd'.repeat(16);
+  const g = n => ({ schema: 'licence-to-execute/grant/0.1', request_sha256: want, to_key_fingerprint: key, payload: 'P' + n });
+  const files = { a1: g(1), a2: g(2), big: { ...g(3), payload: 'x'.repeat(300 * 1024) } };
+  const srv = createServer((q, s) => { let b = ''; q.on('data', x => b += x); q.on('end', () => { s.writeHead(200, { 'content-type': 'application/json' });
+    if (q.url.includes('/list/')) s.end(JSON.stringify({ entries: Object.keys(files).map(id => ({ file_id: id, inbox: 'in' })), truncated: false }));
+    else s.end(JSON.stringify({ files: JSON.parse(b).file_ids.map(id => ({ file_id: id, content: Buffer.from(JSON.stringify(files[id])).toString('base64') })) })); }); });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  const d = mkdtempSync(join(tmpdir(), 'lane-')); const lf = join(d, 'lane.json'), out = join(d, 'out');
+  writeFileSync(lf, JSON.stringify({ endpoint: `http://127.0.0.1:${srv.address().port}`, vault_id: 'abcdefgh', enum_key: 'k' }));
+  const r = await new Promise(res => { const c = spawn(process.execPath, [tool, '--lane', lf, '--request-sha256', want, '--to-key', key, '--out', out], { env: { PATH: process.env.PATH, LTE_TEST_LANE: '1' } }); let o = ''; c.stdout.on('data', x => o += x); c.on('close', s => res({ s, o })); });
+  srv.close();
+  assert.equal(r.s, 0); assert.match(r.o, /a1: grant for this request, saved/); assert.match(r.o, /a2: another grant for this request: reported, not saved/); assert.match(r.o, /big: skipped \(too large\)/);
+  assert.deepEqual(readdirSync(out).filter(f => f.startsWith('grant-')), ['grant-a1.json']);
+});

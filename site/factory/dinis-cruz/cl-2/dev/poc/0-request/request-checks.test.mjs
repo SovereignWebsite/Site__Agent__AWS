@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { checkRequest, sha256Hex, RAW, c5k, c7a } from './request-checks.mjs';
+import { checkRequest, sha256Hex, RAW, c5k, c7a, checkFormat } from './request-checks.mjs';
 
 // Dummy values only: no real session, key, token or account.
 const NOW = Date.parse('2026-12-07T15:05:00Z');
@@ -121,3 +121,14 @@ test('C5k fails without agent_key when strict (grant page)', () => assert.equal(
 test('C5k passes when the request points at the file and commit the licence names', () => assert.equal(c5k({ agent_key: AK }, {}, KR, { strict: true }).level, 'pass'));
 test('C5k fails when the request points at another commit or file', () => { assert.equal(c5k({ agent_key: AK }, {}, { key: KR.key.replace('b'.repeat(40), 'c'.repeat(40)) }).ok, false); assert.equal(c5k({ agent_key: { ...AK, file: 'site/keys/other.json' } }, {}, KR).ok, false); });
 test('C7a: known label passes, unknown fails', () => { assert.equal(c7a(KR).ok, true); assert.equal(c7a({ aws: { account_label: 'account-b' } }).ok, false); });
+
+// cl-2.security gen 7, Q1: the vault lane is part of the hashed request; only endpoint and vault id, only the sgraph service.
+test('F: a lane must be { endpoint: https://dev.send.sgraph.ai, vault_id } and nothing more', () => {
+  const ok = l => checkFormat(JSON.stringify({ ...base(), lane: l }))[0].ok;
+  assert.equal(ok({ endpoint: 'https://dev.send.sgraph.ai', vault_id: 'abcd1234' }), true);
+  assert.equal(ok({ endpoint: 'https://evil.example', vault_id: 'abcd1234' }), false);
+  assert.equal(ok({ endpoint: 'https://dev.send.sgraph.ai', vault_id: 'ABC' }), false);
+  assert.equal(ok({ endpoint: 'https://dev.send.sgraph.ai', vault_id: 'abcd1234', append_token: 'x' }), false, 'the token must stay outside the request');
+  assert.equal(ok([]), false);
+  assert.equal(checkFormat(JSON.stringify(base()))[0].ok, true, 'no lane is still fine');
+});

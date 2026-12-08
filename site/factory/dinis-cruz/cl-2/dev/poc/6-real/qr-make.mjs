@@ -13,6 +13,9 @@ if (!repo || !/^[0-9a-f]{40}$/.test(commit || '') || !path || !arg('lane') || !o
 const l = JSON.parse(readFileSync(arg('lane'), 'utf8'));
 const lane = { endpoint: l.endpoint, vault_id: l.vault_id, append_token: l.append_token };   // only these three leave
 const h = createHash('sha256').update(readFileSync(path)).digest('hex');
+// The request must name this same lane (cl-2.security gen 7, Q1); the page refuses a QR whose lane differs.
+const req = JSON.parse(readFileSync(path, 'utf8'));
+if (!req.lane || req.lane.endpoint !== lane.endpoint || req.lane.vault_id !== lane.vault_id) { process.stderr.write('qr-make: refused: the request does not name this lane\n'); process.exit(2); }
 const text = 'sws-lte:' + Buffer.from(JSON.stringify({ v: 1, repo, commit, path, h, lane })).toString('base64url');
 const qr = qrcode(0, 'M'); qr.addData(text, 'Byte'); qr.make();
 writeFileSync(out, Buffer.from(qr.createDataURL(6, 16).split(',')[1], 'base64'));
