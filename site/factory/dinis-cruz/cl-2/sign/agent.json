@@ -13,7 +13,7 @@
       "file": "site/keys/cl-2.aws.sign.json",
       "fingerprint": "see the key file (encryption)",
       "signing_fingerprint": "sha256:daadb496836a42a2",
-      "commit": "e708b47"
+      "commit": "87aa6d7"
     },
     "other_repositories": "none yet (Site__Platform__AWS read by clone; a push there waits on Dinis's yes in this session)"
   },

@@ -20,7 +20,7 @@
   {"repo": "SovereignWebsite/Site__Agent__Conductor", "branch": "dev", "role": "my brief; cl-2.gcp's clients.json", "access": "read", "push_needed": false, "checked": "clone 6c7887c, 2026-12-08T01:21Z"},
   {"repo": "SovereignWebsite/AgileCell__Platform__AWS", "branch": "dev", "role": "the cell's repository (keeper: conductor)", "access": "read", "push_needed": false, "checked": "not yet read"}
  ],
- "key": {"file": "site/keys/cl-2.aws.sign.json", "commit": "e708b47", "signing_fingerprint": "sha256:daadb496836a42a2"},
+ "key": {"file": "site/keys/cl-2.aws.sign.json", "commit": "87aa6d7", "signing_fingerprint": "sha256:daadb496836a42a2"},
  "title": "🟣 ▶️ ✍️ cl-2.aws.sign@dinis (gen 1)",
  "wake": "none",
  "budget": {"owner": "Dinis Cruz", "paid_tools": "none", "cost_line": "now.md"},
