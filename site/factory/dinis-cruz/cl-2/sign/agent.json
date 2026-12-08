@@ -19,7 +19,7 @@
   },
   "state": "setting up: key and area committed; plan written; waiting on my Licence to Operate and on Dinis's word on the plan",
   "waiting_on": [
-    {"what": "Licence to Operate", "who": "cl-2.licence-to-operate gen 4 (session_01Kw9UwETvGxf4sAJuCGcsNM)", "since": "2026-12-08T01:35Z"},
+    {"what": "Licence to Operate", "who": "cl-2.licence-to-operate gen 6 (session_01Kw9UwBmuRh4HCUPBYeSx88)", "since": "2026-12-08T01:35Z"},
     {"what": "the plan (plan.md) and its questions; a yes before my first push to Site__Platform__AWS", "who": "Dinis, in this session", "since": "2026-12-08T01:35Z"}
   ],
   "limits": "no AWS call on a real account, no spend, no Google Cloud change, without Dinis's yes on the exact call; no new repository, session, outreach or broadcast; no publishing beyond the platform site and this area without his yes",
