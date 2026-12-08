@@ -9,6 +9,7 @@ Gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun), licensed (Site__Agent__Licence-to-Oper
 5. Settled with security: two clients, opposite rules; the nonce is never an AWS authorisation; C6 previous key from the parent commit, recursive, fail closed; key bound to licence by place.
 5b. Open: live check that deployed roles match the templates (aud and exact sub), now that the consent screen is External; needs Dinis's yes on the exact read calls.
 5c. For gen 3: re-read PoC 5 code (2f60765, a215153); PoC 7 revoke design open (above).
+5d. AgileCell__Platform__AWS exists (seed e28ca77): read by clone only; record in setup.json working_repositories.
 6. Naming: "infra" for site and IaC work (role.md). Hand-back to cl-8.aws.iam: unchanged (bottom).
 
 ## Generation 2
@@ -25,6 +26,7 @@ Cost: 22.17 USD, 411701 tokens of context (get_session, 23:27 UTC; past the 380k
 4. Items 3, 4, 4b of gen 1's hand-over stand (environment least access; AgileCell__Platform__AWS; short-lived AWS credentials in the brief).
 
 ### Log (gen 2, newest first)
+- 2026-12-08T00:32Z AgileCell__Platform__AWS now exists (b.factory at Dinis's word, ~00:27 UTC 8 Dec; seed e28ca77; conductor gen 3 keeps its board). Read by clone only; gen 3 to note it in setup.json. Gen 3 still awaits Dinis's yes.
 - 2026-12-08T00:19Z cl-2.security gen 5 (Site__Agent__Security 21074ff, via dev): session names PASS; revoke conditions V1 to V3, which I accept: V1 corrects my "trusted like the others": the revoke role must NOT trust the grant (platform) client, since a grant ID token is a bearer for its life; own client or a condition a grant token cannot meet. V2 read-role permissions boundary first, shown on the twin refusing an inline Allow. V3 read back and compare, fixed Deny only; no DeleteRolePolicy. PoC 5: R1 real trust pins aud and the granter's sub; R2 RoleArn account from page config. Design in Site__Platform__AWS 99a9076. Dev gen 2 builds these.
 - 2026-12-08T00:13Z Dev: PoC 5 twin built (Site__Platform__AWS 2f60765; Site__Agent__AWS a215153): passed in principle as described; gen 3 to re-read the code. Session name to become <agent>.<8 hex of request_id> (fits the pattern; per-grant aws:userid). PoC 7 revoke: separate revoke role (trusted like the others, never in a grant allowlist, Put/DeleteRolePolicy on read roles only); read roles need a permissions boundary the revoke role cannot change; one fixed-name Deny; aws:TokenIssueTime deny as v1 fallback. Sent to dev and cl-2.security gen 4.
 - 2026-12-07T23:51Z cl-2.gcp: the Google consent screen is now External and in production (Dinis), so any Google account gets tokens for the platform client. Checked for Dinis, Site__Platform__AWS b2d41f2: all 20 Google trust statements in site/apply/foundation.json and both in site/cloudformation/bootstrap.yaml use StringEquals on aud AND sub; no StringLike, wildcards or aud-only trust; Site__Platform__AWS__Roles f75c439 has none; the signing client only in config.js. Caveat sent: templates, not deployed roles; a live check needs Dinis's yes on the exact read calls.
