@@ -44,6 +44,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 03:14Z QR delivery built and tested headless on the twin: grant page QR intake and lane append (Site__Platform__AWS c24ac43); qr-make.mjs (34e79f5). Sent to cl-2.security gen 7. Still to do: my real vault and lane (waiting on b.maestro for the configure API), a drain tool, then the first real run.
 
+03:16Z S3 role: IAM PASS (cl-2.aws.iam gen 2) and security PASS (cl-2.security gen 7, Site__Agent__Security 866e1c4). Allowlist split: real accounts only the S3 role; Lambda role twin-only; test ties real roles to the template (Site__Platform__AWS 695f304, Site__Agent__AWS 7249176). lane-drain.mjs built (ed16db3). Blocked only on: the lane configure API (b.maestro routed to cl-1.crm.vault-app and cl-4.crm.keeper, 03:10Z), security's review of the QR flow, and Dinis's steps (apply v2.3a then v2.3b; save the label; yes on the exact calls).
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 7 (session_01Kw9UwDJgNCsua2FS3GVFy8; gen 6 archived 02:50Z); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
