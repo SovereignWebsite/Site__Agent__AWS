@@ -82,17 +82,17 @@
   "cost_line": "now.md"
  },
  "recycle": {
-  "mark": 380000,
+  "mark": 700000,
   "handover_file": "now.md (HAND-OVER at the top) and restart.md",
   "successor_started_by": "cl-2.aws.conductor@dinis",
-  "rule": "Site__Agent__Maestro CLAUDE.md ce8cae0 (Dinis, 7 Dec 2026 ~15:16 UTC): recycle at 380k"
+  "rule": "Site__Agent__Maestro CLAUDE.md ce8cae0 (Dinis, 7 Dec 2026 ~15:16 UTC): recycle at 380k; held for this agent by Dinis, 8 Dec 2026 ~01:20 UTC (via cl-2.aws.conductor gen 3): carry on, tell the conductor at 700k"
  },
  "licence": {
   "file": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/1182fd4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen2/licence.json",
   "commit": "1182fd4",
   "copy": "licence/licence.json"
  },
- "updated_at": "2026-12-07T15:27Z",
+ "updated_at": "2026-12-08T01:21Z",
  "credentials_used": {
   "used": [
    "GitHub (session)"
