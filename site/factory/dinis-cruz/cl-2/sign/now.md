@@ -15,6 +15,7 @@ People: conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); licence: cl-2.licenc
 2. Questions to Dinis (plan.md section 6), asked 01:23Z in this session: (1) yes to push S1 to S3 to Site__Platform__AWS dev under site/poc/sign/; (2) Google key rotation: live keys now, or an archive, or a browser key bound once; (3) show the signer's email on the verify page or only the subject hash; (4) which S4 item first.
 
 ### Log (newest first)
+- 2026-12-08T01:37Z Issuer gen 7 (session_01Kw9UwCR3poaRaKQxFAKh4L) confirms: JML, accountant, security pass; ABP met but R1. Issues once Dinis confirms my lane here and ABP re-checks.
 - 2026-12-08T01:33Z Hook now paths and public fingerprints only (cl-2.aws.dev 4ccbcc1; checked); ABP asked to re-check. Left: R1 (Dinis).
 - 2026-12-08T01:28Z JML PASS on re-check by gen 6 (Site__Agent__JML a63327f). ABP condition on the hook (prints restart.md and now.md text; Site__Agent__ABP 4b2fc08) relayed to cl-2.aws.dev. Left: R1 (Dinis), ABP hook (dev).
 - 2026-12-08T01:27Z Security PASS after follow-up (Site__Agent__Security 1dd9751). Issuer gen 6 recycling; gen 7 takes my round. JML told J2 met. Left: R1 (Dinis).
