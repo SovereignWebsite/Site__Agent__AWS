@@ -47,6 +47,11 @@
               "agent": "cl-2.aws.dev@dinis",
               "role": "dev",
               "agent_json": "/factory/dinis-cruz/cl-2/dev/agent.json"
+            },
+            {
+              "agent": "cl-2.aws.sign@dinis",
+              "role": "sign",
+              "agent_json": "/factory/dinis-cruz/cl-2/sign/agent.json"
             }
           ]
         }

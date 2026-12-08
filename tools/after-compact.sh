@@ -17,6 +17,7 @@ AREA=""
 case "$LABEL" in
   cl-2-aws-dev-sovereignwebsite) AREA=site/factory/dinis-cruz/cl-2/dev ;;
   cl-2-aws-iam-sovereignwebsite) AREA=site/factory/dinis-cruz/cl-2/iam ;;
+  cl-2-aws-sign-sovereignwebsite) AREA=site/factory/dinis-cruz/cl-2/sign ;;
   cl-8-aws-iam-sovereignwebsite) AREA=site/factory/dinis-cruz/cl-8/iam ;;
   cl-8-aws-lambda-sovereignwebsite) AREA=site/factory/dinis-cruz/cl-8/lambda ;;
   cl-8-aws-security-sovereignwebsite) AREA=site/factory/dinis-cruz/cl-8/security ;;
