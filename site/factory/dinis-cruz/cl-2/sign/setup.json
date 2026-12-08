@@ -30,7 +30,7 @@
    "role": "the platform site; PoC pages and tests live here (a push deploys the live site)",
    "access": "read",
    "push_needed": true,
-   "checked": "clone bc38c9b, 2026-12-08T01:25Z; push attach only after Dinis's yes in this session"
+   "checked": "clone bc38c9b, 2026-12-08 about 01:22Z (before my area commit at 01:23:49; corrected from 01:25Z)"
   },
   {
    "repo": "SovereignWebsite/Site__Agent__Conductor",
@@ -61,7 +61,8 @@
   "owner": "Dinis Cruz",
   "paid_tools": "none",
   "cost_line": "now.md",
-  "model": "as configured and served for this session: read it from get_session (not written in the repository)"
+  "model": "as configured and served: read from get_session; not named in pushed files",
+  "quote_rule": "quote (what, how much, who pays) to Dinis in this session before any paid run or resource (an AWS resource such as an S3 inbox, Lambda or KMS key counts); his yes first"
  },
  "recycle": {
   "mark": "none while working (Dinis, 8 Dec ~01:20 UTC: hold off the compaction); tell the conductor at 700k",
@@ -70,7 +71,8 @@
  },
  "credentials_used": {
   "used": [
-   "GitHub (session)"
+   "GitHub (session)",
+   "my own session signing key (site/keys/cl-2.aws.sign.json; private half in ~/.sw-secret, never read or printed by me)"
   ],
   "not_used": "this environment's AWS and Google credentials, and the Gmail, Drive and media connectors attached to this session: never used; no AWS or Google API call made"
  },
