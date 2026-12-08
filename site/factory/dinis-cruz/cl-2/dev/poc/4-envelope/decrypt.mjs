@@ -73,7 +73,9 @@ if (label !== 'twin') {
 // for now"); without it, behind a proxy, its AWS calls fail closed.
 const cmdEnv = { ...awsEnv };
 if (process.env.LTE_STS_VIA_PROXY === '1') { for (const k of ['HTTPS_PROXY', 'https_proxy', 'NO_PROXY', 'no_proxy', 'NODE_EXTRA_CA_CERTS']) if (process.env[k]) cmdEnv[k] = process.env[k]; cmdEnv.NODE_USE_ENV_PROXY = '1'; }
-for (const k of ['LAMBDA_ENDPOINT', 'LTE_TEST_LAMBDA']) if (process.env[k]) cmdEnv[k] = process.env[k];
+// Test endpoints only for the twin: on a real account a loopback endpoint would get the session token in clear
+// (cl-2.security gen 6, Site__Agent__Security b00a452).
+if (label === 'twin') for (const k of ['LAMBDA_ENDPOINT', 'LTE_TEST_LAMBDA']) if (process.env[k]) cmdEnv[k] = process.env[k];
 const r = spawnSync(cmd[0], cmd.slice(1), { stdio: ['ignore', 'inherit', 'inherit'], env: cmdEnv });
 for (const k of Object.keys(c)) c[k] = null;
 process.exit(r.status ?? 1);
