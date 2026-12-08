@@ -4,6 +4,8 @@ Cost: 48.71 USD (get_session, 00:25 UTC); paid tools: none.
 
 ## HAND-OVER (2026-12-08T00:26Z, gen 1 still running; context 149k after Dinis's manual compact; mark 700k)
 
+Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k before, about 149k after by get_session at 00:25Z). Reloaded at 00:25Z at his word: restart.md, now.md, role.md, setup.json and the licence copy (da15c81, copy 2339ac5: gen 1, agent_key 0f85739, signing sha256:452a210c477fdd7d). The repository has no SessionStart compact hook; cl-2.aws.conductor gen 3 asked me to copy Site__Agent__Maestro's (.claude/settings.json, tools/after-compact.sh): outside my area and a hook that runs at every compaction, so asked Dinis first.
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 5 (session_01Kw9UwEkm3a1YbKrtBdJEGv); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
