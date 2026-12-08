@@ -20,6 +20,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 01:31Z At Dinis's word (~01:24 UTC): explorer viewers for every request, code steps in order with source links, filters, page files folded, lanes, hover linking, wider; a non-granter auto sign-in reopens Google's chooser (Site__Platform__AWS 564887a). Compact hook: no secret folder read (e2bf016). New request for Dinis's real run.
 
+01:35Z Hook: paths and public fingerprints only, active key by its own session field (4ccbcc1; issuer 6909906, ABP 4b2fc08, security 5a411ea). design.b round 1 (Site__Agent__Design add4bff): all nine fixed, share card from ?example&card (Site__Platform__AWS 63a9bec).
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 6 (session_01Kw9UwAxTPfm9zdk9cjZGNj); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
