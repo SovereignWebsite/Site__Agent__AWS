@@ -36,6 +36,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 02:53Z cl-2.aws.iam gen 2 on v2.3: conditions, all taken (Site__Platform__AWS 3a41021): ListFunctions only (GetFunctionConfiguration returns env vars; ListFunctions' response schema also carries Environment.Variables per the Lambda API reference); two drafts v2.3a (change role right) then v2.3b (role) for IAM propagation; no boundary until a revoke role. Review sent to cl-2.security gen 7. Open question to Dinis: do any of his Lambda functions keep secrets in environment variables?
 
+03:04Z Dinis Cruz, in this session (~03:00 UTC), choosing PoC 6's first task: "List S3 bucket names". cl-2.security gen 7 had set T1 (Lambda returns env vars; Site__Agent__Security 971be8e); cl-2.aws.iam gen 2 suggested S3 or GetCallerIdentity. Done: role sws-aws-platform-read-s3-list with s3:ListAllMyBuckets only in v2.3a/v2.3b drafts and the allowlist (Site__Platform__AWS 4c18827); poc/6-real/s3-list.mjs (7ea218d). Re-review asked of both.
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 7 (session_01Kw9UwDJgNCsua2FS3GVFy8; gen 6 archived 02:50Z); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
