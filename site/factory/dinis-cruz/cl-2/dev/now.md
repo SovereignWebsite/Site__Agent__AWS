@@ -30,6 +30,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 02:47Z PoC 6 built, no real AWS call yet: grant page real path (Site__Platform__AWS f866b24: account from the device's sealed list, R2; only sts.amazonaws.com added, R1; headless with a stand-in STS: PASS, nothing leaked); container side (9d8d1c7: poc/6-real/lambda-list.mjs, proxy opt-in for the task's child; 93 tests pass here, 9d8d1c7's message says 95 in error). Sent to cl-2.security gen 6. Waiting on Dinis: role in his account, saved label on his device, account id for ~/.lte/accounts.json, and his yes on the exact calls.
 
+02:49Z cl-2.security gen 6: PoC 6 real mode PASS for the first real run (Site__Agent__Security b00a452); risks accepted recorded (d101a95). Its guidance: test endpoints only for the twin (done, d632eca); function list out of commits unless Dinis asks; after the run record the GetCallerIdentity ARN with the account masked and that nothing else used the credentials.
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 6 (session_01Kw9UwAxTPfm9zdk9cjZGNj); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
