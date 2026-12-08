@@ -24,6 +24,8 @@ Compaction: Dinis ran a manual /compact at about 00:20 UTC (context about 645k b
 
 01:42Z design.b rounds 2 and 3 (Site__Agent__Design, docs/reviews/aws/2026-12-08-grant-round-2.md and -3.md): share card ready to post, axe 0, 390 clean; text sizes and keyboard scroll finished in 6257613, aa85eaf, 53f3418, debc9e0. Hook header comment fixed (322f440; ABP 3d38875 met).
 
+02:24Z PoC 5 RESULT with Dinis: real Google sign-in as e1badfe9 (auto sign-in, chooser after the other account), grant on the twin, envelope pasted here and opened in the container (request 20261208T0218.json, hash 08a4eb26; identity matched; child saw the three credentials in eu-west-2, GH_TOKEN absent); envelope file deleted. His feedback fixed in Site__Platform__AWS (decision card first, 'blocked, as intended', twin tags, re-sign-in on return, arrow keys). Next at his word: a real account (PoC 6).
+
 State in one line: PoC 0 to 5 built, reviewed and passed (twin); every review condition met; the next step (PoC 6, real AWS) waits on Dinis.
 
 - People: conductor cl-2.aws.conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); reviewers cl-2.aws.iam gen 2 (session_01Kw9UwDzQokPAU3zCer7Eun) and cl-2.security gen 6 (session_01Kw9UwAxTPfm9zdk9cjZGNj); design ideas from design.b (session_01Kw9UwDmfLmMC1vktxw9rF1); Google clients: cl-2.gcp gen 1 (session_01Kw9UwCLUk3L7UeHnsoMbY8). A successor needs its own Licence to Operate (cl-2.licence-to-operate gen 4, session_01Kw9UwETvGxf4sAJuCGcsNM).
