@@ -16,7 +16,7 @@ const base = () => ({
   key_signing_fingerprint: FP, task: 'List the Lambda functions, names and runtimes only',
   aws: { account_label: 'twin', role: 'sws-aws-platform-read-lambda', region: 'eu-west-2',
     session_policy: { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: ['lambda:ListFunctions'], Resource: '*' }] },
-    duration_seconds: 900, role_session_name: 'cl-2.aws.example' },
+    duration_seconds: 900, role_session_name: 'cl-2.aws.example.abababab' },
   request_id: 'ab'.repeat(16), created_at: '2026-12-07T15:00:00Z', expires_at: '2026-12-07T15:15:00Z',
 });
 const licence = () => ({ agent: AGENT, session: SESSION, generation: 1, state: 'issued', result: 'licensed' });
@@ -53,7 +53,8 @@ const bad = {
   'C2 expired': [{ now: Date.parse('2026-12-07T15:16:00Z') }, 'C2'],
   'C2 too long': [{ req: r => r.expires_at = '2026-12-07T15:30:00Z' }, 'C2'],
   'C2 from the future': [{ now: Date.parse('2026-12-07T14:50:00Z') }, 'C2'],
-  'F session name not the agent': [{ req: r => r.aws.role_session_name = 'cl-2.aws.other' }, 'F'],
+  'F session name not the agent': [{ req: r => r.aws.role_session_name = 'cl-2.aws.other.abababab' }, 'F'],
+  'F session name not unique to the request': [{ req: r => r.aws.role_session_name = 'cl-2.aws.example' }, 'F'],
   'C3 licence on another host': [{ req: r => r.licence = 'https://example.invalid/licence.json' }, 'C3'],
   'C3 licence at a branch': [{ req: r => r.licence = r.licence.replace('a'.repeat(40), 'dev') }, 'C3'],
   'C3 licence in another repository': [{ req: r => r.licence = r.licence.replace('Site__Agent__Licence-to-Operate', 'Some__Repo') }, 'C3'],

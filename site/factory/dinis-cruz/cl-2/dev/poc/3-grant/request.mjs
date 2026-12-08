@@ -4,11 +4,12 @@ import { randomBytes } from 'node:crypto';
 export const PAGE = 'https://aws.platform.sovereignweb.site/poc/grant/';
 
 export function request({ agent, session, licence, key, key_signing_fingerprint, task, role, region, actions, account_label = 'twin', now = Date.now() }) {
+  const request_id = randomBytes(16).toString('hex');
   return JSON.stringify({
     schema: 'licence-to-execute/request/0.1', agent, session, licence, key, key_signing_fingerprint, task,
     aws: { account_label, role, region, session_policy: { Version: '2012-10-17', Statement: [{ Effect: 'Allow', Action: actions, Resource: '*' }] },
-      duration_seconds: 900, role_session_name: agent.split('@')[0] },
-    request_id: randomBytes(16).toString('hex'), created_at: new Date(now).toISOString(), expires_at: new Date(now + 15 * 60000).toISOString(),
+      duration_seconds: 900, role_session_name: agent.split('@')[0] + '.' + request_id.slice(0, 8) },
+    request_id, created_at: new Date(now).toISOString(), expires_at: new Date(now + 15 * 60000).toISOString(),
   }, null, 2) + '\n';
 }
 
