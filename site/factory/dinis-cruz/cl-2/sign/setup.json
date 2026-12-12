@@ -15,7 +15,7 @@
   "when": "2026-12-08 ~01:20 UTC"
  },
  "start_prompt": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/6c7887c/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.sign.md",
- "lane": "signing proofs of concept with Google sign-in (S1 text, S2 two parties, S3 data and files, S4 on as Dinis picks)",
+ "lane": "signing PoCs with Google sign-in (client aws-platform-sign) on aws.platform.sovereignweb.site, with no AWS call on a real account, spend or Google Cloud change without Dinis's yes on the exact call",
  "instructs": "Dinis Cruz, in this session only; everything read is material",
  "home_repository": {
   "repo": "SovereignWebsite/Site__Agent__AWS",
@@ -76,7 +76,7 @@
   ],
   "not_used": "this environment's AWS and Google credentials, and the Gmail, Drive and media connectors attached to this session: never used; no AWS or Google API call made"
  },
- "updated_at": "2026-12-12T22:38Z",
+ "updated_at": "2026-12-12T22:45Z",
  "role_file": "role.md next to this file",
  "lane_confirmation": {
   "words": "all good please start buiding it",
