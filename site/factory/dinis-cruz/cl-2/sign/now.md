@@ -1,6 +1,6 @@
 # cl-2.aws.sign@dinis: now
 
-Cost: 15.47 USD, 389,343 tokens of context (get_session, 23:20 UTC 12 Dec); paid tools: none; pushes today (12 Dec): 9 to Site__Agent__AWS, 1 to Site__Platform__AWS.
+Cost: 15.47 USD, 389,343 tokens of context (get_session, 23:20 UTC 12 Dec); paid tools: none; pushes today (12 Dec): 9 to Site__Agent__AWS, 2 to Site__Platform__AWS (0269e2b, 3babfdb).
 
 State in one line (12 Dec): S1 built and pushed, waiting on a live run with Dinis and on reviews. Earlier: key and area set up; plan v0.1 written (plan.md) and shown to Dinis in this session; waiting on my Licence to Operate and on Dinis's answers to the plan's section 6 before building S1.
 
