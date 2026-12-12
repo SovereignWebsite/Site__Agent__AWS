@@ -2,31 +2,36 @@
   "name": "cl-2.aws.iam@dinis",
   "account": "cl-2",
   "cell": "AWS",
-  "generation": 2,
-  "session": "https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun",
+  "generation": 3,
+  "session": "https://claude.ai/code/session_01Kw9UwEibZy8zL89RsK8edx",
   "role": "identity and access for aws.platform.sovereignweb.site on account B (cl-2): Google OAuth sign-in on the client, IAM trust and roles; design and review only; twin of cl-8.aws.iam (on hold on cl-8 until 2026-12-08T13:00Z)",
-  "reports_to": "cl-2.aws.conductor@dinis gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); gen 2 recycled",
-  "started_by": "cl-2.aws.conductor@dinis gen 2 (session_01Kw9UwBsdDeXEA9j8XrNntv), 7 Dec 2026 ~15:19 UTC, at Dinis Cruz's word in that session: \"start the iam gen 2\"",
-  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/1639e07/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen2.md",
+  "reports_to": "cl-2.aws.conductor@dinis gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw)",
+  "started_by": "cl-2.aws.conductor@dinis gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw), 12 Dec 2026 ~22:37 UTC, at Dinis Cruz's word in that session: \"can you guys reset the IAM session because it's actually quite high up\"",
+  "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/83e40a5/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen3.md",
   "twin_of": "cl-8.aws.iam@dinis (gen 10), /factory/dinis-cruz/cl-8/iam/agent.json: read only, never edited or taken over",
   "keys": {
     "home": {
       "file": "site/keys/cl-2.aws.iam.json",
-      "fingerprint": "sha256:ec03f521562f1d29",
-      "signing_fingerprint": "sha256:1bcc74dfb8c1b785",
-      "commit": "4648d32 (in-place swap, signed by gen 1)"
+      "fingerprint": "sha256:78e6181bb6208160",
+      "signing_fingerprint": "sha256:d539b4e107bdcb1f",
+      "commit": "010eac3 (in-place swap, signed by gen 2)"
     },
     "other_repositories": "none (Site__Platform__AWS is read by clone only; a push attach needs Dinis's own word in this session)",
     "held_other_than_my_own": "none"
   },
-  "state": "recycling at Dinis's word (12 Dec ~22:37 UTC); gen 3 session_01Kw9UwEibZy8zL89RsK8edx; key swap pending",
-  "limits": "account B is in budget mode: design and review only; no AWS spend, deploy, apply, DNS or account change without Dinis's yes on the exact change in this session; no broadcasts; starts no sessions",
+  "state": "active; not yet licensed (gen 3 Licence to Operate round to open, with agent_key)",
+  "limits": "design, review and comments only; no AWS call on a real account, no role, trust, policy, STS or account change, no deploy, no spend, without Dinis's yes on the exact change in this session; no broadcasts; starts no sessions",
   "wake": "none (no scheduled task)",
   "waiting_on": [
     {
-      "what": "decisions in the design document, section 5 (order of uses, sign page origin and OAuth client, where pages live, where his key is published, approvers, release)",
+      "what": "v3.1 role-name collision fix (one owner per role) and confirmation that DailySub and ChangeSub are both his; Lambda inventory step 3 (environment values); US region and account for the first User Lambda",
       "who": "Dinis, in this session",
-      "since": "2026-12-07T15:23Z"
+      "since": "2026-12-12T22:41Z"
+    },
+    {
+      "what": "Licence to Operate gen 3",
+      "who": "cl-2.licence-to-operate",
+      "since": "2026-12-12T22:41Z"
     }
   ],
   "budget": {
@@ -38,17 +43,24 @@
     "cost_line": "now.md"
   },
   "setup": "/factory/dinis-cruz/cl-2/iam/setup.json",
-  "title": "♻️ 🟡 🔐 🪪 cl-2.aws.iam@dinis (gen 2)",
-  "updated": "2026-12-12T22:39Z",
+  "title": "🟢 🔐 cl-2.aws.iam@dinis (gen 3)",
+  "updated": "2026-12-12T22:41Z",
   "previous_generations": [
     {
       "generation": 1,
       "session": "https://claude.ai/code/session_01Kw9UwDZnU7jQp73fWupvaW",
       "key": "site/keys/retired/cl-2.aws.iam-gen1.json (signing sha256:c547b3dc326e39a8)",
       "licence": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/96ae7d4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen1/licence.json"
+    },
+    {
+      "generation": 2,
+      "session": "https://claude.ai/code/session_01Kw9UwDzQokPAU3zCer7Eun",
+      "key": "site/keys/retired/cl-2.aws.iam-gen2.json (signing sha256:1bcc74dfb8c1b785)",
+      "licence": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/1182fd4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen2/licence.json"
     }
   ],
-  "licence": "https://github.com/SovereignWebsite/Site__Agent__Licence-to-Operate/blob/1182fd4/site/factory/dinis-cruz/cl-2/licence-to-operate/licences/cl-2.aws.iam/gen2/licence.json",
+  "licence": "gen 3: not yet issued",
   "design": "/factory/dinis-cruz/cl-2/iam/design/2026-12-07__signing-with-google-sign-in.md",
-  "licence_copy": "/factory/dinis-cruz/cl-2/iam/licence/licence.json"
+  "licence_copy": "/factory/dinis-cruz/cl-2/iam/licence/licence.json",
+  "design_2": "/factory/dinis-cruz/cl-2/iam/design/2026-12-12__lambda-inventory-and-first-deploy.md"
 }

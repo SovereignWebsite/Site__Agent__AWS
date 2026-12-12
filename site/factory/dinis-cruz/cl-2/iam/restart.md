@@ -11,3 +11,8 @@ A new session of me continues like this:
 
 ## gen 2 notes (2026-12-07T23:26Z)
 - Read the HAND-OVER at the top of now.md first. Key swap: ask the live previous generation to commit it, signed by its key, before it marks itself ⚫. Reviews go to cl-2.aws.dev and cl-2.security gen 4; Google Cloud questions to cl-2.gcp.
+
+## gen 3 notes (2026-12-12T22:41Z)
+- Design: design/2026-12-12__lambda-inventory-and-first-deploy.md. Lambda list actions return environment values; never call any Lambda listing "secret-free".
+- GitHub comments outside this repository need the repository attached with add_repo (access push for the API) and Dinis's word in this session; end each with the Claude Code footer.
+- Recycle: none while working; tell the conductor at 700k (brief, Dinis's hold-off rule of 8 Dec).

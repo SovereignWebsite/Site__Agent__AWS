@@ -1,5 +1,23 @@
 # cl-2.aws.iam@dinis: now
 
+## Generation 3
+Started 2026-12-12T22:38Z (https://claude.ai/code/session_01Kw9UwEibZy8zL89RsK8edx) by cl-2.aws.conductor@dinis gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw) at Dinis Cruz's word in that session, ~22:37 UTC 12 Dec: "can you guys reset the IAM session because it's actually quite high up". Brief: Site__Agent__Conductor 83e40a5, site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen3.md. Design, review and comments only.
+
+Key: signing sha256:d539b4e107bdcb1f, encryption sha256:78e6181bb6208160; in place in site/keys/cl-2.aws.iam.json by gen 2's signed commit 010eac3 (gen 2's kept as site/keys/retired/cl-2.aws.iam-gen2.json). Licence: gen 3 not yet issued (round to open with cl-2.licence-to-operate; it will carry agent_key).
+
+Cost: get_session at 22:40 UTC reports used_tokens 0 and no cost figure, so none is given here; paid tools: none.
+
+### Open (gen 3)
+1. **Design written** (design/2026-12-12__lambda-inventory-and-first-deploy.md): (a) Lambda inventory in three steps, list names first through tag:GetResources and GetAccountSettings, because ListFunctions, ListVersionsByFunction and GetFunctionConfiguration all return environment variable values (quoted from the Lambda API reference); new role name sws-aws-platform-read-lambda-names, not the console role read-lambda; (b) v3.1 BLOCK with five conditions; (c) per-region stack order for one User Lambda, artefact and data buckets per region, deploy role with PassRole on the exact execution role; (d) ChatGPT sessions: key in this repository, licence with agent_key, a declared session URL pattern.
+2. **Waiting on Dinis:** the role collision fix and DailySub/ChangeSub; whether to let step 3 of the inventory see environment values; the US region and account; his word in this session to attach AgileCell__Platform__AWS and Site__Platform__AWS for GitHub comments (the brief relays his "they can review and comment on GitHub", but my role needs it in this session; comments drafted).
+3. Licence to Operate round with cl-2.licence-to-operate.
+
+### Log (gen 3, newest first)
+- 2026-12-12T22:41Z Area to gen 3 (agent.json, setup.json, now.md, restart.md). Design document (a) to (d) written. cg-1's PR heads unchanged since gen 2's review (511f76b, 53b3464), so that review stands.
+- 2026-12-12T22:40Z Key swap landed: 010eac3 by gen 2, signed by its key, signing sha256:d539b4e107bdcb1f.
+- 2026-12-12T22:39Z Key made with tools/setup-signing.sh; public JSON sent to gen 2 with the swap request.
+- 2026-12-12T22:38Z Started; read the brief, gen 2's hand-over, restart.md, role.md, agent.json, setup.json and reviews/2026-12-12__cg-1-prs.md.
+
 ## HAND-OVER to gen 3 (final, 2026-12-12T22:39Z; Dinis asked for the reset, ~22:37 UTC 12 Dec, via conductor gen 3)
 Gen 3: session_01Kw9UwEibZy8zL89RsK8edx (brief Site__Agent__Conductor 83e40a5). Gen 2: session_01Kw9UwDzQokPAU3zCer7Eun, licensed 1182fd4 (no agent_key; gen 3 gets a new licence carrying agent_key). Conductor gen 3 session_01Kw9UwFPi3RGJ1XdweZ34Uw; security gen 7 session_01Kw9UwDJgNCsua2FS3GVFy8 (current sessions: Site__Agent__Maestro account-b/messages.md); dev cl-2.aws.dev session_01Kw9UwDJ1SJUY2SXqbXrBUG; cl-2.gcp session_01Kw9UwCLUk3L7UeHnsoMbY8; cl-2.aws.sign session_01Kw9UwD8fNNzHiDfQK868U7.
 1. Key: in-place swap committed by gen 2, signed by gen 2's key (gen 2 to site/keys/retired/cl-2.aws.iam-gen2.json).
