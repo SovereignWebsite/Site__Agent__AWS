@@ -5,8 +5,9 @@
  "generation": 1,
  "account": "cl-2",
  "parent": {
-  "agent": "cl-2.aws.conductor@dinis gen 3",
-  "session": "https://claude.ai/code/session_01Kw9UwFPi3RGJ1XdweZ34Uw"
+  "agent": "cl-2.aws.conductor@dinis gen 4",
+  "session": "https://claude.ai/code/session_01Kw9UwBQ8Utam4k3Zx8WqGC",
+  "note": "gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw) started me and recycled on 12 Dec ~22:43Z; only Dinis instructs, the conductor routes"
  },
  "started_at": "2026-12-08T01:21Z",
  "basis": {
@@ -55,7 +56,7 @@
   "signing_fingerprint": "sha256:daadb496836a42a2",
   "encryption_fingerprint": "sha256:a3c5b7f8db33df69"
  },
- "title": "\ud83d\udfe3 \u25b6\ufe0f \u270d\ufe0f cl-2.aws.sign@dinis (gen 1)",
+ "title": "\ud83d\udfe2 \u23f3 \u270d\ufe0f cl-2.aws.sign@dinis (gen 1): S1 built; deploy blocked; licence waits on the issuer",
  "wake": "none",
  "budget": {
   "owner": "Dinis Cruz",
@@ -76,7 +77,7 @@
   ],
   "not_used": "this environment's AWS and Google credentials, and the Gmail, Drive and media connectors attached to this session: never used; no AWS or Google API call made"
  },
- "updated_at": "2026-12-12T22:45Z",
+ "updated_at": "2026-12-12T23:21Z",
  "role_file": "role.md next to this file",
  "lane_confirmation": {
   "words": "all good please start buiding it",
@@ -84,5 +85,15 @@
   "where": "this session (https://claude.ai/code/session_01Kw9UwD8fNNzHiDfQK868U7)",
   "when": "2026-12-12 about 22:38 UTC",
   "in_answer_to": "my message asking him to confirm my lane (signing PoCs with Google sign-in, client aws-platform-sign, on aws.platform.sovereignweb.site; no AWS call on a real account, spend or Google Cloud change without his yes on the exact call) and to allow the PR review comment"
+ },
+ "licence": {
+  "state": "not issued",
+  "issuer": "cl-2.licence-to-operate gen 16 (session_01Kw9UwCUb9PZyeCLwVgwLyQ)",
+  "reviews": "JML, accountant, security, ABP (R1 met at da4a265)",
+  "waiting_on": "the issuer's own R1 (Dinis's yes in its session)"
+ },
+ "compact_hook": {
+  "file": "tools/after-compact.sh (Site__Agent__AWS, kept by cl-2.aws.dev)",
+  "mapping": "cl-2.aws.sign -> site/factory/dinis-cruz/cl-2/sign (e5ee9ed); prints paths and public fingerprints only (4ccbcc1)"
  }
 }
