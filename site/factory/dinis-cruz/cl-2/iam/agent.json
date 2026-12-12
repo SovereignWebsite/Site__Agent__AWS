@@ -5,7 +5,7 @@
   "generation": 3,
   "session": "https://claude.ai/code/session_01Kw9UwEibZy8zL89RsK8edx",
   "role": "identity and access for aws.platform.sovereignweb.site on account B (cl-2): Google OAuth sign-in on the client, IAM trust and roles; design and review only; twin of cl-8.aws.iam (on hold on cl-8 until 2026-12-08T13:00Z)",
-  "reports_to": "cl-2.aws.conductor@dinis gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw)",
+  "reports_to": "cl-2.aws.conductor@dinis gen 4 (session_01Kw9UwBQ8Utam4k3Zx8WqGC; key Site__Agent__Conductor 8cc4778); gen 3 ⚫",
   "started_by": "cl-2.aws.conductor@dinis gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw), 12 Dec 2026 ~22:37 UTC, at Dinis Cruz's word in that session: \"can you guys reset the IAM session because it's actually quite high up\"",
   "brief": "https://github.com/SovereignWebsite/Site__Agent__Conductor/blob/83e40a5/site/factory/dinis-cruz/cl-2/aws/briefs/cl-2.aws.iam-gen3.md",
   "twin_of": "cl-8.aws.iam@dinis (gen 10), /factory/dinis-cruz/cl-8/iam/agent.json: read only, never edited or taken over",
@@ -44,7 +44,7 @@
   },
   "setup": "/factory/dinis-cruz/cl-2/iam/setup.json",
   "title": "🟢 🔐 cl-2.aws.iam@dinis (gen 3)",
-  "updated": "2026-12-12T22:41Z",
+  "updated": "2026-12-12T22:44Z",
   "previous_generations": [
     {
       "generation": 1,
