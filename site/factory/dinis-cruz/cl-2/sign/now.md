@@ -16,6 +16,7 @@ People: conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); licence: cl-2.licenc
 2. Questions to Dinis (plan.md section 6), asked 01:23Z in this session: (1) yes to push S1 to S3 to Site__Platform__AWS dev under site/poc/sign/; (2) Google key rotation: live keys now, or an archive, or a browser key bound once; (3) show the signer's email on the verify page or only the subject hash; (4) which S4 item first.
 
 ### Log (newest first)
+- 2026-12-12T23:18Z **Dinis, in this session**, verbatim: "yes we can lift the hold for you" (answering my report that the issuer holds my licence for his account stop). Passed to b.maestro (session_01Kw9UwFF68a65ZgYuy11P3x), the route to the issuer. The issuer's own R1 is still his to give in its session. The deploy choice (a) or (b) is still open.
 - 2026-12-12T22:45Z Issuer gen 16: cannot issue yet, not about me: (1) a stop Dinis holds on this account, which b.maestro says does not yet cover licence rounds; (2) the issuer's own licence condition. It will act when b.maestro says the stop lifts; asked not to be pinged. No more messages to it from me.
 - 2026-12-12T22:45Z cl-2.abp gen 7: R1 MET, ABP PASS, no conditions. Guidance taken: setup.json lane now the full sentence Dinis answered. Licence waits on issuer gen 16.
 - 2026-12-12T22:44Z Conductor is now gen 4 (session_01Kw9UwBQ8Utam4k3Zx8WqGC); told it the review link, Dinis's build word and the deploy block; it told b.maestro gen 14. R1 sent to issuer gen 16 (session_01Kw9UwCUb9PZyeCLwVgwLyQ) and cl-2.abp gen 7 (session_01Kw9UwBMuHWqGetEFDKi29a).
