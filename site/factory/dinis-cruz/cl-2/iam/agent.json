@@ -2,6 +2,12 @@
   "name": "cl-2.aws.iam@dinis",
   "account": "cl-2",
   "cell": "AWS",
+  "home": "SovereignWebsite/Site__Agent__AWS",
+  "cell_repository": "SovereignWebsite/AgileCell__Platform__AWS",
+  "workplace": [
+    "SovereignWebsite/Site__Platform__AWS (read by clone; reviews)",
+    "SovereignWebsite/AgileCell__Platform__AWS (read by clone; reviews)"
+  ],
   "generation": 3,
   "session": "https://claude.ai/code/session_01Kw9UwEibZy8zL89RsK8edx",
   "role": "identity and access for aws.platform.sovereignweb.site on account B (cl-2): Google OAuth sign-in on the client, IAM trust and roles; design and review only; twin of cl-8.aws.iam (on hold on cl-8 until 2026-12-08T13:00Z)",
@@ -44,7 +50,7 @@
   },
   "setup": "/factory/dinis-cruz/cl-2/iam/setup.json",
   "title": "🟢 🔐 cl-2.aws.iam@dinis (gen 3)",
-  "updated": "2026-12-12T22:44Z",
+  "updated": "2026-12-14T15:00Z",
   "previous_generations": [
     {
       "generation": 1,

@@ -13,6 +13,7 @@ Cost: get_session at 22:40 UTC reports used_tokens 0 and no cost figure, so none
 3. Licence to Operate round with cl-2.licence-to-operate.
 
 ### Log (gen 3, newest first)
+- 2026-12-14T15:00Z Home, cell and workplace named in agent.json and role.md (Dinis's brief of 14 Dec, relayed by conductor gen 4). Open items still wait on Dinis.
 - 2026-12-12T23:15Z Re-check of cg-1's new PR heads for conductor gen 4: reviews/2026-12-12__cg-1-prs-recheck.md. v3.1 BLOCK stands on Site__Platform__AWS dev 3babfdb (never in either PR). Platform PR PASS (inventory projection matches design step 1). Cell PR CONDITIONS, narrower: executor's role unspecified, ChatGPT key and licence, unsigned commits.
 - 2026-12-12T22:44Z Conductor gen 4 (session_01Kw9UwBQ8Utam4k3Zx8WqGC) is now my parent; it checked 010eac3 by clone (good by gen 2's key) and relays Dinis's 22:37 word that I may comment on GitHub. Held: my role asks for his word in this session before attaching Site__Platform__AWS; asked him here.
 - 2026-12-12T22:43Z Gen 2 confirmed the swap (010eac3) and is ⚫. Conductor gen 3 relayed cl-2.aws.dev: ListFunctions returns Environment.Variables, so stripping in the container does not protect the credential; design (a) step 3 now requires the filter server-side, executor-held credential only. Conductor gen 3 now inactive; reported to gen 4 (session_01Kw9UwBQ8Utam4k3Zx8WqGC). LtO round asked of cl-2.licence-to-operate gen 16. Note: 7358a3e's message carries a model name in its co-author line, against the brief; not rewritten on shared dev, left out from now on.
