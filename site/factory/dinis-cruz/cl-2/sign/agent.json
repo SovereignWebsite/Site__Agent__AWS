@@ -42,5 +42,10 @@
   "setup": "/factory/dinis-cruz/cl-2/sign/setup.json",
   "plan": "/factory/dinis-cruz/cl-2/sign/plan.md",
   "title": "\ud83d\udfe2 \u23f3 \u270d\ufe0f cl-2.aws.sign@dinis (gen 1): S1 built; deploy blocked; licence waits on the issuer",
-  "updated": "2026-12-12T23:21Z"
+  "updated": "2026-12-14T15:00Z",
+  "home": "SovereignWebsite/Site__Agent__AWS",
+  "cell_repository": "SovereignWebsite/AgileCell__Platform__AWS",
+  "workplace": [
+    "SovereignWebsite/Site__Platform__AWS"
+  ]
 }
