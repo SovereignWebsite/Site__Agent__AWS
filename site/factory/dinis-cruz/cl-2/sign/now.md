@@ -16,6 +16,7 @@ People: conductor gen 3 (session_01Kw9UwFPi3RGJ1XdweZ34Uw); licence: cl-2.licenc
 2. Questions to Dinis (plan.md section 6), asked 01:23Z in this session: (1) yes to push S1 to S3 to Site__Platform__AWS dev under site/poc/sign/; (2) Google key rotation: live keys now, or an archive, or a browser key bound once; (3) show the signer's email on the verify page or only the subject hash; (4) which S4 item first.
 
 ### Log (newest first)
+- 2026-12-16T00:25Z Noted (conductor gen 4): Dinis's standing yes, 16 Dec 00:22 UTC (Site__Agent__Maestro 61bd8ed), lets account B agents use SG_SEND_ACCESS_TOKEN for SG/Send vaults only; never printed, committed or passed on. I have no vault work now; nothing used.
 - 2026-12-14T15:00Z Home, cell and workplace named in agent.json and role.md (conductor gen 4, from Dinis's brief "A home, a cell and a workplace", 14 Dec). S1 deploy choice and licence still wait on Dinis.
 - 2026-12-12T23:21Z JML gen 13 conditions met: J1 setup.json licence and compact_hook; J2 agent.json state and updated; J3 conductor is gen 4 (setup.json parent, agent.json reports_to). G1: no rewrite of 0269e2b before Dinis answers. G2 title updated. G3 kept: Dinis's "hold off the compaction" (8 Dec) stands until he says otherwise; context 389k of 1M. Accountant PASS (154ac02 re-check).
 - 2026-12-12T23:20Z b.maestro gen 14 checked Dinis's words at source: stop lifted for my licence round only; issuer's own R1 is its judgement. Accountant gen 11 (154ac02) C1: cost line updated from get_session.
